@@ -2,38 +2,22 @@
 import json
 from pathlib import Path
 
-import numpy as np
-from sentence_transformers import SentenceTransformer
+from retrieve import retrieve
 
 
-# 1. Locate project files
+# 1. Locate and load evaluation questions
 folder = Path(__file__).parent
-
-embeddings_path = folder / "embeddings.json"
 questions_path = folder / "retrieval_evaluation.json"
 
-
-# 2. Load embeddings
-with embeddings_path.open("r", encoding="utf-8") as file:
-    chunks = json.load(file)
-
-
-# 3. Load evaluation questions
 with questions_path.open("r", encoding="utf-8") as file:
     questions = json.load(file)
 
 
-# 4. Load the embedding model
-print("Loading embedding model...")
-
-model = SentenceTransformer(
-    "sentence-transformers/all-MiniLM-L6-v2"
-)
-
-
-# 5. Evaluate retrieval
+# 2. Evaluate retrieval
 top_k = 2
-successful = 0
+successful_at_1 = 0
+successful_at_2 = 0
+reciprocal_ranks = []
 
 print("\n===== RETRIEVAL EVALUATION =====")
 
@@ -42,49 +26,48 @@ for item in questions:
     question = item["question"]
     expected_ids = set(item["expected_chunk_ids"])
 
-    # Convert question into an embedding
-    query_embedding = model.encode(
-        question,
-        normalize_embeddings=True
-    )
+    # Use our shared retrieval function
+    results = retrieve(question, k=top_k)
 
-    # Calculate similarity with all chunks
-    scores = []
-
-    for chunk in chunks:
-        chunk_embedding = np.array(chunk["embedding"])
-
-        similarity = float(
-            np.dot(query_embedding, chunk_embedding)
-        )
-
-        scores.append((similarity, chunk["chunk_id"]))
-
-    # Rank chunks
-    scores.sort(key=lambda item: item[0], reverse=True)
-
-    # Select top 2
     retrieved_ids = [
-        chunk_id for score, chunk_id in scores[:top_k]
+        chunk["chunk_id"] for score, chunk in results
     ]
 
-    # Check whether expected evidence was retrieved
-    hit = bool(expected_ids.intersection(retrieved_ids))
+    # Find the rank of the first relevant chunk
+    relevant_rank = None
 
-    if hit:
-        successful += 1
+    for rank, chunk_id in enumerate(retrieved_ids, start=1):
+        if chunk_id in expected_ids:
+            relevant_rank = rank
+            break
+
+    # Calculate Recall@1 and Recall@2 hits
+    if relevant_rank == 1:
+        successful_at_1 += 1
+
+    if relevant_rank is not None:
+        successful_at_2 += 1
+        reciprocal_ranks.append(1 / relevant_rank)
+    else:
+        reciprocal_ranks.append(0)
 
     print(f"\nQuestion {item['id']}: {question}")
     print(f"Expected chunks: {sorted(expected_ids)}")
     print(f"Retrieved chunks: {retrieved_ids}")
-    print(f"Result: {'PASSED' if hit else 'FAILED'}")
+    print(f"Result: {'PASSED' if relevant_rank else 'FAILED'}")
 
 
-# 6. Calculate Recall@2
-recall_at_k = successful / len(questions)
+# 3. Calculate final metrics
+total = len(questions)
 
+recall_at_1 = successful_at_1 / total
+recall_at_2 = successful_at_2 / total
+mrr_at_2 = sum(reciprocal_ranks) / total
+
+
+# 4. Display results
 print("\n===== FINAL RESULTS =====")
-print(f"Total questions: {len(questions)}")
-print(f"Successful retrievals: {successful}")
-print(f"Failed retrievals: {len(questions) - successful}")
-print(f"Recall@{top_k}: {recall_at_k:.2%}")
+print(f"Total questions: {total}")
+print(f"Recall@1: {recall_at_1:.2%}")
+print(f"Recall@2: {recall_at_2:.2%}")
+print(f"MRR@2: {mrr_at_2:.2f}")
