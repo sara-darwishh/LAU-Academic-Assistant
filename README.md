@@ -186,6 +186,3 @@ Best next sections, from the same [official catalog page](https://catalog.lau.ed
 
 `lau_assistant/` the assistant · `evals/` evaluation · `tests/` tests · `web/` React page · `experiments/` LangChain comparison · `data/` rules and vectors · `docs/` dataset notes · `archive/` the first prototype and its results
 
-## How it was built
-
-By Sara Darwish, with an AI coding assistant (Claude) that wrote much of the code. The first prototype is in `archive/`. [docs/DATASETS.md](docs/DATASETS.md) lists what still needs a human check.
