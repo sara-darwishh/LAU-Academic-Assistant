@@ -164,7 +164,8 @@ cd web; npm test         # the page
 | Code layer, 28 original claims | 10 of 18 bad claims caught, 0 of 10 good ones blocked | Measured. A development score |
 | Code layer, 18 new answer cases | 0 of 12 bad answers caught, 0 of 6 good ones blocked | Measured. Code cannot judge relevance |
 | Code layer, 20 real Gemini answers from the first prototype | 0 blocked | Measured |
-| Retrieval, 15 earlier questions | Recall@1 80%, Recall@2 100% | Measured on the first prototype |
+| Retrieval, 15 first-prototype questions | Recall@1 80%, Recall@2 100% | Measured, and repeated on GitHub Actions |
+| Retrieval, all 44 answerable development questions | **Recall@1 89.8%, Recall@2 98.9%, MRR 0.966**. Ignoring the question: 63.6%, 70.5%, 0.767 | Measured on GitHub Actions. One miss: S29 |
 | First holdout, first prototype | 8 of 10 | Old. Says nothing about this version |
 | LLM layer and combined layers | | **Pending: needs an API key** |
 | Whole assistant on `dev.json` | | **Pending: needs an API key** |
