@@ -5,17 +5,19 @@
 1. Never change an expected answer to improve a score. If a label is wrong, write it here first, then change it, then accept the new fingerprint: `python -m evals.datasets_info --accept`.
 2. `test.json` is sealed. Run it once, after the prompts, settings and rules are final. Never tune anything with it.
 3. Every evaluation report stores the fingerprint of its dataset, so old and new scores are never mixed up.
-4. Development and test results are saved in separate files and reported separately.
+4. Development and test results are saved in separate files and reported separately. A score on data that was available during development is never called a test result.
 
 ## What has been used for what
 
 | File | Size | History |
 |---|---:|---|
 | `dev.json` | 69 questions | Used during development. Contains the first holdout set (IDs starting with H), which stopped being unseen when the prompt was changed after two of its questions failed |
-| `test.json` | 24 questions | Never run against any version of the assistant. Written by Claude, together with the earlier version of the code |
-| `grounding_cases.json` | 28 claims | Unchanged. The code checks were improved while looking at these cases, so the code-layer score on them is a development score |
-| `answer_cases.json` | 18 answers | New. Written by Claude to test relevance, completeness and yes/no verdicts, which the 28 cases do not contain |
-| `agent_cases.json` | 12 messages | New. Written by Claude to test tool choice and values |
+| `test.json` | 24 questions | **Sealed.** Never run against any version of the assistant. Drafted with an AI coding assistant, together with an earlier version of the code |
+| `grounding_cases.json` | 28 claims | Drafted with an AI coding assistant. Labels unchanged since they were written. The code checks were improved while looking at these cases, so the code-layer score on them is a development score. The verifier prompt was later revised during development, so the LLM and combined scores are development scores too. One example in that prompt closely matches case G21 |
+| `answer_cases.json` | 18 answers | Drafted with an AI coding assistant to test relevance, completeness and yes/no verdicts, which the 28 cases do not contain. Used during development, so its scores are development scores. One example in the verifier prompt closely matches case V12, whose label is still an open question below |
+| `agent_cases.json` | 12 messages | Drafted with an AI coding assistant to test tool choice and values |
+
+`test.json` measures the whole assistant. It does not measure the grounding checker on its own. For that, new cases are needed, written and labelled by someone who did not work on the prompt.
 
 No person has independently checked the labels yet. **Ask a classmate to check them against the catalog.** The checker should not see the assistant's answers first.
 
