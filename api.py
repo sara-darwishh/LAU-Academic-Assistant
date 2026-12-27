@@ -1,0 +1,101 @@
+"""Web server.   Run: uvicorn api:app   then open http://127.0.0.1:8000
+
+/ask       a question about the rules          uses the LLM
+/plan      the repeat planner agent            uses the LLM
+/simulate  GPA after a repeat, for each grade  plain arithmetic, needs no API key
+"""
+from functools import lru_cache
+from threading import Lock
+
+from fastapi import Depends, FastAPI, HTTPException
+from fastapi.responses import JSONResponse
+from fastapi.staticfiles import StaticFiles
+from pydantic import BaseModel
+
+from lau_assistant import config
+from lau_assistant.agent import Planner, calculate
+from lau_assistant.pipeline import Assistant
+
+app = FastAPI(title="LAU Academic Assistant (unofficial)")
+one_at_a_time = Lock()  # the assistant counts tokens per question, so take turns
+
+
+class Question(BaseModel):
+    question: str
+
+
+class Simulation(BaseModel):
+    gpa: float
+    credits: float
+    course_credits: float
+    old_grade: str
+
+
+@lru_cache(maxsize=1)
+def load_assistant():
+    return Assistant()
+
+
+def get_assistant():
+    try:
+        return load_assistant()
+    except RuntimeError as error:  # no API key, or embeddings out of date
+        print(f"Setup problem: {error}")
+        raise HTTPException(status_code=503, detail="The assistant is not set up yet. The GPA "
+                                                    "simulator below still works.")
+
+
+def get_planner(assistant=Depends(get_assistant)):
+    return Planner(assistant)
+
+
+def public_answer(result, chunks):
+    """Only what a student may see. A rejected draft and technical errors stay out."""
+    rules = {c["chunk_id"]: c["text"] for c in chunks}
+    return {"status": result.status, "answer": result.answer, "reason": result.reason,
+            "failed_checks": sorted({p["check"] for p in result.problems}),
+            "claims": result.claims if result.status == "answered" else [],
+            "sources": [{**s, "text": rules[s["chunk_id"]]} for s in result.sources]}
+
+
+def run(action, text):
+    try:
+        with one_at_a_time:
+            return action(text)
+    except ValueError as error:
+        raise HTTPException(status_code=422, detail=str(error))
+
+
+@app.get("/health")
+def health():
+    return {"status": "ok"}
+
+
+@app.post("/ask")
+def ask(body: Question, assistant=Depends(get_assistant)):
+    result = run(assistant.answer, body.question)
+    return JSONResponse(public_answer(result, assistant.retriever.chunks),
+                        status_code=503 if result.status == "error" else 200)
+
+
+@app.post("/plan")
+def plan(body: Question, planner=Depends(get_planner)):
+    result = run(planner.plan, body.question)
+    chunks = planner.assistant.retriever.chunks
+    return JSONResponse({
+        "status": result.status, "message": result.message, "calculations": result.calculations,
+        "rules": [{"question": r["question"], **public_answer(r["result"], chunks)} for r in result.rules],
+        "steps": [{"tool": s["tool"], "ok": s["ok"], "seconds": s["seconds"]} for s in result.steps],
+    }, status_code=503 if result.status == "error" else 200)
+
+
+@app.post("/simulate")
+def simulate(body: Simulation):
+    try:
+        return calculate({k: getattr(body, k) for k in ("gpa", "credits", "course_credits", "old_grade")})
+    except ValueError as error:
+        raise HTTPException(status_code=422, detail=str(error))
+
+
+# Last, so it does not hide the routes above. The page is built from web/src (see README).
+app.mount("/", StaticFiles(directory=config.ROOT / "web" / "dist", html=True, check_dir=False))

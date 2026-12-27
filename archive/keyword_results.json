@@ -1,0 +1,7 @@
+{
+    "method": "keyword",
+    "total_questions": 15,
+    "mean_recall_at_1": 0.5333333333333333,
+    "mean_recall_at_2": 0.7,
+    "mrr_at_2": 0.6666666666666666
+}

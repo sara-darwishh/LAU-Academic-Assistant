@@ -1,0 +1,79 @@
+
+[
+    {
+        "id": 1,
+        "question": "Can I retake a course if I got a C+?",
+        "expected_chunk_ids": ["chunk_1"]
+    },
+    {
+        "id": 2,
+        "question": "What grade prevents me from repeating a course?",
+        "expected_chunk_ids": ["chunk_1"]
+    },
+    {
+        "id": 3,
+        "question": "Does a WF count as one of my course repeats?",
+        "expected_chunk_ids": ["chunk_1"]
+    },
+    {
+        "id": 4,
+        "question": "How many times can I retake a course?",
+        "expected_chunk_ids": ["chunk_1", "chunk_4"]
+    },
+    {
+        "id": 5,
+        "question": "What happens to my GPA when I repeat a course?",
+        "expected_chunk_ids": ["chunk_1"]
+    },
+    {
+        "id": 6,
+        "question": "If I transferred a course to LAU and register for it again at LAU, which grade counts?",
+        "expected_chunk_ids": ["chunk_2"]
+    },
+    {
+        "id": 7,
+        "question": "Does LAU count the grade I receive when I retake a previously transferred course?",
+        "expected_chunk_ids": ["chunk_2"]
+    },
+    {
+        "id": 8,
+        "question": "Can I take a course at another university to replace a course I originally completed at LAU?",
+        "expected_chunk_ids": ["chunk_3"]
+    },
+    {
+        "id": 9,
+        "question": "Can I repeat an LAU course elsewhere and transfer the new grade back?",
+        "expected_chunk_ids": ["chunk_3"]
+    },
+    {
+        "id": 10,
+        "question": "What is the maximum number of times I can register for a course?",
+        "expected_chunk_ids": ["chunk_4"]
+    },
+    {
+        "id": 11,
+        "question": "Do WI and WP withdrawals count toward the maximum registration attempts?",
+        "expected_chunk_ids": ["chunk_4"]
+    },
+    {
+        "id": 12,
+        "question": "What happens if I still cannot pass a course after repeating it twice?",
+        "expected_chunk_ids": ["chunk_4"]
+    },
+    {
+        "id": 13,
+        "question": "When can a student be dismissed from the university or removed from a program after repeating a course?",
+        "expected_chunk_ids": ["chunk_4", "chunk_5"]
+    },
+    {
+        "id": 14,
+        "question": "Does dismissal apply to every course that a student fails repeatedly?",
+        "expected_chunk_ids": ["chunk_5"]
+    },
+    {
+        "id": 15,
+        "question": "Do remedial courses count as a condition for dismissal after repeated failures?",
+        "expected_chunk_ids": ["chunk_5"]
+    }
+]
+

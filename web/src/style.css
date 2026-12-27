@@ -1,0 +1,94 @@
+/* An exam booklet: a blue cover with a white label to write on, and white pages inside.
+   Yellow marker is used for one thing only: the words that prove an answer. */
+:root {
+  --cover: #264f94;
+  --cover-soft: #cfdcf2;
+  --page: #ffffff;
+  --desk: #e9eff7;
+  --ink: #16233b;
+  --pencil: #55637a;
+  --line: #c3cfdf;
+  --marker: #ffe45c;
+  --red-pen: #b3261e;
+  color: var(--ink);
+  background: var(--desk);
+  font: 17px/1.55 "Atkinson Hyperlegible", sans-serif;
+}
+* { box-sizing: border-box; }
+body { margin: 0; }
+h1, h2, h3, p { margin: 0; }
+.wrap { max-width: 68rem; margin: 0 auto; padding: 0 1.5rem; }
+.small { font-size: 0.9rem; color: var(--pencil); }
+.hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+:focus-visible { outline: 3px solid var(--marker); outline-offset: 2px; box-shadow: 0 0 0 6px var(--ink); }
+button, input, select, textarea { font: inherit; color: inherit; }
+button { cursor: pointer; }
+button:disabled { cursor: default; opacity: 0.6; }
+
+/* Cover */
+header { background: var(--cover); color: #fff; padding: 3rem 0 2rem; }
+h1 { font-size: clamp(2.1rem, 6vw, 3.4rem); line-height: 1.08; letter-spacing: -0.02em; }
+header p { max-width: 38rem; margin-top: 0.75rem; }
+form { background: var(--page); color: var(--ink); margin-top: 1.75rem; padding: 1.25rem; border: 2px solid var(--ink); }
+fieldset { border: 0; margin: 0 0 0.9rem; padding: 0; display: flex; flex-wrap: wrap; gap: 0.4rem 1.5rem; }
+fieldset label { display: flex; align-items: center; gap: 0.5rem; cursor: pointer; }
+fieldset label.on { font-weight: 700; }
+fieldset input { accent-color: var(--cover); width: 1.1rem; height: 1.1rem; }
+textarea { width: 100%; resize: vertical; border: 0; padding: 0; line-height: 2.1rem; font-size: 1.15rem;
+  background: repeating-linear-gradient(transparent 0 calc(2.1rem - 1px), var(--line) calc(2.1rem - 1px) 2.1rem) local; }
+textarea::placeholder { color: var(--pencil); opacity: 1; }
+.row { display: flex; align-items: center; gap: 1.25rem; margin-top: 1rem; }
+.row p { margin: 0; }
+.row button { flex: none; background: var(--ink); color: #fff; border: 0; padding: 0.65rem 1.6rem; font-weight: 700; }
+.examples { list-style: none; margin: 1rem 0 0; padding: 0; display: grid; gap: 0.15rem; justify-items: start; }
+.examples button { background: none; border: 0; padding: 0.25rem 0; color: #fff; text-align: left;
+  text-decoration: underline; text-decoration-color: var(--cover-soft); text-underline-offset: 0.2em; }
+
+/* Pages */
+.result, .simulator { background: var(--page); margin-top: 1.5rem; padding: 2rem; display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: 2.5rem; align-items: start; }
+.answer { display: grid; gap: 0.8rem; }
+.result h2 { font-size: 1rem; color: var(--cover); }
+.refused h2, .blocked h2, .error h2 { color: var(--red-pen); }
+.answer-text { font-size: 1.4rem; line-height: 1.4; }
+.rules { display: grid; gap: 2rem; }
+.rule { border-left: 3px solid var(--line); padding-left: 1.25rem; display: grid; gap: 0.6rem; }
+.rule h3 { font-size: 1rem; }
+.rule-text { font-family: "Literata Variable", serif; line-height: 1.7; white-space: pre-line; }
+mark { background: linear-gradient(transparent 8%, var(--marker) 8% 92%, transparent 92%); color: inherit;
+  padding: 0 0.1em; -webkit-box-decoration-break: clone; box-decoration-break: clone; }
+a { color: var(--cover); }
+.problem { background: var(--page); border-left: 4px solid var(--red-pen); padding: 0.9rem 1.1rem; }
+main > div > .problem { margin-top: 1.5rem; }
+.steps { margin-top: 1rem; }
+.steps summary { cursor: pointer; font-weight: 700; }
+
+/* Simulator */
+.simulator h2 { font-size: 1.6rem; line-height: 1.2; }
+.simulator > div:first-child { display: grid; gap: 1.1rem; justify-items: start; }
+.sentence { font-size: 1.25rem; line-height: 2.2; }
+.sentence input, .sentence select { border: 0; border-bottom: 2px solid var(--cover); background: var(--desk);
+  font-weight: 700; padding: 0.1rem 0.35rem; width: 5rem; line-height: 1.4; height: 2.2rem; }
+.quiet { background: none; border: 2px solid var(--ink); padding: 0.5rem 1.1rem; font-weight: 700; }
+.ladder { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; }
+.ladder caption { text-align: left; font-weight: 700; padding-bottom: 0.6rem; }
+.ladder thead th { font-weight: 400; font-size: 0.9rem; color: var(--pencil); text-align: left; }
+.ladder th, .ladder td { padding: 0.2rem 0.5rem 0.2rem 0; }
+.ladder thead th:last-child, .number { text-align: right; }
+.ladder tbody th { text-align: left; width: 5.5rem; }
+.track { position: relative; height: 1.9rem; }
+.track > * { position: absolute; top: 0.35rem; }
+.zero { top: 0 !important; width: 1px; height: 100%; background: var(--ink); }
+.bar { height: 1.2rem; }
+.up { background: var(--cover); }
+.down { background: var(--red-pen); }
+.change { left: 0; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+.number { width: 5.5rem; }
+.chosen { font-weight: 700; background: var(--desk); }
+footer { padding: 1.75rem 0 3rem; }
+
+@media (max-width: 46rem) {
+  header { padding-top: 2rem; }
+  .result, .simulator { grid-template-columns: minmax(0, 1fr); padding: 1.25rem; gap: 1.5rem; }
+  .row { flex-direction: column; align-items: flex-start; }
+}

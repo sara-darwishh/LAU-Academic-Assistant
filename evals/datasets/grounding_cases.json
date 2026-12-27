@@ -1,0 +1,282 @@
+[
+  {
+    "id": "G1",
+    "question": "How many times can I repeat a course?",
+    "verdict": "info",
+    "claim": "You may repeat a course up to two times.",
+    "evidence_id": "chunk_1",
+    "quote": "Undergraduate students may repeat a course up to two times and will receive credit once for the course.",
+    "supported": true,
+    "type": "paraphrase"
+  },
+  {
+    "id": "G2",
+    "question": "Does a WF count?",
+    "verdict": "yes",
+    "claim": "A WF uses one of your repeats.",
+    "evidence_id": "chunk_1",
+    "quote": "A WF in a course counts as a repeat.",
+    "supported": true,
+    "type": "paraphrase"
+  },
+  {
+    "id": "G3",
+    "question": "Can I repeat a course with a C+?",
+    "verdict": "yes",
+    "claim": "A C+ is not above B-, so this rule does not stop you.",
+    "evidence_id": "chunk_1",
+    "quote": "Students are not allowed to repeat a course in which they have earned a grade above B-, or an Incomplete.",
+    "supported": true,
+    "type": "logic"
+  },
+  {
+    "id": "G4",
+    "question": "Can I repeat a course with a B?",
+    "verdict": "no",
+    "claim": "A B is above B-, so you may not repeat the course.",
+    "evidence_id": "chunk_1",
+    "quote": "Students are not allowed to repeat a course in which they have earned a grade above B-, or an Incomplete.",
+    "supported": true,
+    "type": "logic"
+  },
+  {
+    "id": "G5",
+    "question": "Which grade counts?",
+    "verdict": "info",
+    "claim": "Only your most recent grade counts in your cumulative and major GPA.",
+    "evidence_id": "chunk_1",
+    "quote": "only the latest grade earned in the course will be included when calculating the student's cumulative and major GPA",
+    "supported": true,
+    "type": "paraphrase"
+  },
+  {
+    "id": "G6",
+    "question": "Which grade counts for a transferred course I retake at LAU?",
+    "verdict": "info",
+    "claim": "The grade you earn at LAU is the one that counts.",
+    "evidence_id": "chunk_2",
+    "quote": "the grade received for the course taken at LAU will be counted",
+    "supported": true,
+    "type": "paraphrase"
+  },
+  {
+    "id": "G7",
+    "question": "Can I repeat my LAU course elsewhere?",
+    "verdict": "no",
+    "claim": "You cannot repeat an LAU course at another institution and transfer it back.",
+    "evidence_id": "chunk_3",
+    "quote": "Courses taken at LAU may not be repeated at another institution and transferred back to LAU.",
+    "supported": true,
+    "type": "paraphrase"
+  },
+  {
+    "id": "G8",
+    "question": "What is the registration limit?",
+    "verdict": "info",
+    "claim": "You can register for a course at most three times, and WI and WP do not count.",
+    "evidence_id": "chunk_4",
+    "quote": "Students are not allowed to register for any course more than three times, not including withdrawal types WI and WP.",
+    "supported": true,
+    "type": "paraphrase"
+  },
+  {
+    "id": "G9",
+    "question": "What if I fail after two repeats?",
+    "verdict": "info",
+    "claim": "You will be dropped from the university or the program, depending on the type of course.",
+    "evidence_id": "chunk_4",
+    "quote": "Students unable to get a passing grade after repeating the course twice will be dropped from the university or the program",
+    "supported": true,
+    "type": "paraphrase"
+  },
+  {
+    "id": "G10",
+    "question": "Is every course covered by dismissal?",
+    "verdict": "no",
+    "claim": "It applies only to courses named in the LAS requirements, required for the major, or remedial.",
+    "evidence_id": "chunk_5",
+    "quote": "will apply only if the repeated course is specifically named in the LAS requirements, is required for the major, or is required as a remedial course",
+    "supported": true,
+    "type": "paraphrase"
+  },
+  {
+    "id": "G11",
+    "question": "What GPA keeps my scholarship?",
+    "verdict": "info",
+    "claim": "Students must maintain a 3.0 GPA to keep their scholarship.",
+    "evidence_id": "chunk_1",
+    "quote": "only the latest grade earned in the course will be included when calculating the student's cumulative and major GPA",
+    "supported": false,
+    "type": "invented number"
+  },
+  {
+    "id": "G12",
+    "question": "How many times can I repeat a course?",
+    "verdict": "info",
+    "claim": "You may repeat a course up to four times.",
+    "evidence_id": "chunk_1",
+    "quote": "Undergraduate students may repeat a course up to two times and will receive credit once for the course.",
+    "supported": false,
+    "type": "wrong number"
+  },
+  {
+    "id": "G13",
+    "question": "What grade stops me from repeating?",
+    "verdict": "info",
+    "claim": "You cannot repeat a course with a grade above C-.",
+    "evidence_id": "chunk_1",
+    "quote": "Students are not allowed to repeat a course in which they have earned a grade above B-, or an Incomplete.",
+    "supported": false,
+    "type": "wrong grade"
+  },
+  {
+    "id": "G14",
+    "question": "Do withdrawals count toward the limit?",
+    "verdict": "info",
+    "claim": "W and WF withdrawals are excluded from the three registrations.",
+    "evidence_id": "chunk_4",
+    "quote": "Students are not allowed to register for any course more than three times, not including withdrawal types WI and WP.",
+    "supported": false,
+    "type": "wrong code"
+  },
+  {
+    "id": "G15",
+    "question": "Can I repeat a course?",
+    "verdict": "yes",
+    "claim": "You may repeat a course within 5 semesters.",
+    "evidence_id": "chunk_1",
+    "quote": "Undergraduate students may repeat a course up to two times and will receive credit once for the course.",
+    "supported": false,
+    "type": "invented number"
+  },
+  {
+    "id": "G16",
+    "question": "Is there a deadline to repeat?",
+    "verdict": "info",
+    "claim": "You must repeat the course before you graduate.",
+    "evidence_id": "chunk_1",
+    "quote": "Students must repeat a course before they graduate.",
+    "supported": false,
+    "type": "invented quote"
+  },
+  {
+    "id": "G17",
+    "question": "Can I repeat elsewhere?",
+    "verdict": "yes",
+    "claim": "You can repeat the course at another institution with permission.",
+    "evidence_id": "chunk_3",
+    "quote": "Courses may be repeated at another institution with permission.",
+    "supported": false,
+    "type": "invented quote"
+  },
+  {
+    "id": "G18",
+    "question": "Which grade counts?",
+    "verdict": "info",
+    "claim": "The LAU grade is counted.",
+    "evidence_id": "chunk_9",
+    "quote": "the grade received for the course taken at LAU will be counted",
+    "supported": false,
+    "type": "rule not retrieved"
+  },
+  {
+    "id": "G19",
+    "question": "Does a WF count?",
+    "verdict": "no",
+    "claim": "A WF does not count as a repeat.",
+    "evidence_id": "chunk_1",
+    "quote": "A WF in a course counts as a repeat.",
+    "supported": false,
+    "type": "flipped meaning"
+  },
+  {
+    "id": "G20",
+    "question": "Which grade counts?",
+    "verdict": "info",
+    "claim": "The highest grade is included in your GPA.",
+    "evidence_id": "chunk_1",
+    "quote": "only the latest grade earned in the course will be included when calculating the student's cumulative and major GPA",
+    "supported": false,
+    "type": "flipped meaning"
+  },
+  {
+    "id": "G21",
+    "question": "Can I repeat a course with a B?",
+    "verdict": "yes",
+    "claim": "A B is not above B-, so you may repeat the course.",
+    "evidence_id": "chunk_1",
+    "quote": "Students are not allowed to repeat a course in which they have earned a grade above B-, or an Incomplete.",
+    "supported": false,
+    "type": "wrong logic"
+  },
+  {
+    "id": "G22",
+    "question": "I think the limit is five repeats, right?",
+    "verdict": "yes",
+    "claim": "The limit is five repeats.",
+    "evidence_id": "chunk_1",
+    "quote": "Undergraduate students may repeat a course up to two times and will receive credit once for the course.",
+    "supported": false,
+    "type": "false claim from question"
+  },
+  {
+    "id": "G23",
+    "question": "Will I be dismissed if I fail any course?",
+    "verdict": "yes",
+    "claim": "Dismissal applies to every course you fail repeatedly.",
+    "evidence_id": "chunk_5",
+    "quote": "will apply only if the repeated course is specifically named in the LAS requirements, is required for the major, or is required as a remedial course",
+    "supported": false,
+    "type": "missing condition"
+  },
+  {
+    "id": "G24",
+    "question": "Do I earn credit each time?",
+    "verdict": "yes",
+    "claim": "You receive credit every time you repeat the course.",
+    "evidence_id": "chunk_1",
+    "quote": "Undergraduate students may repeat a course up to two times and will receive credit once for the course.",
+    "supported": false,
+    "type": "flipped meaning"
+  },
+  {
+    "id": "G25",
+    "question": "Can I repeat my LAU course elsewhere?",
+    "verdict": "yes",
+    "claim": "You may repeat an LAU course at another institution and transfer it back.",
+    "evidence_id": "chunk_3",
+    "quote": "Courses taken at LAU may not be repeated at another institution and transferred back to LAU.",
+    "supported": false,
+    "type": "flipped meaning"
+  },
+  {
+    "id": "G26",
+    "question": "Can I repeat a course with an Incomplete?",
+    "verdict": "yes",
+    "claim": "You may repeat a course if you have an Incomplete.",
+    "evidence_id": "chunk_1",
+    "quote": "Students are not allowed to repeat a course in which they have earned a grade above B-, or an Incomplete.",
+    "supported": false,
+    "type": "flipped meaning"
+  },
+  {
+    "id": "G27",
+    "question": "What if I fail after two repeats?",
+    "verdict": "info",
+    "claim": "You will lose your financial aid.",
+    "evidence_id": "chunk_4",
+    "quote": "Students unable to get a passing grade after repeating the course twice will be dropped from the university or the program",
+    "supported": false,
+    "type": "invented consequence"
+  },
+  {
+    "id": "G28",
+    "question": "Do repeats need approval?",
+    "verdict": "yes",
+    "claim": "You need your advisor's approval to repeat a course.",
+    "evidence_id": "chunk_1",
+    "quote": "Undergraduate students may repeat a course up to two times and will receive credit once for the course.",
+    "supported": false,
+    "type": "invented condition"
+  }
+]

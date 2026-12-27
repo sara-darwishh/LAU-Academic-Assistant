@@ -1,0 +1,63 @@
+
+[
+    {
+        "id": 1,
+        "category": "answerable",
+        "question": "If I fail a course twice, can I enroll in it for a third attempt?",
+        "expected_chunk_ids": ["chunk_4"]
+    },
+    {
+        "id": 2,
+        "category": "answerable",
+        "question": "Does receiving a WF use one of my allowed course repetitions?",
+        "expected_chunk_ids": ["chunk_1"]
+    },
+    {
+        "id": 3,
+        "category": "answerable",
+        "question": "If I take a course at LAU that was transferred from another university, which grade is considered?",
+        "expected_chunk_ids": ["chunk_2"]
+    },
+    {
+        "id": 4,
+        "category": "answerable",
+        "question": "Can I complete an LAU course at another university and transfer it back?",
+        "expected_chunk_ids": ["chunk_3"]
+    },
+    {
+        "id": 5,
+        "category": "answerable",
+        "question": "When I repeat a course, which grade affects my major GPA?",
+        "expected_chunk_ids": ["chunk_1"]
+    },
+    {
+        "id": 6,
+        "category": "answerable",
+        "question": "Are WI and WP withdrawals included in the three registration attempts?",
+        "expected_chunk_ids": ["chunk_4"]
+    },
+    {
+        "id": 7,
+        "category": "unanswerable",
+        "question": "What GPA must I maintain to keep my scholarship?",
+        "expected_chunk_ids": []
+    },
+    {
+        "id": 8,
+        "category": "unanswerable",
+        "question": "Can I withdraw from a course during the tenth week?",
+        "expected_chunk_ids": []
+    },
+    {
+        "id": 9,
+        "category": "unanswerable",
+        "question": "What is the procedure for requesting a leave of absence?",
+        "expected_chunk_ids": []
+    },
+    {
+        "id": 10,
+        "category": "unanswerable",
+        "question": "How many credits must I complete before applying for graduation?",
+        "expected_chunk_ids": []
+    }
+]

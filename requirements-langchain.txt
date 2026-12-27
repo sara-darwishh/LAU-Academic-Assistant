@@ -1,0 +1,5 @@
+# Only for experiments/langchain_agent.py and its notebook. Needs Python 3.10 or newer.
+langchain>=1.0
+langchain-openai>=1.0
+langchain-google-genai>=4.0
+jupyter

@@ -1,0 +1,7 @@
+# Enough to run the tests. No embedding model or API key is needed.
+numpy
+openai>=1.40
+python-dotenv
+fastapi
+pytest
+httpx

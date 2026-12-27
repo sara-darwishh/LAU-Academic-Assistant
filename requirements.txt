@@ -1,0 +1,6 @@
+numpy
+openai>=1.40
+sentence-transformers>=3.0
+python-dotenv
+fastapi
+uvicorn

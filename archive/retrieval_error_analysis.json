@@ -1,0 +1,32 @@
+{
+    "method": "semantic",
+    "total_questions": 15,
+    "correct_at_1": 13,
+    "correct_at_2": 15,
+    "questions_needing_improvement": [
+        {
+            "question_id": 1,
+            "question": "Can I retake a course if I got a C+?",
+            "expected": [
+                "chunk_1"
+            ],
+            "retrieved": [
+                "chunk_2",
+                "chunk_1"
+            ],
+            "category": "Correct chunk ranked second"
+        },
+        {
+            "question_id": 12,
+            "question": "What happens if I still cannot pass a course after repeating it twice?",
+            "expected": [
+                "chunk_4"
+            ],
+            "retrieved": [
+                "chunk_1",
+                "chunk_4"
+            ],
+            "category": "Correct chunk ranked second"
+        }
+    ]
+}

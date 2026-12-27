@@ -1,0 +1,53 @@
+
+[
+    {
+        "id": 1,
+        "question": "Can I appeal my academic dismissal?",
+        "expected_chunk_ids": []
+    },
+    {
+        "id": 2,
+        "question": "What is the deadline for withdrawing from a course?",
+        "expected_chunk_ids": []
+    },
+    {
+        "id": 3,
+        "question": "How can I appeal a final course grade?",
+        "expected_chunk_ids": []
+    },
+    {
+        "id": 4,
+        "question": "What is the minimum GPA required to graduate?",
+        "expected_chunk_ids": []
+    },
+    {
+        "id": 5,
+        "question": "How many absences are allowed before failing a course?",
+        "expected_chunk_ids": []
+    },
+    {
+        "id": 6,
+        "question": "What scholarships are available to undergraduate students?",
+        "expected_chunk_ids": []
+    },
+    {
+        "id": 7,
+        "question": "Can I register for courses after the registration deadline?",
+        "expected_chunk_ids": []
+    },
+    {
+        "id": 8,
+        "question": "How do I request an official academic transcript?",
+        "expected_chunk_ids": []
+    },
+    {
+        "id": 9,
+        "question": "What are the requirements for graduating with honors?",
+        "expected_chunk_ids": []
+    },
+    {
+        "id": 10,
+        "question": "Can I change my major after completing my first year?",
+        "expected_chunk_ids": []
+    }
+]

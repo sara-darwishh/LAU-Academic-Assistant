@@ -1,0 +1,59 @@
+[
+    {
+        "question_id": 1,
+        "question": "If I fail a course twice, can I enroll in it for a third attempt?",
+        "category": "answerable",
+        "expected_chunk_ids": [
+            "chunk_1",
+            "chunk_4"
+        ],
+        "retrieved_chunk_ids": [
+            "chunk_4",
+            "chunk_1"
+        ],
+        "retrieval_scores": {
+            "chunk_4": 0.6891,
+            "chunk_1": 0.6454
+        },
+        "answer": "Yes, you are allowed to register for a course up to three times total (meaning you can attempt it a third time after failing it twice). However, if you are unable to get a passing grade after repeating the course twice (three total attempts), you will be dropped from the university or the program, depending on whether the course is part of the Liberal Arts and Sciences (LAS) or part of the program requirements. Note that withdrawal types WI and WP are not counted toward this three-attempt limit.",
+        "is_refusal": false,
+        "cited_evidence_ids": [
+            "chunk_4"
+        ],
+        "invalid_evidence_ids": [],
+        "missing_expected_evidence_ids": [
+            "chunk_1"
+        ],
+        "expected_evidence_covered": false,
+        "all_citations_retrieved": true,
+        "passed": false,
+        "error": null
+    },
+    {
+        "question_id": 4,
+        "question": "Can I complete an LAU course at another university and transfer it back?",
+        "category": "answerable",
+        "expected_chunk_ids": [
+            "chunk_3"
+        ],
+        "retrieved_chunk_ids": [
+            "chunk_3",
+            "chunk_2"
+        ],
+        "retrieval_scores": {
+            "chunk_3": 0.6777,
+            "chunk_2": 0.6583
+        },
+        "answer": "Courses taken at LAU may not be repeated at another institution and transferred back to LAU.",
+        "is_refusal": false,
+        "cited_evidence_ids": [
+            "chunk_3"
+        ],
+        "invalid_evidence_ids": [],
+        "missing_expected_evidence_ids": [],
+        "expected_evidence_covered": true,
+        "all_citations_retrieved": true,
+        "passed": true,
+        "error": null
+    }
+]

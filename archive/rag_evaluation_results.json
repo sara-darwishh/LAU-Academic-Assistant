@@ -1,0 +1,616 @@
+[
+    {
+        "question_id": 1,
+        "question": "Can I retake a course if I got a C+?",
+        "category": "answerable",
+        "expected_chunk_ids": [
+            "chunk_1"
+        ],
+        "retrieved_chunk_ids": [
+            "chunk_2",
+            "chunk_1"
+        ],
+        "retrieval_scores": {
+            "chunk_2": 0.4847,
+            "chunk_1": 0.4777
+        },
+        "answer": "Yes, undergraduate students are allowed to repeat a course unless they have earned a grade above B- or an Incomplete. Since a C+ is not above B-, you can retake the course.",
+        "is_refusal": false,
+        "cited_evidence_ids": [
+            "chunk_1"
+        ],
+        "invalid_evidence_ids": [],
+        "expected_citation_found": true,
+        "all_citations_retrieved": true,
+        "passed": true,
+        "error": null
+    },
+    {
+        "question_id": 2,
+        "question": "What grade prevents me from repeating a course?",
+        "category": "answerable",
+        "expected_chunk_ids": [
+            "chunk_1"
+        ],
+        "retrieved_chunk_ids": [
+            "chunk_1",
+            "chunk_4"
+        ],
+        "retrieval_scores": {
+            "chunk_1": 0.7436,
+            "chunk_4": 0.5975
+        },
+        "answer": "Students are not allowed to repeat a course in which they have earned a grade above B-, or an Incomplete.",
+        "is_refusal": false,
+        "cited_evidence_ids": [
+            "chunk_1"
+        ],
+        "invalid_evidence_ids": [],
+        "expected_citation_found": true,
+        "all_citations_retrieved": true,
+        "passed": true,
+        "error": null
+    },
+    {
+        "question_id": 3,
+        "question": "Does a WF count as one of my course repeats?",
+        "category": "answerable",
+        "expected_chunk_ids": [
+            "chunk_1"
+        ],
+        "retrieved_chunk_ids": [
+            "chunk_1",
+            "chunk_4"
+        ],
+        "retrieval_scores": {
+            "chunk_1": 0.8098,
+            "chunk_4": 0.5833
+        },
+        "answer": "Yes, a WF in a course counts as a repeat.",
+        "is_refusal": false,
+        "cited_evidence_ids": [
+            "chunk_1"
+        ],
+        "invalid_evidence_ids": [],
+        "expected_citation_found": true,
+        "all_citations_retrieved": true,
+        "passed": true,
+        "error": null
+    },
+    {
+        "question_id": 4,
+        "question": "How many times can I retake a course?",
+        "category": "answerable",
+        "expected_chunk_ids": [
+            "chunk_1",
+            "chunk_4"
+        ],
+        "retrieved_chunk_ids": [
+            "chunk_1",
+            "chunk_4"
+        ],
+        "retrieval_scores": {
+            "chunk_1": 0.6457,
+            "chunk_4": 0.6101
+        },
+        "answer": "Undergraduate students may repeat a course up to two times, meaning you are not allowed to register for any course more than three times in total (not including withdrawal types WI and WP).",
+        "is_refusal": false,
+        "cited_evidence_ids": [
+            "chunk_1",
+            "chunk_4"
+        ],
+        "invalid_evidence_ids": [],
+        "expected_citation_found": true,
+        "all_citations_retrieved": true,
+        "passed": true,
+        "error": null
+    },
+    {
+        "question_id": 5,
+        "question": "What happens to my GPA when I repeat a course?",
+        "category": "answerable",
+        "expected_chunk_ids": [
+            "chunk_1"
+        ],
+        "retrieved_chunk_ids": [
+            "chunk_1",
+            "chunk_3"
+        ],
+        "retrieval_scores": {
+            "chunk_1": 0.7191,
+            "chunk_3": 0.505
+        },
+        "answer": "When you repeat a course, only the latest grade earned in the course will be included when calculating your cumulative and major GPA.",
+        "is_refusal": false,
+        "cited_evidence_ids": [
+            "chunk_1"
+        ],
+        "invalid_evidence_ids": [],
+        "expected_citation_found": true,
+        "all_citations_retrieved": true,
+        "passed": true,
+        "error": null
+    },
+    {
+        "question_id": 6,
+        "question": "If I transferred a course to LAU and register for it again at LAU, which grade counts?",
+        "category": "answerable",
+        "expected_chunk_ids": [
+            "chunk_2"
+        ],
+        "retrieved_chunk_ids": [
+            "chunk_2",
+            "chunk_3"
+        ],
+        "retrieval_scores": {
+            "chunk_2": 0.8807,
+            "chunk_3": 0.6391
+        },
+        "answer": "If you register for a course at LAU that has already been transferred from another institution, the grade received for the course taken at LAU will be counted.",
+        "is_refusal": false,
+        "cited_evidence_ids": [
+            "chunk_2"
+        ],
+        "invalid_evidence_ids": [],
+        "expected_citation_found": true,
+        "all_citations_retrieved": true,
+        "passed": true,
+        "error": null
+    },
+    {
+        "question_id": 7,
+        "question": "Does LAU count the grade I receive when I retake a previously transferred course?",
+        "category": "answerable",
+        "expected_chunk_ids": [
+            "chunk_2"
+        ],
+        "retrieved_chunk_ids": [
+            "chunk_2",
+            "chunk_3"
+        ],
+        "retrieval_scores": {
+            "chunk_2": 0.8445,
+            "chunk_3": 0.5921
+        },
+        "answer": "Yes, if you register for a course at LAU that has already been transferred from another institution, the grade you receive for the course taken at LAU will be counted.",
+        "is_refusal": false,
+        "cited_evidence_ids": [
+            "chunk_2"
+        ],
+        "invalid_evidence_ids": [],
+        "expected_citation_found": true,
+        "all_citations_retrieved": true,
+        "passed": true,
+        "error": null
+    },
+    {
+        "question_id": 8,
+        "question": "Can I take a course at another university to replace a course I originally completed at LAU?",
+        "category": "answerable",
+        "expected_chunk_ids": [
+            "chunk_3"
+        ],
+        "retrieved_chunk_ids": [
+            "chunk_3",
+            "chunk_2"
+        ],
+        "retrieval_scores": {
+            "chunk_3": 0.6268,
+            "chunk_2": 0.6123
+        },
+        "answer": "No, courses taken at LAU may not be repeated at another institution and transferred back to LAU.",
+        "is_refusal": false,
+        "cited_evidence_ids": [
+            "chunk_3"
+        ],
+        "invalid_evidence_ids": [],
+        "expected_citation_found": true,
+        "all_citations_retrieved": true,
+        "passed": true,
+        "error": null
+    },
+    {
+        "question_id": 9,
+        "question": "Can I repeat an LAU course elsewhere and transfer the new grade back?",
+        "category": "answerable",
+        "expected_chunk_ids": [
+            "chunk_3"
+        ],
+        "retrieved_chunk_ids": [
+            "chunk_3",
+            "chunk_2"
+        ],
+        "retrieval_scores": {
+            "chunk_3": 0.736,
+            "chunk_2": 0.7184
+        },
+        "answer": "Courses taken at LAU may not be repeated at another institution and transferred back to LAU.",
+        "is_refusal": false,
+        "cited_evidence_ids": [
+            "chunk_3"
+        ],
+        "invalid_evidence_ids": [],
+        "expected_citation_found": true,
+        "all_citations_retrieved": true,
+        "passed": true,
+        "error": null
+    },
+    {
+        "question_id": 10,
+        "question": "What is the maximum number of times I can register for a course?",
+        "category": "answerable",
+        "expected_chunk_ids": [
+            "chunk_4"
+        ],
+        "retrieved_chunk_ids": [
+            "chunk_4",
+            "chunk_1"
+        ],
+        "retrieval_scores": {
+            "chunk_4": 0.72,
+            "chunk_1": 0.5331
+        },
+        "answer": "You are not allowed to register for any course more than three times, not including withdrawal types WI and WP.",
+        "is_refusal": false,
+        "cited_evidence_ids": [
+            "chunk_4"
+        ],
+        "invalid_evidence_ids": [],
+        "expected_citation_found": true,
+        "all_citations_retrieved": true,
+        "passed": true,
+        "error": null
+    },
+    {
+        "question_id": 11,
+        "question": "Do WI and WP withdrawals count toward the maximum registration attempts?",
+        "category": "answerable",
+        "expected_chunk_ids": [
+            "chunk_4"
+        ],
+        "retrieved_chunk_ids": [
+            "chunk_4",
+            "chunk_1"
+        ],
+        "retrieval_scores": {
+            "chunk_4": 0.5682,
+            "chunk_1": 0.2484
+        },
+        "answer": "No, withdrawal types WI and WP do not count toward the maximum registration attempts.",
+        "is_refusal": false,
+        "cited_evidence_ids": [
+            "chunk_4"
+        ],
+        "invalid_evidence_ids": [],
+        "expected_citation_found": true,
+        "all_citations_retrieved": true,
+        "passed": true,
+        "error": null
+    },
+    {
+        "question_id": 12,
+        "question": "What happens if I still cannot pass a course after repeating it twice?",
+        "category": "answerable",
+        "expected_chunk_ids": [
+            "chunk_4"
+        ],
+        "retrieved_chunk_ids": [
+            "chunk_1",
+            "chunk_4"
+        ],
+        "retrieval_scores": {
+            "chunk_1": 0.7263,
+            "chunk_4": 0.614
+        },
+        "answer": "Students unable to get a passing grade after repeating the course twice will be dropped from the university or the program, depending on whether the course is part of the Liberal Arts and Sciences (LAS) or part of the program requirements.",
+        "is_refusal": false,
+        "cited_evidence_ids": [
+            "chunk_4"
+        ],
+        "invalid_evidence_ids": [],
+        "expected_citation_found": true,
+        "all_citations_retrieved": true,
+        "passed": true,
+        "error": null
+    },
+    {
+        "question_id": 13,
+        "question": "When can a student be dismissed from the university or removed from a program after repeating a course?",
+        "category": "answerable",
+        "expected_chunk_ids": [
+            "chunk_5",
+            "chunk_4"
+        ],
+        "retrieved_chunk_ids": [
+            "chunk_5",
+            "chunk_4"
+        ],
+        "retrieval_scores": {
+            "chunk_5": 0.7402,
+            "chunk_4": 0.549
+        },
+        "answer": "A student will be dropped from the university or the program if they are unable to get a passing grade after repeating the course twice (meaning they registered for the course three times in total), provided that the repeated course is specifically named in the LAS requirements, is required for the major, or is required as a remedial course.",
+        "is_refusal": false,
+        "cited_evidence_ids": [
+            "chunk_4",
+            "chunk_5"
+        ],
+        "invalid_evidence_ids": [],
+        "expected_citation_found": true,
+        "all_citations_retrieved": true,
+        "passed": true,
+        "error": null
+    },
+    {
+        "question_id": 14,
+        "question": "Does dismissal apply to every course that a student fails repeatedly?",
+        "category": "answerable",
+        "expected_chunk_ids": [
+            "chunk_5"
+        ],
+        "retrieved_chunk_ids": [
+            "chunk_5",
+            "chunk_1"
+        ],
+        "retrieval_scores": {
+            "chunk_5": 0.6715,
+            "chunk_1": 0.5883
+        },
+        "answer": "No, dismissal from the university or being dropped from a program will apply only if the repeatedly failed course is specifically named in the LAS requirements, is required for the major, or is required as a remedial course.",
+        "is_refusal": false,
+        "cited_evidence_ids": [
+            "chunk_5"
+        ],
+        "invalid_evidence_ids": [],
+        "expected_citation_found": true,
+        "all_citations_retrieved": true,
+        "passed": true,
+        "error": null
+    },
+    {
+        "question_id": 15,
+        "question": "Do remedial courses count as a condition for dismissal after repeated failures?",
+        "category": "answerable",
+        "expected_chunk_ids": [
+            "chunk_5"
+        ],
+        "retrieved_chunk_ids": [
+            "chunk_5",
+            "chunk_1"
+        ],
+        "retrieval_scores": {
+            "chunk_5": 0.7437,
+            "chunk_1": 0.5356
+        },
+        "answer": "Yes, dismissal from the university or being dropped from a program will apply if a repeated course is required as a remedial course.",
+        "is_refusal": false,
+        "cited_evidence_ids": [
+            "chunk_5"
+        ],
+        "invalid_evidence_ids": [],
+        "expected_citation_found": true,
+        "all_citations_retrieved": true,
+        "passed": true,
+        "error": null
+    },
+    {
+        "question_id": 1,
+        "question": "Can I appeal my academic dismissal?",
+        "category": "unanswerable",
+        "expected_chunk_ids": [],
+        "retrieved_chunk_ids": [
+            "chunk_5",
+            "chunk_4"
+        ],
+        "retrieval_scores": {
+            "chunk_5": 0.6016,
+            "chunk_4": 0.2856
+        },
+        "answer": "I cannot determine the answer from the available LAU regulations.",
+        "is_refusal": true,
+        "cited_evidence_ids": [],
+        "invalid_evidence_ids": [],
+        "expected_citation_found": false,
+        "all_citations_retrieved": true,
+        "passed": true,
+        "error": null
+    },
+    {
+        "question_id": 2,
+        "question": "What is the deadline for withdrawing from a course?",
+        "category": "unanswerable",
+        "expected_chunk_ids": [],
+        "retrieved_chunk_ids": [
+            "chunk_4",
+            "chunk_5"
+        ],
+        "retrieval_scores": {
+            "chunk_4": 0.4661,
+            "chunk_5": 0.4248
+        },
+        "answer": "I cannot determine the answer from the available LAU regulations.",
+        "is_refusal": true,
+        "cited_evidence_ids": [],
+        "invalid_evidence_ids": [],
+        "expected_citation_found": false,
+        "all_citations_retrieved": true,
+        "passed": true,
+        "error": null
+    },
+    {
+        "question_id": 3,
+        "question": "How can I appeal a final course grade?",
+        "category": "unanswerable",
+        "expected_chunk_ids": [],
+        "retrieved_chunk_ids": [
+            "chunk_1",
+            "chunk_4"
+        ],
+        "retrieval_scores": {
+            "chunk_1": 0.4061,
+            "chunk_4": 0.3605
+        },
+        "answer": "I cannot determine the answer from the available LAU regulations.",
+        "is_refusal": true,
+        "cited_evidence_ids": [],
+        "invalid_evidence_ids": [],
+        "expected_citation_found": false,
+        "all_citations_retrieved": true,
+        "passed": true,
+        "error": null
+    },
+    {
+        "question_id": 4,
+        "question": "What is the minimum GPA required to graduate?",
+        "category": "unanswerable",
+        "expected_chunk_ids": [],
+        "retrieved_chunk_ids": [
+            "chunk_4",
+            "chunk_1"
+        ],
+        "retrieval_scores": {
+            "chunk_4": 0.3524,
+            "chunk_1": 0.3085
+        },
+        "answer": "I cannot determine the answer from the available LAU regulations.",
+        "is_refusal": true,
+        "cited_evidence_ids": [],
+        "invalid_evidence_ids": [],
+        "expected_citation_found": false,
+        "all_citations_retrieved": true,
+        "passed": true,
+        "error": null
+    },
+    {
+        "question_id": 5,
+        "question": "How many absences are allowed before failing a course?",
+        "category": "unanswerable",
+        "expected_chunk_ids": [],
+        "retrieved_chunk_ids": [
+            "chunk_4",
+            "chunk_1"
+        ],
+        "retrieval_scores": {
+            "chunk_4": 0.6134,
+            "chunk_1": 0.4948
+        },
+        "answer": "I cannot determine the answer from the available LAU regulations.",
+        "is_refusal": true,
+        "cited_evidence_ids": [],
+        "invalid_evidence_ids": [],
+        "expected_citation_found": false,
+        "all_citations_retrieved": true,
+        "passed": true,
+        "error": null
+    },
+    {
+        "question_id": 6,
+        "question": "What scholarships are available to undergraduate students?",
+        "category": "unanswerable",
+        "expected_chunk_ids": [],
+        "retrieved_chunk_ids": [
+            "chunk_1",
+            "chunk_4"
+        ],
+        "retrieval_scores": {
+            "chunk_1": 0.1649,
+            "chunk_4": 0.1397
+        },
+        "answer": "I cannot determine the answer from the available LAU regulations.",
+        "is_refusal": true,
+        "cited_evidence_ids": [],
+        "invalid_evidence_ids": [],
+        "expected_citation_found": false,
+        "all_citations_retrieved": true,
+        "passed": true,
+        "error": null
+    },
+    {
+        "question_id": 7,
+        "question": "Can I register for courses after the registration deadline?",
+        "category": "unanswerable",
+        "expected_chunk_ids": [],
+        "retrieved_chunk_ids": [
+            "chunk_4",
+            "chunk_2"
+        ],
+        "retrieval_scores": {
+            "chunk_4": 0.5306,
+            "chunk_2": 0.4074
+        },
+        "answer": "I cannot determine the answer from the available LAU regulations.",
+        "is_refusal": true,
+        "cited_evidence_ids": [],
+        "invalid_evidence_ids": [],
+        "expected_citation_found": false,
+        "all_citations_retrieved": true,
+        "passed": true,
+        "error": null
+    },
+    {
+        "question_id": 8,
+        "question": "How do I request an official academic transcript?",
+        "category": "unanswerable",
+        "expected_chunk_ids": [],
+        "retrieved_chunk_ids": [
+            "chunk_2",
+            "chunk_4"
+        ],
+        "retrieval_scores": {
+            "chunk_2": 0.2319,
+            "chunk_4": 0.231
+        },
+        "answer": "I cannot determine the answer from the available LAU regulations.",
+        "is_refusal": true,
+        "cited_evidence_ids": [],
+        "invalid_evidence_ids": [],
+        "expected_citation_found": false,
+        "all_citations_retrieved": true,
+        "passed": true,
+        "error": null
+    },
+    {
+        "question_id": 9,
+        "question": "What are the requirements for graduating with honors?",
+        "category": "unanswerable",
+        "expected_chunk_ids": [],
+        "retrieved_chunk_ids": [
+            "chunk_1",
+            "chunk_4"
+        ],
+        "retrieval_scores": {
+            "chunk_1": 0.2995,
+            "chunk_4": 0.2881
+        },
+        "answer": "I cannot determine the answer from the available LAU regulations.",
+        "is_refusal": true,
+        "cited_evidence_ids": [],
+        "invalid_evidence_ids": [],
+        "expected_citation_found": false,
+        "all_citations_retrieved": true,
+        "passed": true,
+        "error": null
+    },
+    {
+        "question_id": 10,
+        "question": "Can I change my major after completing my first year?",
+        "category": "unanswerable",
+        "expected_chunk_ids": [],
+        "retrieved_chunk_ids": [
+            "chunk_2",
+            "chunk_5"
+        ],
+        "retrieval_scores": {
+            "chunk_2": 0.2691,
+            "chunk_5": 0.2482
+        },
+        "answer": "I cannot determine the answer from the available LAU regulations.",
+        "is_refusal": true,
+        "cited_evidence_ids": [],
+        "invalid_evidence_ids": [],
+        "expected_citation_found": false,
+        "all_citations_retrieved": true,
+        "passed": true,
+        "error": null
+    }
+]

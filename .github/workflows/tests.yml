@@ -1,0 +1,50 @@
+name: tests
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  python:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        python-version: ["3.9", "3.12"]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+      - run: pip install -r requirements-dev.txt
+      - if: matrix.python-version == '3.12'
+        run: pip install "langchain>=1.0" "langchain-openai>=1.0" "langchain-google-genai>=4.0"
+      - run: pytest
+      - run: python -m evals.run_grounding --code-only
+
+  web:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: web
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: npm ci
+      - run: npm test
+      - run: npm run build
+
+  # Real embedding model, no API key: does search still give the recorded scores?
+  docker:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: docker build -t lau-assistant .
+      - run: docker run --rm lau-assistant python -m evals.run_retrieval --origin retrieval_evaluation.json
+      - run: docker run --rm lau-assistant python -m evals.run_retrieval
+      - name: The server starts and the simulator answers
+        run: |
+          docker run -d --name app -p 8000:8000 lau-assistant
+          for i in $(seq 30); do curl -sf localhost:8000/health && break; sleep 1; done
+          curl -sf localhost:8000/ | grep -q root
+          curl -sf localhost:8000/simulate -H 'Content-Type: application/json' \
+            -d '{"gpa": 2.4, "credits": 45, "course_credits": 3, "old_grade": "D"}'

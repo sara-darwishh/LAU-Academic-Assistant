@@ -1,0 +1,334 @@
+[
+    {
+        "question_id": 1,
+        "question": "Can I retake a course if I got a C+?",
+        "category": "answerable",
+        "expected_chunk_ids": [
+            "chunk_1"
+        ],
+        "top_chunk_id": "chunk_2",
+        "top_score": 0.4847218966188911,
+        "second_score": 0.4777021893710208,
+        "score_margin": 0.007019707247870266,
+        "best_relevant_score": 0.4777021893710208,
+        "best_irrelevant_score": 0.4847218966188911
+    },
+    {
+        "question_id": 2,
+        "question": "What grade prevents me from repeating a course?",
+        "category": "answerable",
+        "expected_chunk_ids": [
+            "chunk_1"
+        ],
+        "top_chunk_id": "chunk_1",
+        "top_score": 0.7435819026455479,
+        "second_score": 0.5975413680639559,
+        "score_margin": 0.14604053458159205,
+        "best_relevant_score": 0.7435819026455479,
+        "best_irrelevant_score": 0.5975413680639559
+    },
+    {
+        "question_id": 3,
+        "question": "Does a WF count as one of my course repeats?",
+        "category": "answerable",
+        "expected_chunk_ids": [
+            "chunk_1"
+        ],
+        "top_chunk_id": "chunk_1",
+        "top_score": 0.8098273534464424,
+        "second_score": 0.5833481033329904,
+        "score_margin": 0.22647925011345205,
+        "best_relevant_score": 0.8098273534464424,
+        "best_irrelevant_score": 0.5833481033329904
+    },
+    {
+        "question_id": 4,
+        "question": "How many times can I retake a course?",
+        "category": "answerable",
+        "expected_chunk_ids": [
+            "chunk_4",
+            "chunk_1"
+        ],
+        "top_chunk_id": "chunk_1",
+        "top_score": 0.6457373545633975,
+        "second_score": 0.6101333139265819,
+        "score_margin": 0.03560404063681566,
+        "best_relevant_score": 0.6457373545633975,
+        "best_irrelevant_score": 0.5411032981543994
+    },
+    {
+        "question_id": 5,
+        "question": "What happens to my GPA when I repeat a course?",
+        "category": "answerable",
+        "expected_chunk_ids": [
+            "chunk_1"
+        ],
+        "top_chunk_id": "chunk_1",
+        "top_score": 0.719084047403686,
+        "second_score": 0.5050121771540651,
+        "score_margin": 0.21407187024962093,
+        "best_relevant_score": 0.719084047403686,
+        "best_irrelevant_score": 0.5050121771540651
+    },
+    {
+        "question_id": 6,
+        "question": "If I transferred a course to LAU and register for it again at LAU, which grade counts?",
+        "category": "answerable",
+        "expected_chunk_ids": [
+            "chunk_2"
+        ],
+        "top_chunk_id": "chunk_2",
+        "top_score": 0.8806814464144159,
+        "second_score": 0.6391193081093971,
+        "score_margin": 0.24156213830501883,
+        "best_relevant_score": 0.8806814464144159,
+        "best_irrelevant_score": 0.6391193081093971
+    },
+    {
+        "question_id": 7,
+        "question": "Does LAU count the grade I receive when I retake a previously transferred course?",
+        "category": "answerable",
+        "expected_chunk_ids": [
+            "chunk_2"
+        ],
+        "top_chunk_id": "chunk_2",
+        "top_score": 0.8445052632005839,
+        "second_score": 0.5921367112764537,
+        "score_margin": 0.2523685519241302,
+        "best_relevant_score": 0.8445052632005839,
+        "best_irrelevant_score": 0.5921367112764537
+    },
+    {
+        "question_id": 8,
+        "question": "Can I take a course at another university to replace a course I originally completed at LAU?",
+        "category": "answerable",
+        "expected_chunk_ids": [
+            "chunk_3"
+        ],
+        "top_chunk_id": "chunk_3",
+        "top_score": 0.6267732534226904,
+        "second_score": 0.6123355460921551,
+        "score_margin": 0.014437707330535288,
+        "best_relevant_score": 0.6267732534226904,
+        "best_irrelevant_score": 0.6123355460921551
+    },
+    {
+        "question_id": 9,
+        "question": "Can I repeat an LAU course elsewhere and transfer the new grade back?",
+        "category": "answerable",
+        "expected_chunk_ids": [
+            "chunk_3"
+        ],
+        "top_chunk_id": "chunk_3",
+        "top_score": 0.7360258623062313,
+        "second_score": 0.7183638216364121,
+        "score_margin": 0.017662040669819246,
+        "best_relevant_score": 0.7360258623062313,
+        "best_irrelevant_score": 0.7183638216364121
+    },
+    {
+        "question_id": 10,
+        "question": "What is the maximum number of times I can register for a course?",
+        "category": "answerable",
+        "expected_chunk_ids": [
+            "chunk_4"
+        ],
+        "top_chunk_id": "chunk_4",
+        "top_score": 0.72003021686146,
+        "second_score": 0.5331109048873537,
+        "score_margin": 0.18691931197410627,
+        "best_relevant_score": 0.72003021686146,
+        "best_irrelevant_score": 0.5331109048873537
+    },
+    {
+        "question_id": 11,
+        "question": "Do WI and WP withdrawals count toward the maximum registration attempts?",
+        "category": "answerable",
+        "expected_chunk_ids": [
+            "chunk_4"
+        ],
+        "top_chunk_id": "chunk_4",
+        "top_score": 0.5681958628620538,
+        "second_score": 0.2483617949257369,
+        "score_margin": 0.3198340679363169,
+        "best_relevant_score": 0.5681958628620538,
+        "best_irrelevant_score": 0.2483617949257369
+    },
+    {
+        "question_id": 12,
+        "question": "What happens if I still cannot pass a course after repeating it twice?",
+        "category": "answerable",
+        "expected_chunk_ids": [
+            "chunk_4"
+        ],
+        "top_chunk_id": "chunk_1",
+        "top_score": 0.7262984885831558,
+        "second_score": 0.6139531836750336,
+        "score_margin": 0.11234530490812222,
+        "best_relevant_score": 0.6139531836750336,
+        "best_irrelevant_score": 0.7262984885831558
+    },
+    {
+        "question_id": 13,
+        "question": "When can a student be dismissed from the university or removed from a program after repeating a course?",
+        "category": "answerable",
+        "expected_chunk_ids": [
+            "chunk_5",
+            "chunk_4"
+        ],
+        "top_chunk_id": "chunk_5",
+        "top_score": 0.7402055443567973,
+        "second_score": 0.5490063935563082,
+        "score_margin": 0.1911991508004891,
+        "best_relevant_score": 0.7402055443567973,
+        "best_irrelevant_score": 0.5195168124500643
+    },
+    {
+        "question_id": 14,
+        "question": "Does dismissal apply to every course that a student fails repeatedly?",
+        "category": "answerable",
+        "expected_chunk_ids": [
+            "chunk_5"
+        ],
+        "top_chunk_id": "chunk_5",
+        "top_score": 0.6715084650720811,
+        "second_score": 0.5882977323278414,
+        "score_margin": 0.08321073274423962,
+        "best_relevant_score": 0.6715084650720811,
+        "best_irrelevant_score": 0.5882977323278414
+    },
+    {
+        "question_id": 15,
+        "question": "Do remedial courses count as a condition for dismissal after repeated failures?",
+        "category": "answerable",
+        "expected_chunk_ids": [
+            "chunk_5"
+        ],
+        "top_chunk_id": "chunk_5",
+        "top_score": 0.7437332960293752,
+        "second_score": 0.5355629683324842,
+        "score_margin": 0.20817032769689103,
+        "best_relevant_score": 0.7437332960293752,
+        "best_irrelevant_score": 0.5355629683324842
+    },
+    {
+        "question_id": 1,
+        "question": "Can I appeal my academic dismissal?",
+        "category": "unanswerable",
+        "expected_chunk_ids": [],
+        "top_chunk_id": "chunk_5",
+        "top_score": 0.6015812771139065,
+        "second_score": 0.28560518266721807,
+        "score_margin": 0.31597609444668845,
+        "best_relevant_score": null,
+        "best_irrelevant_score": 0.6015812771139065
+    },
+    {
+        "question_id": 2,
+        "question": "What is the deadline for withdrawing from a course?",
+        "category": "unanswerable",
+        "expected_chunk_ids": [],
+        "top_chunk_id": "chunk_4",
+        "top_score": 0.46612739708090045,
+        "second_score": 0.424808117171394,
+        "score_margin": 0.04131927990950646,
+        "best_relevant_score": null,
+        "best_irrelevant_score": 0.46612739708090045
+    },
+    {
+        "question_id": 3,
+        "question": "How can I appeal a final course grade?",
+        "category": "unanswerable",
+        "expected_chunk_ids": [],
+        "top_chunk_id": "chunk_1",
+        "top_score": 0.40611705660457964,
+        "second_score": 0.36051811485845486,
+        "score_margin": 0.04559894174612478,
+        "best_relevant_score": null,
+        "best_irrelevant_score": 0.40611705660457964
+    },
+    {
+        "question_id": 4,
+        "question": "What is the minimum GPA required to graduate?",
+        "category": "unanswerable",
+        "expected_chunk_ids": [],
+        "top_chunk_id": "chunk_4",
+        "top_score": 0.35244214436711585,
+        "second_score": 0.3085386379302467,
+        "score_margin": 0.04390350643686913,
+        "best_relevant_score": null,
+        "best_irrelevant_score": 0.35244214436711585
+    },
+    {
+        "question_id": 5,
+        "question": "How many absences are allowed before failing a course?",
+        "category": "unanswerable",
+        "expected_chunk_ids": [],
+        "top_chunk_id": "chunk_4",
+        "top_score": 0.6133584644253333,
+        "second_score": 0.49483137621207696,
+        "score_margin": 0.1185270882132563,
+        "best_relevant_score": null,
+        "best_irrelevant_score": 0.6133584644253333
+    },
+    {
+        "question_id": 6,
+        "question": "What scholarships are available to undergraduate students?",
+        "category": "unanswerable",
+        "expected_chunk_ids": [],
+        "top_chunk_id": "chunk_1",
+        "top_score": 0.16487522115038594,
+        "second_score": 0.13972810230665395,
+        "score_margin": 0.025147118843731997,
+        "best_relevant_score": null,
+        "best_irrelevant_score": 0.16487522115038594
+    },
+    {
+        "question_id": 7,
+        "question": "Can I register for courses after the registration deadline?",
+        "category": "unanswerable",
+        "expected_chunk_ids": [],
+        "top_chunk_id": "chunk_4",
+        "top_score": 0.5305501149823245,
+        "second_score": 0.4074120410652977,
+        "score_margin": 0.1231380739170268,
+        "best_relevant_score": null,
+        "best_irrelevant_score": 0.5305501149823245
+    },
+    {
+        "question_id": 8,
+        "question": "How do I request an official academic transcript?",
+        "category": "unanswerable",
+        "expected_chunk_ids": [],
+        "top_chunk_id": "chunk_2",
+        "top_score": 0.23186170586093824,
+        "second_score": 0.2309580591398153,
+        "score_margin": 0.0009036467211229471,
+        "best_relevant_score": null,
+        "best_irrelevant_score": 0.23186170586093824
+    },
+    {
+        "question_id": 9,
+        "question": "What are the requirements for graduating with honors?",
+        "category": "unanswerable",
+        "expected_chunk_ids": [],
+        "top_chunk_id": "chunk_1",
+        "top_score": 0.2995059375517528,
+        "second_score": 0.2881258115625912,
+        "score_margin": 0.011380125989161605,
+        "best_relevant_score": null,
+        "best_irrelevant_score": 0.2995059375517528
+    },
+    {
+        "question_id": 10,
+        "question": "Can I change my major after completing my first year?",
+        "category": "unanswerable",
+        "expected_chunk_ids": [],
+        "top_chunk_id": "chunk_2",
+        "top_score": 0.2691380037170973,
+        "second_score": 0.24818411351367878,
+        "score_margin": 0.020953890203418507,
+        "best_relevant_score": null,
+        "best_irrelevant_score": 0.2691380037170973
+    }
+]

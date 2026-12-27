@@ -1,0 +1,259 @@
+[
+    {
+        "question_id": 1,
+        "question": "If I fail a course twice, can I enroll in it for a third attempt?",
+        "category": "answerable",
+        "expected_chunk_ids": [
+            "chunk_1",
+            "chunk_4"
+        ],
+        "retrieved_chunk_ids": [
+            "chunk_4",
+            "chunk_1"
+        ],
+        "retrieval_scores": {
+            "chunk_4": 0.6891,
+            "chunk_1": 0.6454
+        },
+        "answer": "Yes, you are allowed to register for a course up to three times total (meaning you can attempt it a third time after failing twice). However, if you are unable to get a passing grade after repeating the course twice, you will be dropped from the university or the program, depending on whether the course is part of the Liberal Arts and Sciences (LAS) or part of the program requirements.",
+        "is_refusal": false,
+        "cited_evidence_ids": [
+            "chunk_4"
+        ],
+        "invalid_evidence_ids": [],
+        "missing_expected_evidence_ids": [
+            "chunk_1"
+        ],
+        "expected_evidence_covered": false,
+        "all_citations_retrieved": true,
+        "passed": false,
+        "error": null
+    },
+    {
+        "question_id": 2,
+        "question": "Does receiving a WF use one of my allowed course repetitions?",
+        "category": "answerable",
+        "expected_chunk_ids": [
+            "chunk_1"
+        ],
+        "retrieved_chunk_ids": [
+            "chunk_1",
+            "chunk_4"
+        ],
+        "retrieval_scores": {
+            "chunk_1": 0.778,
+            "chunk_4": 0.5994
+        },
+        "answer": "Yes, a WF in a course counts as a repeat.",
+        "is_refusal": false,
+        "cited_evidence_ids": [
+            "chunk_1"
+        ],
+        "invalid_evidence_ids": [],
+        "missing_expected_evidence_ids": [],
+        "expected_evidence_covered": true,
+        "all_citations_retrieved": true,
+        "passed": true,
+        "error": null
+    },
+    {
+        "question_id": 3,
+        "question": "If I take a course at LAU that was transferred from another university, which grade is considered?",
+        "category": "answerable",
+        "expected_chunk_ids": [
+            "chunk_2"
+        ],
+        "retrieved_chunk_ids": [
+            "chunk_2",
+            "chunk_3"
+        ],
+        "retrieval_scores": {
+            "chunk_2": 0.8084,
+            "chunk_3": 0.5779
+        },
+        "answer": "If you register for a course at LAU that has already been transferred from another institution, the grade received for the course taken at LAU will be counted.",
+        "is_refusal": false,
+        "cited_evidence_ids": [
+            "chunk_2"
+        ],
+        "invalid_evidence_ids": [],
+        "missing_expected_evidence_ids": [],
+        "expected_evidence_covered": true,
+        "all_citations_retrieved": true,
+        "passed": true,
+        "error": null
+    },
+    {
+        "question_id": 4,
+        "question": "Can I complete an LAU course at another university and transfer it back?",
+        "category": "answerable",
+        "expected_chunk_ids": [
+            "chunk_3"
+        ],
+        "retrieved_chunk_ids": [
+            "chunk_3",
+            "chunk_2"
+        ],
+        "retrieval_scores": {
+            "chunk_3": 0.6777,
+            "chunk_2": 0.6583
+        },
+        "answer": "I cannot determine the answer from the available LAU regulations.",
+        "is_refusal": true,
+        "cited_evidence_ids": [],
+        "invalid_evidence_ids": [],
+        "missing_expected_evidence_ids": [
+            "chunk_3"
+        ],
+        "expected_evidence_covered": false,
+        "all_citations_retrieved": true,
+        "passed": false,
+        "error": null
+    },
+    {
+        "question_id": 5,
+        "question": "When I repeat a course, which grade affects my major GPA?",
+        "category": "answerable",
+        "expected_chunk_ids": [
+            "chunk_1"
+        ],
+        "retrieved_chunk_ids": [
+            "chunk_1",
+            "chunk_2"
+        ],
+        "retrieval_scores": {
+            "chunk_1": 0.6686,
+            "chunk_2": 0.4588
+        },
+        "answer": "When a course is repeated, only the latest grade earned in the course will be included when calculating your major GPA.",
+        "is_refusal": false,
+        "cited_evidence_ids": [
+            "chunk_1"
+        ],
+        "invalid_evidence_ids": [],
+        "missing_expected_evidence_ids": [],
+        "expected_evidence_covered": true,
+        "all_citations_retrieved": true,
+        "passed": true,
+        "error": null
+    },
+    {
+        "question_id": 6,
+        "question": "Are WI and WP withdrawals included in the three registration attempts?",
+        "category": "answerable",
+        "expected_chunk_ids": [
+            "chunk_4"
+        ],
+        "retrieved_chunk_ids": [
+            "chunk_4",
+            "chunk_2"
+        ],
+        "retrieval_scores": {
+            "chunk_4": 0.5384,
+            "chunk_2": 0.2717
+        },
+        "answer": "No, WI and WP withdrawal types are not included in the three registration attempts.",
+        "is_refusal": false,
+        "cited_evidence_ids": [
+            "chunk_4"
+        ],
+        "invalid_evidence_ids": [],
+        "missing_expected_evidence_ids": [],
+        "expected_evidence_covered": true,
+        "all_citations_retrieved": true,
+        "passed": true,
+        "error": null
+    },
+    {
+        "question_id": 7,
+        "question": "What GPA must I maintain to keep my scholarship?",
+        "category": "unanswerable",
+        "expected_chunk_ids": [],
+        "retrieved_chunk_ids": [
+            "chunk_1",
+            "chunk_4"
+        ],
+        "retrieval_scores": {
+            "chunk_1": 0.307,
+            "chunk_4": 0.2766
+        },
+        "answer": "I cannot determine the answer from the available LAU regulations.",
+        "is_refusal": true,
+        "cited_evidence_ids": [],
+        "invalid_evidence_ids": [],
+        "missing_expected_evidence_ids": [],
+        "expected_evidence_covered": true,
+        "all_citations_retrieved": true,
+        "passed": true,
+        "error": null
+    },
+    {
+        "question_id": 8,
+        "question": "Can I withdraw from a course during the tenth week?",
+        "category": "unanswerable",
+        "expected_chunk_ids": [],
+        "retrieved_chunk_ids": [
+            "chunk_4",
+            "chunk_5"
+        ],
+        "retrieval_scores": {
+            "chunk_4": 0.482,
+            "chunk_5": 0.3871
+        },
+        "answer": "I cannot determine the answer from the available LAU regulations.",
+        "is_refusal": true,
+        "cited_evidence_ids": [],
+        "invalid_evidence_ids": [],
+        "missing_expected_evidence_ids": [],
+        "expected_evidence_covered": true,
+        "all_citations_retrieved": true,
+        "passed": true,
+        "error": null
+    },
+    {
+        "question_id": 9,
+        "question": "What is the procedure for requesting a leave of absence?",
+        "category": "unanswerable",
+        "expected_chunk_ids": [],
+        "retrieved_chunk_ids": [
+            "chunk_5",
+            "chunk_3"
+        ],
+        "retrieval_scores": {
+            "chunk_5": 0.331,
+            "chunk_3": 0.1745
+        },
+        "answer": "I cannot determine the answer from the available LAU regulations.",
+        "is_refusal": true,
+        "cited_evidence_ids": [],
+        "invalid_evidence_ids": [],
+        "missing_expected_evidence_ids": [],
+        "expected_evidence_covered": true,
+        "all_citations_retrieved": true,
+        "passed": true,
+        "error": null
+    },
+    {
+        "question_id": 10,
+        "question": "How many credits must I complete before applying for graduation?",
+        "category": "unanswerable",
+        "expected_chunk_ids": [],
+        "retrieved_chunk_ids": [
+            "chunk_1",
+            "chunk_4"
+        ],
+        "retrieval_scores": {
+            "chunk_1": 0.4507,
+            "chunk_4": 0.4122
+        },
+        "answer": "I cannot determine the answer from the available LAU regulations.",
+        "is_refusal": true,
+        "cited_evidence_ids": [],
+        "invalid_evidence_ids": [],
+        "missing_expected_evidence_ids": [],
+        "expected_evidence_covered": true,
+        "all_citations_retrieved": true,
+        "passed": true,
+        "error": null
+    }
+]

@@ -1,0 +1,11 @@
+{
+    "method": "hybrid",
+    "weights": {
+        "semantic": 0.7,
+        "keyword": 0.3
+    },
+    "total_questions": 15,
+    "mean_recall_at_1": 0.6666666666666666,
+    "mean_recall_at_2": 0.9333333333333333,
+    "mrr_at_2": 0.8333333333333334
+}
