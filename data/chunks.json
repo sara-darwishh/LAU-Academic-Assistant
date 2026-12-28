@@ -4,6 +4,9 @@
         "text": "Rule I.1 – Course Repetition and Grades\n\nUndergraduate students may repeat a course up to two times and will receive credit once for the course.\n\nA WF in a course counts as a repeat.\n\nStudents are not allowed to repeat a course in which they have earned a grade above B-, or an Incomplete.\n\nWhen a course is repeated, only the latest grade earned in the course will be included when calculating the student's cumulative and major GPA.",
         "metadata": {
             "document": "LAU Academic Catalog",
+            "topic": "course_repetition",
+            "wording": "official",
+            "last_verified": "2026-12-28",
             "academic_year": "2026-2027",
             "section": "General Academic Rules",
             "subsection": "I. Repeating Courses",
@@ -17,6 +20,9 @@
         "text": "Rule I.2 – Previously Transferred Courses\n\nIf a student registers for a course at LAU that has already been transferred from another institution, the grade received for the course taken at LAU will be counted.",
         "metadata": {
             "document": "LAU Academic Catalog",
+            "topic": "course_repetition",
+            "wording": "official",
+            "last_verified": "2026-12-28",
             "academic_year": "2026-2027",
             "section": "General Academic Rules",
             "subsection": "I. Repeating Courses",
@@ -30,6 +36,9 @@
         "text": "Rule I.3 – Repeating LAU Courses at Other Institutions\n\nCourses taken at LAU may not be repeated at another institution and transferred back to LAU.",
         "metadata": {
             "document": "LAU Academic Catalog",
+            "topic": "course_repetition",
+            "wording": "official",
+            "last_verified": "2026-12-28",
             "academic_year": "2026-2027",
             "section": "General Academic Rules",
             "subsection": "I. Repeating Courses",
@@ -43,6 +52,9 @@
         "text": "Rule I.4 – Maximum Registration Attempts\n\nStudents are not allowed to register for any course more than three times, not including withdrawal types WI and WP.\n\nStudents unable to get a passing grade after repeating the course twice will be dropped from the university or the program, depending on whether the course is part of the Liberal Arts and Sciences (LAS) or part of the program requirements.",
         "metadata": {
             "document": "LAU Academic Catalog",
+            "topic": "course_repetition",
+            "wording": "official",
+            "last_verified": "2026-12-28",
             "academic_year": "2026-2027",
             "section": "General Academic Rules",
             "subsection": "I. Repeating Courses",
@@ -56,12 +68,687 @@
         "text": "Rule I.5 – Conditions for Dismissal or Removal from a Program\n\nDismissal from the university or being dropped from a program will apply only if the repeated course is specifically named in the LAS requirements, is required for the major, or is required as a remedial course.",
         "metadata": {
             "document": "LAU Academic Catalog",
+            "topic": "course_repetition",
+            "wording": "official",
+            "last_verified": "2026-12-28",
             "academic_year": "2026-2027",
             "section": "General Academic Rules",
             "subsection": "I. Repeating Courses",
             "rule_id": "I.5",
             "rule_title": "Conditions for Dismissal or Removal from a Program",
             "source_url": "https://catalog.lau.edu.lb/2026-2027/undergraduate/academic-rules-procedures.php"
+        }
+    },
+    {
+        "chunk_id": "chunk_6",
+        "text": "Rule B.1 – Asking to Change Major\n\nA student may ask the school concerned for a change of major at any time.\n\nAsking does not guarantee acceptance. The decision takes into account any conditions set by the Admissions Office and the student's academic performance at LAU.\n\nA place in the new major must also be available.",
+        "metadata": {
+            "document": "LAU Academic Catalog",
+            "topic": "change_of_major",
+            "wording": "condensed",
+            "last_verified": "2026-12-28",
+            "academic_year": "2026-2027",
+            "section": "General Academic Rules",
+            "subsection": "B. Change of Major",
+            "rule_id": "B.1",
+            "rule_title": "Asking to Change Major",
+            "source_url": "https://catalog.lau.edu.lb/2026-2027/undergraduate/academic-rules-procedures.php"
+        }
+    },
+    {
+        "chunk_id": "chunk_7",
+        "text": "Rule B.2 – Excluding Old Grades from the GPA After a Change of Major\n\nOnce a change of major is approved, the student may choose to leave the grades of up to 3 LAU courses out of the GPA. The courses must belong to the old major's requirements and must not be required in the new major.\n\nB- is the highest grade that can be left out.\n\nThis option also covers students who change to \"Undecided\" or were enrolled as \"Undecided\".",
+        "metadata": {
+            "document": "LAU Academic Catalog",
+            "topic": "change_of_major",
+            "wording": "condensed",
+            "last_verified": "2026-12-28",
+            "academic_year": "2026-2027",
+            "section": "General Academic Rules",
+            "subsection": "B. Change of Major",
+            "rule_id": "B.2",
+            "rule_title": "Excluding Old Grades from the GPA After a Change of Major",
+            "source_url": "https://catalog.lau.edu.lb/2026-2027/undergraduate/academic-rules-procedures.php"
+        }
+    },
+    {
+        "chunk_id": "chunk_8",
+        "text": "Rule B.3 – Grade Exclusion Can Be Used Once\n\nA student can use the option of excluding up to three course grades (9 credits) from the GPA only once during their studies at LAU.",
+        "metadata": {
+            "document": "LAU Academic Catalog",
+            "topic": "change_of_major",
+            "wording": "condensed",
+            "last_verified": "2026-12-28",
+            "academic_year": "2026-2027",
+            "section": "General Academic Rules",
+            "subsection": "B. Change of Major",
+            "rule_id": "B.3",
+            "rule_title": "Grade Exclusion Can Be Used Once",
+            "source_url": "https://catalog.lau.edu.lb/2026-2027/undergraduate/academic-rules-procedures.php"
+        }
+    },
+    {
+        "chunk_id": "chunk_9",
+        "text": "Rule B.4 – Deadline to Request Grade Exclusion\n\nThe request to exclude grades goes to the Registrar's Office no later than one semester after the change of major.\n\nIt cannot be made after graduating, or after being away from the university for more than two consecutive semesters.\n\nThis applies to a change of major within one school and to a move from one school to another.",
+        "metadata": {
+            "document": "LAU Academic Catalog",
+            "topic": "change_of_major",
+            "wording": "condensed",
+            "last_verified": "2026-12-28",
+            "academic_year": "2026-2027",
+            "section": "General Academic Rules",
+            "subsection": "B. Change of Major",
+            "rule_id": "B.4",
+            "rule_title": "Deadline to Request Grade Exclusion",
+            "source_url": "https://catalog.lau.edu.lb/2026-2027/undergraduate/academic-rules-procedures.php"
+        }
+    },
+    {
+        "chunk_id": "chunk_10",
+        "text": "Rule B.5 – Going Back After Excluding Grades\n\nA student who has excluded grades after a change of major may not go back to the old major.\n\nThat student also may not change to any other major that requires a course whose grade was excluded.",
+        "metadata": {
+            "document": "LAU Academic Catalog",
+            "topic": "change_of_major",
+            "wording": "condensed",
+            "last_verified": "2026-12-28",
+            "academic_year": "2026-2027",
+            "section": "General Academic Rules",
+            "subsection": "B. Change of Major",
+            "rule_id": "B.5",
+            "rule_title": "Going Back After Excluding Grades",
+            "source_url": "https://catalog.lau.edu.lb/2026-2027/undergraduate/academic-rules-procedures.php"
+        }
+    },
+    {
+        "chunk_id": "chunk_11",
+        "text": "Rule M.1 – Change of Major Form and First Semester\n\nStudents apply for a new major with the online Change of Major form.\n\nThe form cannot be submitted during a student's first semester at LAU.\n\nStudents who want a major in the School of Engineering should check that they meet that school's requirements before they submit the form.",
+        "metadata": {
+            "document": "LAU Registrar's Office website",
+            "topic": "change_of_major",
+            "wording": "condensed",
+            "last_verified": "2026-12-28",
+            "academic_year": "Not stated on the page",
+            "section": "Forms and Petitions",
+            "subsection": "Change of Major",
+            "rule_id": "M.1",
+            "rule_title": "Change of Major Form and First Semester",
+            "source_url": "https://registrar.lau.edu.lb/services-procedures/registration/forms-petitions/"
+        }
+    },
+    {
+        "chunk_id": "chunk_12",
+        "text": "Rule M.2 – Moving to Engineering from a Non-Engineering Major\n\nThese requirements are for current LAU students outside engineering who want an engineering major.\n\nThe student needs an overall GPA of 2.0 or above, a grade of B or above in one sophomore-level math course, and a grade of B or above in one sophomore-level science course.\n\nThe criteria in Section A of the School of Engineering Admissions Guide also apply.\n\nThe decision looks at the student's whole record, including school results, transcripts, repeated courses, and W and F grades.",
+        "metadata": {
+            "document": "LAU School of Engineering website",
+            "topic": "change_of_major",
+            "wording": "condensed",
+            "last_verified": "2026-12-28",
+            "academic_year": "Not stated on the page",
+            "section": "For Undergraduate Students",
+            "subsection": "Changing Your Major",
+            "rule_id": "M.2",
+            "rule_title": "Moving to Engineering from a Non-Engineering Major",
+            "source_url": "https://soe.lau.edu.lb/students/undergraduate/changing-major.php"
+        }
+    },
+    {
+        "chunk_id": "chunk_13",
+        "text": "Rule M.3 – Changing Major Within Engineering\n\nThese requirements are for current engineering students who want another engineering major.\n\nThe student needs an overall GPA of 2.0 or above and must have met any Conditional Admission requirements.\n\nThe decision looks at the student's whole record, including repeated courses and W and F grades.",
+        "metadata": {
+            "document": "LAU School of Engineering website",
+            "topic": "change_of_major",
+            "wording": "condensed",
+            "last_verified": "2026-12-28",
+            "academic_year": "Not stated on the page",
+            "section": "For Undergraduate Students",
+            "subsection": "Changing Your Major",
+            "rule_id": "M.3",
+            "rule_title": "Changing Major Within Engineering",
+            "source_url": "https://soe.lau.edu.lb/students/undergraduate/changing-major.php"
+        }
+    },
+    {
+        "chunk_id": "chunk_14",
+        "text": "Rule M.4 – Engineering Change of Major: Petition, Transcript and Deadline\n\nA petition to change to an engineering major, or between engineering majors, must include an updated transcript.\n\nIt must be submitted by the end of the second week of the term. This applies to the fall, spring and summer terms.",
+        "metadata": {
+            "document": "LAU School of Engineering website",
+            "topic": "change_of_major",
+            "wording": "condensed",
+            "last_verified": "2026-12-28",
+            "academic_year": "Not stated on the page",
+            "section": "For Undergraduate Students",
+            "subsection": "Changing Your Major",
+            "rule_id": "M.4",
+            "rule_title": "Engineering Change of Major: Petition, Transcript and Deadline",
+            "source_url": "https://soe.lau.edu.lb/students/undergraduate/changing-major.php"
+        }
+    },
+    {
+        "chunk_id": "chunk_15",
+        "text": "Rule D.1 – Minimum Grade for Transferring a Course\n\nA course can be transferred to LAU only if its grade is equivalent to a grade of C or above.",
+        "metadata": {
+            "document": "LAU Academic Catalog",
+            "topic": "transfer_credits",
+            "wording": "condensed",
+            "last_verified": "2026-12-28",
+            "academic_year": "2026-2027",
+            "section": "General Academic Rules",
+            "subsection": "D. Transfer of Credit",
+            "rule_id": "D.1",
+            "rule_title": "Minimum Grade for Transferring a Course",
+            "source_url": "https://catalog.lau.edu.lb/2026-2027/undergraduate/academic-rules-procedures.php"
+        }
+    },
+    {
+        "chunk_id": "chunk_16",
+        "text": "Rule D.2 – Transferred Courses on the Transcript and in the GPA\n\nA transferred course appears on the LAU transcript as T.\n\nTransferred courses are not included in the GPA calculation.",
+        "metadata": {
+            "document": "LAU Academic Catalog",
+            "topic": "transfer_credits",
+            "wording": "condensed",
+            "last_verified": "2026-12-28",
+            "academic_year": "2026-2027",
+            "section": "General Academic Rules",
+            "subsection": "D. Transfer of Credit",
+            "rule_id": "D.2",
+            "rule_title": "Transferred Courses on the Transcript and in the GPA",
+            "source_url": "https://catalog.lau.edu.lb/2026-2027/undergraduate/academic-rules-procedures.php"
+        }
+    },
+    {
+        "chunk_id": "chunk_17",
+        "text": "Rule D.3 – Credits a Transfer Student Must Complete at LAU\n\nThis rule is for students who transfer to LAU from another university.\n\nThey must complete at LAU at least 50 percent of the credits of the required major. They must also spend two semesters in residency and complete a minimum of 30 credits at LAU.",
+        "metadata": {
+            "document": "LAU Academic Catalog",
+            "topic": "transfer_credits",
+            "wording": "condensed",
+            "last_verified": "2026-12-28",
+            "academic_year": "2026-2027",
+            "section": "General Academic Rules",
+            "subsection": "D. Transfer of Credit",
+            "rule_id": "D.3",
+            "rule_title": "Credits a Transfer Student Must Complete at LAU",
+            "source_url": "https://catalog.lau.edu.lb/2026-2027/undergraduate/academic-rules-procedures.php"
+        }
+    },
+    {
+        "chunk_id": "chunk_18",
+        "text": "Rule D.4 – Older Credits and Who Assesses Them\n\nLAU has no formal expiry date for university credits, but older courses are less likely to be transferred.\n\nThe department or program chair assesses the credits of transfer students and returning LAU students. The chair considers how relevant and how recent the courses are, and the reputation of the institution.\n\nAs a rule of thumb, courses older than 10 years in STEM majors or contemporary areas will most likely not be transferred.",
+        "metadata": {
+            "document": "LAU Academic Catalog",
+            "topic": "transfer_credits",
+            "wording": "condensed",
+            "last_verified": "2026-12-28",
+            "academic_year": "2026-2027",
+            "section": "General Academic Rules",
+            "subsection": "D. Transfer of Credit",
+            "rule_id": "D.4",
+            "rule_title": "Older Credits and Who Assesses Them",
+            "source_url": "https://catalog.lau.edu.lb/2026-2027/undergraduate/academic-rules-procedures.php"
+        }
+    },
+    {
+        "chunk_id": "chunk_19",
+        "text": "Rule X.1 – Current LAU Students: Courses at Another University in Lebanon\n\nThis rule is for students enrolled at LAU who want to take a course at another university in Lebanon.\n\nCross-registration may be allowed only in the last term before the student is expected to graduate. The course must be required for graduation and not offered on any LAU campus.\n\nLAU must have an agreement with the other university. The course cannot be a repeat, it is treated as a transfer course, and the student pays at LAU.",
+        "metadata": {
+            "document": "LAU Academic Catalog",
+            "topic": "courses_elsewhere",
+            "wording": "condensed",
+            "last_verified": "2026-12-28",
+            "academic_year": "2026-2027",
+            "section": "Registration Rules",
+            "subsection": "I. Cross Registration",
+            "rule_id": "X.1",
+            "rule_title": "Current LAU Students: Courses at Another University in Lebanon",
+            "source_url": "https://catalog.lau.edu.lb/2026-2027/undergraduate/academic-rules-procedures.php"
+        }
+    },
+    {
+        "chunk_id": "chunk_20",
+        "text": "Rule X.2 – How to Cross-Register at Another University in Lebanon\n\nThe student fills out the Cross-Registration form and a Regular Registration form, and both must be approved by the advisor and the department chairperson.\n\nThe LAU Business Office and Registrar's Office must also sign. The forms then go to the Registrar's Office of the other university, and the signed copies come back to the LAU Registrar's Office.\n\nA course taken at the other institution gets no credit if this procedure is not followed.",
+        "metadata": {
+            "document": "LAU Academic Catalog",
+            "topic": "courses_elsewhere",
+            "wording": "condensed",
+            "last_verified": "2026-12-28",
+            "academic_year": "2026-2027",
+            "section": "Registration Rules",
+            "subsection": "I. Cross Registration",
+            "rule_id": "X.2",
+            "rule_title": "How to Cross-Register at Another University in Lebanon",
+            "source_url": "https://catalog.lau.edu.lb/2026-2027/undergraduate/academic-rules-procedures.php"
+        }
+    },
+    {
+        "chunk_id": "chunk_21",
+        "text": "Rule X.3 – Current LAU Students: Courses at a University Outside Lebanon\n\nThis rule is for students enrolled at LAU who want to take courses at a university outside Lebanon.\n\nThe Academic School Council must approve the course before it is taken. The student must give the Council the catalog, the course description and the syllabus.\n\nThe course cannot be a repeat and cannot be among the last 30 credits needed for graduation. It counts as a transfer course, so it needs a grade of C or above and is not included in the GPA.",
+        "metadata": {
+            "document": "LAU Academic Catalog",
+            "topic": "courses_elsewhere",
+            "wording": "condensed",
+            "last_verified": "2026-12-28",
+            "academic_year": "2026-2027",
+            "section": "Registration Rules",
+            "subsection": "I. Cross Registration",
+            "rule_id": "X.3",
+            "rule_title": "Current LAU Students: Courses at a University Outside Lebanon",
+            "source_url": "https://catalog.lau.edu.lb/2026-2027/undergraduate/academic-rules-procedures.php"
+        }
+    },
+    {
+        "chunk_id": "chunk_22",
+        "text": "Rule X.4 – Petition to Transfer Courses from Another University\n\nCurrent students use the Approval/Prior-Approval petition to transfer courses that they plan to take, or have already completed, at another university.\n\nThe petition is only for students who have more than 30 credits left to complete at LAU.",
+        "metadata": {
+            "document": "LAU Registrar's Office website",
+            "topic": "courses_elsewhere",
+            "wording": "condensed",
+            "last_verified": "2026-12-28",
+            "academic_year": "Not stated on the page",
+            "section": "Forms and Petitions",
+            "subsection": "Approval/Prior-Approval for Transferring Courses from Other Universities",
+            "rule_id": "X.4",
+            "rule_title": "Petition to Transfer Courses from Another University",
+            "source_url": "https://registrar.lau.edu.lb/services-procedures/registration/forms-petitions/"
+        }
+    },
+    {
+        "chunk_id": "chunk_23",
+        "text": "Rule T.1 – Transferring to LAU: Process and Required Documents\n\nWhen a student from another university applies to LAU, the Admissions Office starts a Transfer of Credits form for them.\n\nThe student must provide an official transcript from the other university and a detailed description of each course to be transferred. Some courses also need more information, such as a syllabus.\n\nThe student gets an email when the form is complete and can then see the transferred credits on the LAU portal.",
+        "metadata": {
+            "document": "LAU Registrar's Office website",
+            "topic": "transfer_credits",
+            "wording": "condensed",
+            "last_verified": "2026-12-28",
+            "academic_year": "Not stated on the page",
+            "section": "Services and Procedures",
+            "subsection": "Transfer of Credits",
+            "rule_id": "T.1",
+            "rule_title": "Transferring to LAU: Process and Required Documents",
+            "source_url": "https://registrar.lau.edu.lb/services-procedures/transfer-credits/"
+        }
+    },
+    {
+        "chunk_id": "chunk_24",
+        "text": "Rule T.2 – Who Evaluates Transferred Courses\n\nThe chairperson of the relevant LAU department evaluates each course and decides the equivalent LAU course and number of credits.\n\nA course may have no LAU equivalent. The student must then take the required course at LAU, and the other course may count as a free elective if that applies.\n\nRules can differ by program. Engineering, medical and business programs may be stricter, especially for core courses.",
+        "metadata": {
+            "document": "LAU Registrar's Office website",
+            "topic": "transfer_credits",
+            "wording": "condensed",
+            "last_verified": "2026-12-28",
+            "academic_year": "Not stated on the page",
+            "section": "Services and Procedures",
+            "subsection": "Transfer of Credits",
+            "rule_id": "T.2",
+            "rule_title": "Who Evaluates Transferred Courses",
+            "source_url": "https://registrar.lau.edu.lb/services-procedures/transfer-credits/"
+        }
+    },
+    {
+        "chunk_id": "chunk_25",
+        "text": "Rule T.3 – Converting ECTS Credits\n\nTransferred courses follow the LAU credit system.\n\nECTS credits are converted by multiplying them by 0.6 to get LAU credits.",
+        "metadata": {
+            "document": "LAU Registrar's Office website",
+            "topic": "transfer_credits",
+            "wording": "condensed",
+            "last_verified": "2026-12-28",
+            "academic_year": "Not stated on the page",
+            "section": "Services and Procedures",
+            "subsection": "Transfer of Credits",
+            "rule_id": "T.3",
+            "rule_title": "Converting ECTS Credits",
+            "source_url": "https://registrar.lau.edu.lb/services-procedures/transfer-credits/"
+        }
+    },
+    {
+        "chunk_id": "chunk_26",
+        "text": "Rule T.4 – Transferring from a University LAU Does Not Recognize\n\nA student from a university that LAU does not recognize may be accepted conditionally, on probation, with no transfer of credits at first.\n\nThe student must complete 12 new credits in the first semester at LAU with a GPA of at least 2.50. After that, the student may petition the school for a transfer of credits.\n\nThe Admissions Office can say whether a university is recognized by LAU.",
+        "metadata": {
+            "document": "LAU Admissions website",
+            "topic": "transfer_credits",
+            "wording": "condensed",
+            "last_verified": "2026-12-28",
+            "academic_year": "Not stated on the page",
+            "section": "Apply as a Transfer Student",
+            "subsection": "Step 4: Which credits can be transferred",
+            "rule_id": "T.4",
+            "rule_title": "Transferring from a University LAU Does Not Recognize",
+            "source_url": "https://www.lau.edu.lb/apply/transfer-student.php"
+        }
+    },
+    {
+        "chunk_id": "chunk_27",
+        "text": "Rule S.1 – Overview of LAU Scholarships for Undergraduates\n\nTwo types of LAU scholarship need an application: the Merit Scholarship, which covers 100 percent of tuition, and the Athletic Scholarship.\n\nOther scholarships are given without an application: SAT Scholarships (50 percent of tuition), Entrance Scholarships (10 to 30 percent), Honor Scholarships for continuing students (10 percent) and Competition-Based Awards.",
+        "metadata": {
+            "document": "LAU Financial Aid and Scholarships website",
+            "topic": "scholarships",
+            "wording": "condensed",
+            "last_verified": "2026-12-28",
+            "academic_year": "Not stated on the page",
+            "section": "Financial Aid and Scholarships",
+            "subsection": "Scholarships",
+            "rule_id": "S.1",
+            "rule_title": "Overview of LAU Scholarships for Undergraduates",
+            "source_url": "https://www.lau.edu.lb/apply/financial-aid/scholarships.php"
+        }
+    },
+    {
+        "chunk_id": "chunk_28",
+        "text": "Rule S.2 – Merit Scholarship: Eligibility\n\nThe Merit Scholarship covers 100 percent of tuition. It is for students who are still in their final year of secondary school.\n\nApplicants must be Lebanese citizens preparing for the Lebanese, French or International Baccalaureate. They must show academic excellence, extracurricular involvement and leadership skills, and submit SAT scores.\n\nMeeting these requirements allows a student to apply. It does not guarantee the scholarship.",
+        "metadata": {
+            "document": "LAU Financial Aid and Scholarships website",
+            "topic": "scholarships",
+            "wording": "condensed",
+            "last_verified": "2026-12-28",
+            "academic_year": "Not stated on the page",
+            "section": "Financial Aid and Scholarships",
+            "subsection": "Scholarships",
+            "rule_id": "S.2",
+            "rule_title": "Merit Scholarship: Eligibility",
+            "source_url": "https://www.lau.edu.lb/apply/financial-aid/scholarships.php"
+        }
+    },
+    {
+        "chunk_id": "chunk_29",
+        "text": "Rule S.3 – Merit Scholarship: How to Apply\n\nThe student first applies for admission to LAU and then completes the online Merit Scholarship application by 31 January.\n\nOnly complete applications, with all required documents, that arrive by 31 January are considered.",
+        "metadata": {
+            "document": "LAU Financial Aid and Scholarships website",
+            "topic": "scholarships",
+            "wording": "condensed",
+            "last_verified": "2026-12-28",
+            "academic_year": "Not stated on the page",
+            "section": "Financial Aid and Scholarships",
+            "subsection": "Scholarships",
+            "rule_id": "S.3",
+            "rule_title": "Merit Scholarship: How to Apply",
+            "source_url": "https://www.lau.edu.lb/apply/financial-aid/scholarships.php"
+        }
+    },
+    {
+        "chunk_id": "chunk_30",
+        "text": "Rule S.4 – Athletic Scholarship\n\nThe Athletic Scholarship is for newly admitted students with outstanding athletic ability and achievement.\n\nThe student emails the Athletic Scholarship application form to the Athletics Office no later than 30 May, with documents that show their ability and achievements in the sport.\n\nA selection committee reviews the applications.",
+        "metadata": {
+            "document": "LAU Financial Aid and Scholarships website",
+            "topic": "scholarships",
+            "wording": "condensed",
+            "last_verified": "2026-12-28",
+            "academic_year": "Not stated on the page",
+            "section": "Financial Aid and Scholarships",
+            "subsection": "Scholarships",
+            "rule_id": "S.4",
+            "rule_title": "Athletic Scholarship",
+            "source_url": "https://www.lau.edu.lb/apply/financial-aid/scholarships.php"
+        }
+    },
+    {
+        "chunk_id": "chunk_31",
+        "text": "Rule S.5 – SAT Scholarship\n\nThe SAT Scholarship covers 50 percent of tuition for newly admitted students with an SAT score of at least 1400.\n\nTo keep it, the student needs a cumulative GPA of at least 3.50 from the first semester.\n\nFor fall 2027, SAT scores must be submitted by 15 January 2027.\n\nA student can benefit from only one type of scholarship.",
+        "metadata": {
+            "document": "LAU Financial Aid and Scholarships website",
+            "topic": "scholarships",
+            "wording": "condensed",
+            "last_verified": "2026-12-28",
+            "academic_year": "Not stated on the page",
+            "section": "Financial Aid and Scholarships",
+            "subsection": "Scholarships",
+            "rule_id": "S.5",
+            "rule_title": "SAT Scholarship",
+            "source_url": "https://www.lau.edu.lb/apply/financial-aid/scholarships.php"
+        }
+    },
+    {
+        "chunk_id": "chunk_32",
+        "text": "Rule S.6 – Entrance Scholarship\n\nEntrance Scholarships cover 10 to 30 percent of tuition for newly admitted students. LAU looks at high school grades alone, or at high school grades together with SAT scores, whichever is better for the student.\n\nTo renew it, the student needs a cumulative GPA of at least 3.3 after the first term and 3.5 or higher after that.\n\nA student can benefit from only one type of scholarship.",
+        "metadata": {
+            "document": "LAU Financial Aid and Scholarships website",
+            "topic": "scholarships",
+            "wording": "condensed",
+            "last_verified": "2026-12-28",
+            "academic_year": "Not stated on the page",
+            "section": "Financial Aid and Scholarships",
+            "subsection": "Scholarships",
+            "rule_id": "S.6",
+            "rule_title": "Entrance Scholarship",
+            "source_url": "https://www.lau.edu.lb/apply/financial-aid/scholarships.php"
+        }
+    },
+    {
+        "chunk_id": "chunk_33",
+        "text": "Rule S.7 – Honor Scholarship for Continuing LAU Students\n\nThe Honor Scholarship covers 10 percent of tuition for continuing LAU students.\n\nThe student must have completed the first academic year at LAU, earned at least 24 credits and reached a cumulative GPA of 3.5 or higher. The student must not be receiving another merit-based scholarship.\n\nTo keep it, the student must maintain a cumulative GPA of 3.5 or above. No application is needed.",
+        "metadata": {
+            "document": "LAU Financial Aid and Scholarships website",
+            "topic": "scholarships",
+            "wording": "condensed",
+            "last_verified": "2026-12-28",
+            "academic_year": "Not stated on the page",
+            "section": "Financial Aid and Scholarships",
+            "subsection": "Scholarships",
+            "rule_id": "S.7",
+            "rule_title": "Honor Scholarship for Continuing LAU Students",
+            "source_url": "https://www.lau.edu.lb/apply/financial-aid/scholarships.php"
+        }
+    },
+    {
+        "chunk_id": "chunk_34",
+        "text": "Rule S.8 – Competition-Based Awards\n\nCompetition-Based Awards are for newly admitted students who won a competition organized by LAU, such as a simulation program, a summer camp or a competition related to their major.\n\nA student can benefit from only one simulation-based award, but it may be combined with other eligible competition or camp awards.",
+        "metadata": {
+            "document": "LAU Financial Aid and Scholarships website",
+            "topic": "scholarships",
+            "wording": "condensed",
+            "last_verified": "2026-12-28",
+            "academic_year": "Not stated on the page",
+            "section": "Financial Aid and Scholarships",
+            "subsection": "Scholarships",
+            "rule_id": "S.8",
+            "rule_title": "Competition-Based Awards",
+            "source_url": "https://www.lau.edu.lb/apply/financial-aid/scholarships.php"
+        }
+    },
+    {
+        "chunk_id": "chunk_35",
+        "text": "Rule N.1 – Need-Based Grants and Program Grants\n\nLAU gives need-based grants to students who show financial need.\n\nProgram Grants support students in selected majors. The majors listed are Applied Physics, Chemistry, English, Education, Economics, Hospitality and Tourism Management, Mathematics, Multimedia Journalism, Nursing, Nutrition and Dietetics, Performing Arts, Petroleum Engineering, Studio Arts, Teaching Diploma in Education, and Translation. Students must complete the regular financial aid application to be considered.",
+        "metadata": {
+            "document": "LAU Financial Aid and Scholarships website",
+            "topic": "financial_aid",
+            "wording": "condensed",
+            "last_verified": "2026-12-28",
+            "academic_year": "Not stated on the page",
+            "section": "Financial Aid and Scholarships",
+            "subsection": "Need-Based Financial Aid",
+            "rule_id": "N.1",
+            "rule_title": "Need-Based Grants and Program Grants",
+            "source_url": "https://www.lau.edu.lb/apply/financial-aid/need-based-financial-aid.php"
+        }
+    },
+    {
+        "chunk_id": "chunk_36",
+        "text": "Rule N.2 – Special Grants Through a Parent's Employer\n\nSpecial Grants are for students whose parents work for an employer or organization that has a formal agreement with LAU.\n\nA student who does not apply for need-based aid must submit the Special Grant form once, at the first application. A student who applies for need-based aid does not need a separate form.",
+        "metadata": {
+            "document": "LAU Financial Aid and Scholarships website",
+            "topic": "financial_aid",
+            "wording": "condensed",
+            "last_verified": "2026-12-28",
+            "academic_year": "Not stated on the page",
+            "section": "Financial Aid and Scholarships",
+            "subsection": "Need-Based Financial Aid",
+            "rule_id": "N.2",
+            "rule_title": "Special Grants Through a Parent's Employer",
+            "source_url": "https://www.lau.edu.lb/apply/financial-aid/need-based-financial-aid.php"
+        }
+    },
+    {
+        "chunk_id": "chunk_37",
+        "text": "Rule N.3 – Educational Loans\n\nEducational loans are for students who have already been awarded financial aid, and may cover up to 10 percent of tuition.\n\nNo interest is charged while the student is enrolled at LAU. Interest applies to any unpaid balance after a grace period of six months following graduation.",
+        "metadata": {
+            "document": "LAU Financial Aid and Scholarships website",
+            "topic": "financial_aid",
+            "wording": "condensed",
+            "last_verified": "2026-12-28",
+            "academic_year": "Not stated on the page",
+            "section": "Financial Aid and Scholarships",
+            "subsection": "Need-Based Financial Aid",
+            "rule_id": "N.3",
+            "rule_title": "Educational Loans",
+            "source_url": "https://www.lau.edu.lb/apply/financial-aid/need-based-financial-aid.php"
+        }
+    },
+    {
+        "chunk_id": "chunk_38",
+        "text": "Rule N.4 – How to Apply for Need-Based Financial Aid\n\nThe student completes the online financial aid application with a parent or legal guardian and submits it electronically.\n\nThe student then prints it and hands it in, in person, with all the required documents, to the Financial Aid and Scholarships Office by the deadline.\n\nAfter the review, the office arranges an interview with a parent or legal guardian about the family's finances.",
+        "metadata": {
+            "document": "LAU Financial Aid and Scholarships website",
+            "topic": "financial_aid",
+            "wording": "condensed",
+            "last_verified": "2026-12-28",
+            "academic_year": "Not stated on the page",
+            "section": "Financial Aid and Scholarships",
+            "subsection": "Need-Based Financial Aid",
+            "rule_id": "N.4",
+            "rule_title": "How to Apply for Need-Based Financial Aid",
+            "source_url": "https://www.lau.edu.lb/apply/financial-aid/need-based-financial-aid.php"
+        }
+    },
+    {
+        "chunk_id": "chunk_39",
+        "text": "Rule N.5 – Conditions for Keeping Financial Aid\n\nStudents with financial aid must register full-time, with at least 12 credits per semester. In a summer term they must register for at least 5 billed credits if they take courses.\n\nThey must keep a cumulative GPA of at least 2.00. New students may be given a grace period.\n\nAid is limited to a certain number of semesters, depending on the major.",
+        "metadata": {
+            "document": "LAU Financial Aid and Scholarships website",
+            "topic": "financial_aid",
+            "wording": "condensed",
+            "last_verified": "2026-12-28",
+            "academic_year": "Not stated on the page",
+            "section": "Financial Aid and Scholarships",
+            "subsection": "Need-Based Financial Aid",
+            "rule_id": "N.5",
+            "rule_title": "Conditions for Keeping Financial Aid",
+            "source_url": "https://www.lau.edu.lb/apply/financial-aid/need-based-financial-aid.php"
+        }
+    },
+    {
+        "chunk_id": "chunk_40",
+        "text": "Rule N.6 – Renewing Financial Aid Each Year\n\nFinancial aid is not renewed automatically. The student must submit a new financial aid application every year within the announced deadlines.",
+        "metadata": {
+            "document": "LAU Financial Aid and Scholarships website",
+            "topic": "financial_aid",
+            "wording": "condensed",
+            "last_verified": "2026-12-28",
+            "academic_year": "Not stated on the page",
+            "section": "Financial Aid and Scholarships",
+            "subsection": "Need-Based Financial Aid",
+            "rule_id": "N.6",
+            "rule_title": "Renewing Financial Aid Each Year",
+            "source_url": "https://www.lau.edu.lb/apply/financial-aid/need-based-financial-aid.php"
+        }
+    },
+    {
+        "chunk_id": "chunk_41",
+        "text": "Rule E.1 – External Scholarships: How They Work\n\nLAU lists three external scholarships paid for by outside donors: the LIFE Annual Scholarship, the Tomooh/PepsiCo Scholarship and the Alexis and Anne-Marie Habib Scholarship.\n\nThe donor, not LAU, decides the amount and selects the students. Each scholarship has its own requirements and its own application.",
+        "metadata": {
+            "document": "LAU Financial Aid and Scholarships website",
+            "topic": "external_scholarships",
+            "wording": "condensed",
+            "last_verified": "2026-12-28",
+            "academic_year": "Not stated on the page",
+            "section": "Need-Based Financial Aid",
+            "subsection": "External Funding Opportunities",
+            "rule_id": "E.1",
+            "rule_title": "External Scholarships: How They Work",
+            "source_url": "https://www.lau.edu.lb/apply/financial-aid/need-based-financial-aid.php"
+        }
+    },
+    {
+        "chunk_id": "chunk_42",
+        "text": "Rule E.2 – LIFE Annual Scholarship\n\nThe LIFE Annual Scholarship is for Lebanese students with financial need and strong academic standing.\n\nThe majors are: Business Administration (only Accounting, Banking and Finance, Family and Entrepreneurial Business Management, Information Technology Management, International Business, and Management), Economics, Computer Science, Political Science and International Affairs, and Chemical, Civil, Computer, Electrical, Industrial, Mechanical, Mechatronics and Petroleum Engineering.\n\nIt can be renewed until graduation if the student still meets the requirements. Students apply through LIFE.",
+        "metadata": {
+            "document": "LAU Financial Aid and Scholarships website",
+            "topic": "external_scholarships",
+            "wording": "condensed",
+            "last_verified": "2026-12-28",
+            "academic_year": "Not stated on the page",
+            "section": "Need-Based Financial Aid",
+            "subsection": "External Funding Opportunities",
+            "rule_id": "E.2",
+            "rule_title": "LIFE Annual Scholarship",
+            "source_url": "https://www.lau.edu.lb/apply/financial-aid/need-based-financial-aid.php"
+        }
+    },
+    {
+        "chunk_id": "chunk_43",
+        "text": "Rule E.3 – Tomooh/PepsiCo and Habib Scholarships\n\nThe Tomooh/PepsiCo Scholarship is open to students from all majors who show financial need.\n\nThe Alexis and Anne-Marie Habib Scholarship is open to Lebanese students from all majors who show financial need and strong academic standing.\n\nFor both, the donor decides whether the scholarship is renewed.",
+        "metadata": {
+            "document": "LAU Financial Aid and Scholarships website",
+            "topic": "external_scholarships",
+            "wording": "condensed",
+            "last_verified": "2026-12-28",
+            "academic_year": "Not stated on the page",
+            "section": "Need-Based Financial Aid",
+            "subsection": "External Funding Opportunities",
+            "rule_id": "E.3",
+            "rule_title": "Tomooh/PepsiCo and Habib Scholarships",
+            "source_url": "https://www.lau.edu.lb/apply/financial-aid/need-based-financial-aid.php"
+        }
+    },
+    {
+        "chunk_id": "chunk_44",
+        "text": "Rule N.7 – Documents Required for Financial Aid: Family and Income\n\nThe main family and income documents for a financial aid application are:\n\n- a recent passport-size photo of the applicant\n- the applicant's individual civil status record or Lebanese ID\n- a family civil status record issued within the last 6 months\n- proof of income for each parent, which depends on the type of job\n- a recent NSSF certificate of service for each parent, employed or not\n- documents for any other household income\n\nThis is not the full list. The official document also lists property, travel, car and bank documents.",
+        "metadata": {
+            "document": "LAU list of required financial aid documents (PDF)",
+            "topic": "financial_aid",
+            "wording": "condensed",
+            "last_verified": "2026-12-28",
+            "academic_year": "Not stated in the document",
+            "section": "Financial Aid and Scholarships",
+            "subsection": "Required Documents",
+            "rule_id": "N.7",
+            "rule_title": "Documents Required for Financial Aid: Family and Income",
+            "source_url": "https://www.lau.edu.lb/apply/images/ListofrequireddocumentsfortheFinancialAidApplication-WithSampleLinks.pdf"
+        }
+    },
+    {
+        "chunk_id": "chunk_45",
+        "text": "Rule N.8 – Documents Required for Financial Aid: Property, Travel and Bank\n\nA financial aid application also needs these documents, some only if they apply to the family:\n\n- General Security travel records of the last 5 years for the applicant and both parents\n- rental contracts and ownership deeds\n- a certificate of ownership covering all of Lebanon for each parent\n- school or university fee certificates for dependent children\n- car registration papers\n- bank loan agreements and savings account statements\n\nThis is not the full list. The Financial Aid Office may ask for more documents.",
+        "metadata": {
+            "document": "LAU list of required financial aid documents (PDF)",
+            "topic": "financial_aid",
+            "wording": "condensed",
+            "last_verified": "2026-12-28",
+            "academic_year": "Not stated in the document",
+            "section": "Financial Aid and Scholarships",
+            "subsection": "Required Documents",
+            "rule_id": "N.8",
+            "rule_title": "Documents Required for Financial Aid: Property, Travel and Bank",
+            "source_url": "https://www.lau.edu.lb/apply/images/ListofrequireddocumentsfortheFinancialAidApplication-WithSampleLinks.pdf"
+        }
+    },
+    {
+        "chunk_id": "chunk_46",
+        "text": "Rule A.1 – Scholarship Application Deadlines\n\nFor fall 2027, the Merit Scholarship application deadline is 31 January 2027.\n\nFor fall 2027, the Athletic Scholarship application deadline is 30 May 2027.",
+        "metadata": {
+            "document": "LAU Admissions website",
+            "topic": "deadlines",
+            "wording": "condensed",
+            "last_verified": "2026-12-28",
+            "academic_year": "Spring 2027 and fall 2027 applications",
+            "section": "Apply to LAU",
+            "subsection": "Deadlines: Undergraduate",
+            "rule_id": "A.1",
+            "rule_title": "Scholarship Application Deadlines",
+            "source_url": "https://www.lau.edu.lb/apply/deadlines.php"
+        }
+    },
+    {
+        "chunk_id": "chunk_47",
+        "text": "Rule A.2 – Financial Aid Application Deadlines for New Students\n\nThese deadlines are for new students only. The page gives no financial aid deadline for continuing students.\n\nFor spring 2027, new students had to apply for financial aid by 15 November 2026.\n\nFor fall 2027, new students must apply for financial aid by 30 April 2027.",
+        "metadata": {
+            "document": "LAU Admissions website",
+            "topic": "deadlines",
+            "wording": "condensed",
+            "last_verified": "2026-12-28",
+            "academic_year": "Spring 2027 and fall 2027 applications",
+            "section": "Apply to LAU",
+            "subsection": "Deadlines: Undergraduate",
+            "rule_id": "A.2",
+            "rule_title": "Financial Aid Application Deadlines for New Students",
+            "source_url": "https://www.lau.edu.lb/apply/deadlines.php"
         }
     }
 ]

@@ -9,6 +9,8 @@ export function Simulator({ onAsk }: { onAsk: (message: string) => void }) {
   const [form, setForm] = useState({ gpa: "2.40", credits: "45", course: "3", grade: "D" });
   const [result, setResult] = useState<Calculation | null>(null);
   const [problem, setProblem] = useState("");
+  const [chosen, setChosen] = useState("A");
+  const outcome = result?.outcomes.find((o) => o.grade === chosen);
   const set = (name: keyof typeof form) => (event: { target: { value: string } }) =>
     setForm({ ...form, [name]: event.target.value });
 
@@ -41,7 +43,7 @@ export function Simulator({ onAsk }: { onAsk: (message: string) => void }) {
   return (
     <section className="simulator" aria-labelledby="simulator-title">
       <div>
-        <h2 id="simulator-title">What would a repeat do to your GPA?</h2>
+        <h2 id="simulator-title">What would it do to my GPA?</h2>
         <p className="sentence">
           My GPA is{" "}
           <input aria-label="Current GPA" type="number" min="0" max="4" step="0.01" value={form.gpa} onChange={set("gpa")} />{" "}
@@ -57,6 +59,14 @@ export function Simulator({ onAsk }: { onAsk: (message: string) => void }) {
           <input aria-label="Course credits" type="number" min="1" max="12" value={form.course} onChange={set("course")} />{" "}
           credits.
         </p>
+        {result?.allowed && outcome && (
+          <p className="outcome">
+            With {/^[AF]/.test(chosen) ? "an" : "a"} {chosen}: <strong>{outcome.gpa.toFixed(2)}</strong>{" "}
+            <span className={outcome.change < 0 ? "loss" : ""}>
+              {outcome.change === 0 ? "no change" : `${outcome.change > 0 ? "+" : "−"}${Math.abs(outcome.change).toFixed(2)}`}
+            </span>
+          </p>
+        )}
         <p className="small">
           Only the latest grade counts, so a lower grade brings your GPA down. This part is plain arithmetic, with no AI.
         </p>
@@ -67,7 +77,7 @@ export function Simulator({ onAsk }: { onAsk: (message: string) => void }) {
       <div aria-live="polite">
         {problem && <p className="problem">{problem}</p>}
         {result && !result.allowed && <p className="problem">{result.text}</p>}
-        {result?.allowed && <Ladder gpa={result.gpa} outcomes={result.outcomes} />}
+        {result?.allowed && <Ladder gpa={result.gpa} outcomes={result.outcomes} chosen={chosen} onChoose={setChosen} />}
       </div>
     </section>
   );

@@ -9,8 +9,8 @@
     "test": "vitest run"
   },
   "dependencies": {
+    "@fontsource-variable/familjen-grotesk": "^6.0.1",
     "@fontsource-variable/literata": "^6.0.1",
-    "@fontsource/atkinson-hyperlegible": "^6.0.0",
     "react": "^19.3.1",
     "react-dom": "^19.3.1"
   },

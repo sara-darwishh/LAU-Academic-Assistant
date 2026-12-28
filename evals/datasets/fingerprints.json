@@ -3,5 +3,7 @@
   "dev.json": "587661b4bc0a20ac",
   "grounding_cases.json": "9b04c354b3a8950a",
   "test.json": "f7f710a661b4081e",
-  "agent_cases.json": "84d1ffa741e51ecc"
+  "agent_cases.json": "84d1ffa741e51ecc",
+  "dev_v2.json": "a19a39aaf98d0a3d",
+  "test_v2.json": "bc612705829227cf"
 }

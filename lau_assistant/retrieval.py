@@ -22,6 +22,13 @@ class Retriever:
         self.matrix = np.array([c["embedding"] for c in self.chunks], dtype=float)
         self._encode = encode
 
+    def only(self, topics):
+        """The same search, limited to some topics. It never loads the model twice."""
+        chosen = [c for c in self.chunks if c.get("metadata", {}).get("topic") in topics]
+        if not chosen:
+            raise RetrievalError(f"There are no rules about {', '.join(sorted(topics))}. {REBUILD}")
+        return Retriever(encode=self.encode, chunks=chosen)
+
     def encode(self, text):
         if self._encode is None:
             from sentence_transformers import SentenceTransformer

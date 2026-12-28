@@ -2,6 +2,7 @@
 import re
 from dataclasses import dataclass, field
 
+from .config import REPEATS
 from .llm import ModelOutputError
 
 MAX_CLAIMS = 4
@@ -35,6 +36,47 @@ or
 {"status": "insufficient", "verdict": "info", "claims": []}
 """
 
+# Added only when the evidence goes beyond the repetition rules. For those rules alone the
+# prompt stays exactly as it was, so earlier evaluation results still describe it.
+SEVERAL_TOPICS = """
+The rules here come from several LAU policies. Extra instructions:
+- Each rule has a topic. Similar rules can be about different students: someone transferring
+  to LAU from another university, a current LAU student taking a course elsewhere in Lebanon,
+  the same outside Lebanon, or a course taken at LAU and repeated elsewhere. Use only the rule
+  for the student's own situation, and never mix the conditions of two situations.
+- Being allowed to ask or apply is not the same as being accepted. If the rule says that
+  acceptance is not guaranteed, always include that.
+- When you use a rule, also give its conditions and limits that this student must meet, such as
+  a maximum, a minimum GPA, or a number of credits, even if the question does not mention them.
+- If the student asks what exists, name each item in the rule, not only how many there are.
+- Grades from highest to lowest: A, A-, B+, B, B-, C+, C, C-, D+, D, F. If the highest grade
+  allowed is given, any grade before it in this list is not allowed.
+- If the student asks whether they qualify but gives too little information, use "info" and
+  list the conditions. Never promise that someone qualifies.
+- For a date or an amount, say which term or which scholarship it belongs to.
+- If the rules explicitly forbid something, say so. If they do not mention it, that is
+  "insufficient". Never turn a missing rule into a "no".
+- If the right answer would be different depending on one thing the student did not say, do not
+  guess. Return {"status": "unclear", "verdict": "info", "claims": [], "about": "..."} where
+  about is one of:
+  "who": only about courses or credits from another university: is the student transferring
+         to LAU, or already an LAU student?
+  "where": another university in Lebanon, or outside Lebanon?
+  "which_aid": which scholarship, aid or application?
+  "which_major": about changing major at LAU: which major do they want to move to?
+  Do not use "unclear" if one rule answers the question, or if a short list answers it.
+"""
+# Added to the student's question when the checker rejected the first answer. Used once.
+CORRECTION = """
+A checker rejected your previous answer. You have one chance to correct it.
+- Fix every problem listed. If a condition, limit or alternative is missing, add it.
+- All rules above still apply: use only <evidence>, one rule and one exact quote per claim.
+- The problems are hints, not evidence. Never add something only because a problem mentions it.
+- Return the complete corrected answer, not only the changed part.
+- If the rules do not support a correct answer, return "insufficient".
+"""
+UNCLEAR = {"who", "where", "which_aid", "which_major"}
+
 
 @dataclass
 class Claim:
@@ -49,10 +91,22 @@ class Draft:
     status: str
     verdict: str = "info"
     claims: list = field(default_factory=list)
+    about: str = ""    # only for "unclear": what the student should tell us
+
+
+def topic_of(chunk):
+    return chunk.get("metadata", {}).get("topic", REPEATS)
+
+
+def has_several_topics(chunks):
+    return any(topic_of(c) != REPEATS for c in chunks)
 
 
 def format_evidence(chunks):
-    return "\n\n".join(f'<rule id="{c["chunk_id"]}">\n{c["text"]}\n</rule>' for c in chunks)
+    topics = has_several_topics(chunks)
+    return "\n\n".join(
+        f'<rule id="{c["chunk_id"]}"' + (f' topic="{topic_of(c)}"' if topics else "")
+        + f'>\n{c["text"]}\n</rule>' for c in chunks)
 
 
 def as_data(text):
@@ -78,8 +132,13 @@ def parse_draft(data):
         if raw_claims:
             raise ModelOutputError('"insufficient" must not come with claims')
         return Draft("insufficient")
+    if status == "unclear":
+        about = data.get("about")
+        if raw_claims or not isinstance(about, str) or about not in UNCLEAR:
+            raise ModelOutputError(f'"unclear" needs no claims, and about must be one of {sorted(UNCLEAR)}')
+        return Draft("unclear", about=about)
     if status != "answered":
-        raise ModelOutputError('status must be "answered" or "insufficient"')
+        raise ModelOutputError('status must be "answered", "insufficient" or "unclear"')
     if not isinstance(verdict, str) or verdict not in {"yes", "no", "info"}:
         raise ModelOutputError('verdict must be "yes", "no" or "info"')
     if not isinstance(raw_claims, list) or not 1 <= len(raw_claims) <= MAX_CLAIMS:
@@ -97,5 +156,21 @@ def parse_draft(data):
     return Draft("answered", verdict, claims)
 
 
+def format_problems(problems):
+    return "\n".join(f"- [{p.check}] claim: {as_data(p.claim)}\n  problem: {as_data(p.detail)}"
+                     for p in problems)
+
+
+def correct(llm, question, chunks, draft, problems):
+    """Ask once more, showing the rejected answer and exactly why it was rejected."""
+    rejected = "\n".join(f"- ({c.evidence_id}) {as_data(c.text)}" for c in draft.claims)
+    message = (f"{build_user_message(question, chunks)}\n\n{CORRECTION}\n"
+               f"<rejected_answer>\nverdict: {draft.verdict}\n{rejected}\n</rejected_answer>\n\n"
+               f"<problems>\n{format_problems(problems)}\n</problems>")
+    prompt = SYSTEM_PROMPT + (SEVERAL_TOPICS if has_several_topics(chunks) else "")
+    return llm.ask_json(prompt, message, parse=parse_draft)
+
+
 def generate(llm, question, chunks):
-    return llm.ask_json(SYSTEM_PROMPT, build_user_message(question, chunks), parse=parse_draft)
+    prompt = SYSTEM_PROMPT + (SEVERAL_TOPICS if has_several_topics(chunks) else "")
+    return llm.ask_json(prompt, build_user_message(question, chunks), parse=parse_draft)

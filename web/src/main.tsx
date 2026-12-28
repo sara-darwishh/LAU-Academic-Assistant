@@ -1,5 +1,4 @@
-import "@fontsource/atkinson-hyperlegible/400.css";
-import "@fontsource/atkinson-hyperlegible/700.css";
+import "@fontsource-variable/familjen-grotesk";
 import "@fontsource-variable/literata";
 import { StrictMode } from "react";
 import { createRoot } from "react-dom/client";

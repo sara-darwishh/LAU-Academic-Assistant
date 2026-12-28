@@ -18,7 +18,8 @@ def clean():
 
 
 def client(retriever, *replies, verifier=()):
-    fake = Assistant(retriever, fake_llm(*replies), fake_llm(*verifier), log_path=None)
+    fake = Assistant(retriever, fake_llm(*replies), fake_llm(*verifier), log_path=None,
+                     second_chance=False)  # tested separately in test_correction.py
     app.dependency_overrides[get_assistant] = lambda: fake
     return TestClient(app)
 
@@ -59,6 +60,21 @@ def test_plan_route(retriever, monkeypatch):
     reply = TestClient(app).post("/plan", json={"question": MESSAGE}).json()
     assert reply["status"] == "planned" and len(reply["calculations"][0]["outcomes"]) == 11
     assert reply["steps"] == [{"tool": "calculate_repeat", "ok": True, "seconds": reply["steps"][0]["seconds"]}]
+
+
+def test_rules_can_be_browsed_without_a_key(chunks):
+    rules = TestClient(app).get("/rules").json()
+    assert [r["chunk_id"] for r in rules] == [c["chunk_id"] for c in chunks]
+    assert rules[0]["text"] == chunks[0]["text"] and "embedding" not in rules[0]
+    assert all(r["url"].startswith("https://") and r["topic"] for r in rules)
+
+
+def test_the_page_gets_the_verdict_and_what_is_missing(retriever):
+    unclear = {"status": "unclear", "verdict": "info", "claims": [], "about": "where"}
+    web = client(retriever, ANSWER, unclear, verifier=[verified(GOOD, verdict="correct")])
+    assert web.post("/ask", json={"question": "Does a WF count?"}).json()["verdict"] == "yes"
+    reply = web.post("/ask", json={"question": "Elsewhere?"}).json()
+    assert (reply["status"], reply["about"], reply["verdict"]) == ("clarify", "where", "")
 
 
 def test_simulator_needs_no_assistant():

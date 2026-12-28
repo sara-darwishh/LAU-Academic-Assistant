@@ -2,6 +2,8 @@
 
 Run:  python -m evals.run_retrieval
       python -m evals.run_retrieval --method hybrid
+      python -m evals.run_retrieval --dataset dev_v2     the new topics, all rules
+      python -m evals.run_retrieval --all-rules          the old questions among all rules
 """
 import argparse
 import json
@@ -44,10 +46,10 @@ def rank(method, retriever, question):
     return sorted(combined, key=lambda i: -combined[i])
 
 
-def measure(rankings):
+def measure(rankings, depths=(1, 2, 3)):
     """rankings: a list of (expected rule IDs, ranked rule IDs)."""
     n = len(rankings)
-    return {**{f"recall@{k}": sum(recall_at(r, e, k) for e, r in rankings) / n for k in (1, 2, 3)},
+    return {**{f"recall@{k}": sum(recall_at(r, e, k) for e, r in rankings) / n for k in depths},
             "mrr": sum(reciprocal_rank(r, e) for e, r in rankings) / n}
 
 
@@ -56,38 +58,44 @@ def main():
     parser.add_argument("--method", default="semantic",
                         choices=["semantic", "keyword", "hybrid", "rrf"])
     parser.add_argument("--origin", default="", help="only questions from this original file")
+    parser.add_argument("--dataset", default="dev", choices=["dev", "dev_v2"])
+    parser.add_argument("--all-rules", action="store_true", help="ignore the dataset's own scope")
     args = parser.parse_args()
 
-    dataset, mark = datasets_info.load("dev.json")
+    name = f"{args.dataset}.json"
+    topics = None if args.all_rules else datasets_info.TOPICS.get(name)
+    dataset, mark = datasets_info.load(name)
     items = [i for i in dataset if is_answerable(i) and args.origin in i["origin"]]
     if not items:
         raise SystemExit("No questions match.")
     try:
-        retriever = Retriever()
+        retriever = Retriever().only(topics) if topics else Retriever()
         ranked = [rank(args.method, retriever, i["question"]) for i in items]
     except RetrievalError as error:
         raise SystemExit(f"Search failed: {error}")
     ids = [c["chunk_id"] for c in retriever.chunks]
     expected = [i["expected_chunk_ids"] for i in items]
-    scores = measure(list(zip(expected, ranked)))
+    shown = config.TOP_K_REPEATS if topics == {config.REPEATS} else config.TOP_K
+    depths = sorted({1, 2, 3, shown})
+    scores = measure(list(zip(expected, ranked)), depths)
     # A "search" that ignores the question and always lists the rules in the same order.
-    ignoring = measure([(e, ids) for e in expected])
+    ignoring = measure([(e, ids) for e in expected], depths)
 
     print(f"\nMethod: {args.method} | {len(items)} development questions | {len(ids)} rules")
     print(f"{'':<10}{'this method':>12}{'ignoring the question':>24}")
     for name, value in scores.items():
         print(f"{name:<10}{value:>12.1%}{ignoring[name]:>24.1%}")
     failures = [{"id": i["id"], "question": i["question"], "expected": i["expected_chunk_ids"],
-                 "top_2": r[:2]} for i, r in zip(items, ranked)
-                if recall_at(r, i["expected_chunk_ids"], 2) < 1]
-    print(f"\nA needed rule was missing from the top 2: {len(failures)} question(s)")
+                 f"top_{shown}": r[:shown]} for i, r in zip(items, ranked)
+                if recall_at(r, i["expected_chunk_ids"], shown) < 1]
+    print(f"\nA needed rule was missing from the top {shown}: {len(failures)} question(s)")
     for f in failures:
-        print(f"  {f['id']}: {f['question']}  expected {f['expected']}, got {f['top_2']}")
+        print(f"  {f['id']}: {f['question']}  expected {f['expected']}, got {f[f'top_{shown}']}")
 
     RESULTS.mkdir(exist_ok=True)
     path = RESULTS / f"retrieval_{args.method}_{datetime.now():%Y%m%d-%H%M%S}.json"
     path.write_text(json.dumps({
-        "method": args.method, "origin": args.origin, "embedding_model": config.EMBEDDING_MODEL,
+        "method": args.method, "dataset": name, "rules": len(ids), "origin": args.origin, "embedding_model": config.EMBEDDING_MODEL,
         "dataset_fingerprint": mark, "questions": len(items), "scores": scores,
         "ignoring_the_question": ignoring, "failures": failures},
         indent=2, ensure_ascii=False), encoding="utf-8")

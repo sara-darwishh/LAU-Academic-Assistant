@@ -12,7 +12,7 @@ export function PlanView({ plan }: { plan: Plan }) {
   return (
     <>
       {plan.message && (
-        <section className={`result ${plan.status}`}>
+        <section className={`sheet ${plan.status}`}>
           <div className="answer">
             <h2>{plan.status === "needs_info" ? "One more thing" : "No plan"}</h2>
             <p className="answer-text">{plan.message}</p>
@@ -23,7 +23,7 @@ export function PlanView({ plan }: { plan: Plan }) {
         <AnswerView key={i} answer={rule} question={rule.question} />
       ))}
       {plan.calculations.map((c, i) => (
-        <section key={i} className="result calculation">
+        <section key={i} className="sheet calculation">
           <div className="answer">
             <h2>Your GPA</h2>
             <p className="answer-text">{c.text}</p>

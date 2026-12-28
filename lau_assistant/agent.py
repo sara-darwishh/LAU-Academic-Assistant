@@ -185,7 +185,7 @@ class ToolBox:
             question = arguments.get("question")
             if not isinstance(question, str):
                 raise ValueError("question must be text.")
-            result = self.assistant.answer(question)
+            result = self.assistant.answer(question, topics={config.REPEATS})
             self.rules.append({"question": question, "result": result})
             return {"status": result.status, "answer": result.answer}
         if name == "calculate_repeat":

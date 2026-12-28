@@ -1,0 +1,19 @@
+Document: LAU Admissions website
+Section: Apply as a Transfer Student
+Subsection: Step 4: Which credits can be transferred
+Topic: transfer_credits
+Wording: condensed
+Last verified: 2026-12-28
+
+Rule T.4 – Transferring from a University LAU Does Not Recognize
+
+A student from a university that LAU does not recognize may be accepted conditionally, on probation, with no transfer of credits at first.
+
+The student must complete 12 new credits in the first semester at LAU with a GPA of at least 2.50. After that, the student may petition the school for a transfer of credits.
+
+The Admissions Office can say whether a university is recognized by LAU.
+
+Academic Year: Not stated on the page
+
+Official source:
+https://www.lau.edu.lb/apply/transfer-student.php

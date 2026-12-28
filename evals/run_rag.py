@@ -2,8 +2,13 @@
 
 Run:  python -m evals.run_rag                 development questions
       python -m evals.run_rag --limit 5       a quick try
+      python -m evals.run_rag --split dev_v2 --no-correction    without the one second chance
       python -m evals.run_rag --k 5           baseline: give the model every rule
-      python -m evals.run_rag --split test --final    the sealed test, once, at the end
+      python -m evals.run_rag --split dev_v2  development questions on all topics
+      python -m evals.run_rag --split test --final    a sealed test, once, at the end
+
+dev and test run against the five repetition rules, as they always did. dev_v2 and test_v2
+run against all rules. So the scores of the two generations must not be compared directly.
 
 Replies are cached in evals/.cache, so an interrupted run continues for free.
 """
@@ -57,8 +62,9 @@ def summarize(rows, planned=None):
     planned = planned or len(rows)
     done = [r for r in rows if r["outcome"] != "not_evaluated"]
     failed = Counter(r["result"]["error_type"] for r in rows if r["outcome"] == "not_evaluated")
+    ambiguous = [r for r in done if r["item"].get("expected_status") == "clarify"]
     can = [r for r in done if is_answerable(r["item"])]
-    cannot = [r for r in done if not is_answerable(r["item"])]
+    cannot = [r for r in done if not is_answerable(r["item"]) and r not in ambiguous]
     answered = [r for r in can if r["result"]["status"] == "answered"]
     blocked = [r for r in done if r["result"]["status"] == "blocked"]
     count = Counter(r["outcome"] for r in done)
@@ -68,12 +74,20 @@ def summarize(rows, planned=None):
              "", "ANSWERS",
              show("Correct overall", count["correct"], len(done)),
              show("Wrong answers (expensive)", count["wrong_answer"], len(done)),
-             show("Incomplete answers", count["incomplete"], len(can)),
-             show("False refusals (cheaper)", count["false_refusal"], len(can)),
+             show("Incomplete answers", sum(r["outcome"] == "incomplete" for r in can), len(can)),
+             show("False refusals (cheaper)", sum(r["outcome"] == "false_refusal" for r in can), len(can)),
              show("Correctly declined", sum(r["outcome"] == "correct" for r in cannot), len(cannot))]
+    if ambiguous:
+        lines.append(show("Asked the right question back", sum(r["outcome"] == "correct" for r in ambiguous),
+                          len(ambiguous)))
+        lines.append(show("Asked back without need", sum(r["result"]["status"] == "clarify" for r in done
+                                                         if r not in ambiguous), len(done) - len(ambiguous)))
     for category in dict.fromkeys(r["item"]["category"] for r in done):
         part = [r for r in done if r["item"]["category"] == category]
         lines.append(show(f"  {category}", sum(r["outcome"] == "correct" for r in part), len(part)))
+    for topic in dict.fromkeys(r["item"]["topic"] for r in done if "topic" in r["item"]):
+        part = [r for r in done if r["item"]["topic"] == topic]
+        lines.append(show(f"  topic: {topic}", sum(r["outcome"] == "correct" for r in part), len(part)))
     facts = [completeness(r["item"], r["result"]["answer"]) for r in answered]
     lines.append(show("Key facts found in answers", sum(f for f, _ in facts), sum(n for _, n in facts)))
 
@@ -81,6 +95,7 @@ def summarize(rows, planned=None):
               show("Answers blocked", len(blocked), len(done))]
     checks = Counter(c for r in blocked for c in {p["check"] for p in r["result"]["problems"]})
     lines += [f"  blocked by {name}: {n}" for name, n in checks.most_common()]
+    lines += correction_lines(rows)
     lines.append("Faithfulness and relevance: fill in the review sheet, then run evals.review_summary")
 
     lines += ["", "CITATIONS"]
@@ -119,6 +134,25 @@ def summarize(rows, planned=None):
     return "\n".join(lines)
 
 
+def correction_lines(rows):
+    """What the one second chance achieved, and what it cost."""
+    tried = [(r, r["result"]["correction"]) for r in rows if r["result"].get("correction")]
+    if not tried:
+        return []
+    passed = [r for r, c in tried if c["outcome"] == "passed"]
+    total = {k: sum(c[k] for _, c in tried) for k in
+             ("calls", "retries", "input_tokens", "output_tokens", "latency_s", "waited_s")}
+    costs = [c["cost_usd"] for _, c in tried]
+    lines = ["", "SECOND CHANCE (one correction, then all checks again)",
+             show("Blocked answers that were corrected", len(passed), len(tried)),
+             show("Corrected answers scored correct", sum(r["outcome"] == "correct" for r in passed), len(passed))]
+    lines += [f"  {outcome}: {n}" for outcome, n in Counter(c["outcome"] for _, c in tried).most_common()]
+    lines.append(f"Extra: {total['calls']} requests ({total['retries']} retries), {total['input_tokens']} tokens in, "
+                 f"{total['output_tokens']} out, {total['latency_s'] - total['waited_s']:.1f}s without waits, cost "
+                 + (f"${sum(costs):.4f}" if None not in costs else "unknown"))
+    return lines + [""]
+
+
 def cell(text):
     """Excel runs cells that start with these signs as formulas. A quote mark stops that."""
     text = str(text)
@@ -142,32 +176,35 @@ def write_review_sheet(path, rows):
 
 def main():
     parser = argparse.ArgumentParser()
-    parser.add_argument("--split", choices=["dev", "test"], default="dev")
-    parser.add_argument("--final", action="store_true", help="needed for the test set")
+    parser.add_argument("--split", choices=["dev", "test", "dev_v2", "test_v2"], default="dev")
+    parser.add_argument("--final", action="store_true", help="needed for a sealed test set")
     parser.add_argument("--limit", type=int)
     parser.add_argument("--k", type=int)
+    parser.add_argument("--no-correction", action="store_true", help="for a comparison without the second chance")
     args = parser.parse_args()
     results = FOLDER / "results"
-    if args.split == "test":
+    name = f"{args.split}.json"
+    if name in datasets_info.SEALED:
         if not args.final:
             raise SystemExit("The test set is sealed. If you look at it and then change the "
                              "system, it stops being a fair test. When everything is finished: "
-                             "--split test --final")
-        if args.limit or args.k:
+                             f"--split {args.split} --final")
+        if args.limit or args.k or args.no_correction:
             raise SystemExit("The final test runs once, complete, with the normal settings.")
-        earlier = len(list(results.glob("rag_test_*.json")))
+        earlier = len(list(results.glob(f"rag_{args.split}_[0-9]*.json")))
         if earlier:
             print(f"WARNING: the test set was already run {earlier} time(s). Report the FIRST "
                   "complete result. This is only fair if you are finishing an interrupted run.")
 
-    items, mark = datasets_info.load(f"{args.split}.json")
+    items, mark = datasets_info.load(name)
     items = items[:args.limit]
     limiter, cache = RateLimiter(config.LLM_RPM), FOLDER / ".cache"
     try:
         assistant = Assistant(
             writer=LLM(config.LLM_MODEL, limiter=limiter, cache_dir=cache, max_attempts=5),
             verifier=LLM(config.VERIFIER_MODEL, limiter=limiter, cache_dir=cache, max_attempts=5),
-            k=args.k or config.TOP_K, log_path=None)
+            k=args.k, log_path=None, topics=datasets_info.TOPICS.get(name),
+            second_chance=not args.no_correction)
     except RuntimeError as error:
         raise SystemExit(str(error))
     rows = evaluate(assistant, items)
@@ -178,14 +215,17 @@ def main():
     results.mkdir(exist_ok=True)
     report = {
         "settings": {
-            "split": args.split, "limit": args.limit, "k": assistant.k, "time": stamp,
+            "split": args.split, "limit": args.limit, "k": assistant.rules_shown(), "time": stamp,
             "writer": config.LLM_MODEL, "verifier": config.VERIFIER_MODEL,
             "independent_verifier": config.LLM_MODEL != config.VERIFIER_MODEL,
+            "second_chance": assistant.second_chance and name not in datasets_info.TOPICS,
             "embedding_model": config.EMBEDDING_MODEL, "dataset_fingerprint": mark,
             "rules_fingerprint": datasets_info.fingerprint(
                 config.CHUNKS_PATH.read_text(encoding="utf-8")),
             "prompts_fingerprint": datasets_info.fingerprint(
-                generation.SYSTEM_PROMPT + grounding.VERIFIER_PROMPT)},
+                generation.SYSTEM_PROMPT + ("" if name in datasets_info.TOPICS
+                                            else generation.SEVERAL_TOPICS + generation.CORRECTION)
+                + grounding.VERIFIER_PROMPT)},
         "summary": summary.splitlines(), "rows": rows}
     path = results / f"rag_{args.split}_{stamp}.json"
     path.write_text(json.dumps(report, indent=2, ensure_ascii=False), encoding="utf-8")

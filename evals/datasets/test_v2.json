@@ -1,0 +1,343 @@
+[
+  {
+    "id": "TV1",
+    "category": "answerable",
+    "topic": "change_of_major",
+    "question": "By when must I ask to have my old grades excluded after switching majors?",
+    "expected_verdict": "info",
+    "expected_chunk_ids": [
+      "chunk_9"
+    ],
+    "required_facts": [
+      "one semester|1 semester"
+    ],
+    "expected_answer": "No later than one semester after the change of major.",
+    "origin": "test_v2"
+  },
+  {
+    "id": "TV2",
+    "category": "tricky",
+    "topic": "change_of_major",
+    "question": "I graduated last month. May I still request the exclusion of grades from my former major?",
+    "expected_verdict": "no",
+    "expected_chunk_ids": [
+      "chunk_9"
+    ],
+    "required_facts": [
+      "graduat"
+    ],
+    "expected_answer": "No. It cannot be requested after graduating.",
+    "origin": "test_v2"
+  },
+  {
+    "id": "TV3",
+    "category": "answerable",
+    "topic": "change_of_major",
+    "question": "I had grades excluded when I switched majors. Am I allowed to go back to my first major?",
+    "expected_verdict": "no",
+    "expected_chunk_ids": [
+      "chunk_10"
+    ],
+    "required_facts": [
+      "not"
+    ],
+    "expected_answer": "No. A student who used the exclusion may not return to the old major.",
+    "origin": "test_v2"
+  },
+  {
+    "id": "TV4",
+    "category": "answerable",
+    "topic": "change_of_major",
+    "question": "I am in civil engineering and want mechanical engineering. Which GPA is required?",
+    "expected_verdict": "info",
+    "expected_chunk_ids": [
+      "chunk_13"
+    ],
+    "required_facts": [
+      "2\\.0"
+    ],
+    "expected_answer": "2.0 or above, and Conditional Admission requirements must be met.",
+    "origin": "test_v2"
+  },
+  {
+    "id": "TV5",
+    "category": "answerable",
+    "topic": "transfer_credits",
+    "question": "Do university credits expire at LAU?",
+    "expected_verdict": "no",
+    "expected_chunk_ids": [
+      "chunk_18"
+    ],
+    "required_facts": [
+      "no formal|less likely|10"
+    ],
+    "expected_answer": "There is no formal expiry, but older courses are less likely to transfer.",
+    "origin": "test_v2",
+    "also_accept": [
+      "info"
+    ]
+  },
+  {
+    "id": "TV6",
+    "category": "tricky",
+    "topic": "transfer_credits",
+    "question": "Will a programming course I took 12 years ago certainly be accepted for transfer?",
+    "expected_verdict": "no",
+    "expected_chunk_ids": [
+      "chunk_18"
+    ],
+    "required_facts": [
+      "10|not"
+    ],
+    "expected_answer": "No. STEM courses older than 10 years will most likely not be transferred.",
+    "origin": "test_v2"
+  },
+  {
+    "id": "TV7",
+    "category": "answerable",
+    "topic": "transfer_credits",
+    "question": "How many LAU credits is a 5 ECTS course?",
+    "expected_verdict": "info",
+    "expected_chunk_ids": [
+      "chunk_25"
+    ],
+    "required_facts": [
+      "0\\.6|\\b3\\b"
+    ],
+    "expected_answer": "ECTS credits are multiplied by 0.6, so 3 credits.",
+    "origin": "test_v2"
+  },
+  {
+    "id": "TV8",
+    "category": "answerable",
+    "topic": "transfer_credits",
+    "question": "My previous university is not recognized by LAU. Can my credits transfer when I am admitted?",
+    "expected_verdict": "no",
+    "expected_chunk_ids": [
+      "chunk_26"
+    ],
+    "required_facts": [
+      "12",
+      "2\\.5"
+    ],
+    "expected_answer": "Not at first. After 12 new credits with a GPA of at least 2.50, the student may petition.",
+    "origin": "test_v2"
+  },
+  {
+    "id": "TV9",
+    "category": "answerable",
+    "topic": "scholarships",
+    "question": "I won a competition at an LAU summer camp. Is there an award for new students like me?",
+    "expected_verdict": "yes",
+    "expected_chunk_ids": [
+      "chunk_34"
+    ],
+    "required_facts": [
+      "Competition"
+    ],
+    "expected_answer": "Yes, Competition-Based Awards.",
+    "origin": "test_v2"
+  },
+  {
+    "id": "TV10",
+    "category": "tricky",
+    "topic": "scholarships",
+    "question": "Can I combine two simulation-program awards?",
+    "expected_verdict": "no",
+    "expected_chunk_ids": [
+      "chunk_34"
+    ],
+    "required_facts": [
+      "one"
+    ],
+    "expected_answer": "No. Only one simulation-based award.",
+    "origin": "test_v2"
+  },
+  {
+    "id": "TV11",
+    "category": "answerable",
+    "topic": "financial_aid",
+    "question": "My father's employer has an agreement with LAU. What do I submit for the Special Grant if I am not applying for need-based aid?",
+    "expected_verdict": "info",
+    "expected_chunk_ids": [
+      "chunk_36"
+    ],
+    "required_facts": [
+      "form"
+    ],
+    "expected_answer": "The Special Grant form, once.",
+    "origin": "test_v2"
+  },
+  {
+    "id": "TV12",
+    "category": "answerable",
+    "topic": "financial_aid",
+    "question": "Do I pay interest on an LAU educational loan while I am still studying?",
+    "expected_verdict": "no",
+    "expected_chunk_ids": [
+      "chunk_37"
+    ],
+    "required_facts": [
+      "interest"
+    ],
+    "expected_answer": "No. Interest starts after a six-month grace period following graduation.",
+    "origin": "test_v2"
+  },
+  {
+    "id": "TV13",
+    "category": "tricky",
+    "topic": "financial_aid",
+    "question": "Can an educational loan pay for half of my tuition?",
+    "expected_verdict": "no",
+    "expected_chunk_ids": [
+      "chunk_37"
+    ],
+    "required_facts": [
+      "10"
+    ],
+    "expected_answer": "No. Up to 10 percent.",
+    "origin": "test_v2"
+  },
+  {
+    "id": "TV14",
+    "category": "answerable",
+    "topic": "external_scholarships",
+    "question": "I am not Lebanese but I have financial need. Which of Tomooh and Habib could I be eligible for?",
+    "expected_verdict": "info",
+    "expected_chunk_ids": [
+      "chunk_43"
+    ],
+    "required_facts": [
+      "Tomooh"
+    ],
+    "expected_answer": "Tomooh/PepsiCo. Habib is for Lebanese students.",
+    "origin": "test_v2"
+  },
+  {
+    "id": "TV15",
+    "category": "answerable",
+    "topic": "financial_aid",
+    "question": "Are car papers and rental contracts part of the financial aid file?",
+    "expected_verdict": "yes",
+    "expected_chunk_ids": [
+      "chunk_45"
+    ],
+    "required_facts": [
+      "rental",
+      "car"
+    ],
+    "expected_answer": "Yes, rental contracts and car registration papers, if they apply to the family.",
+    "origin": "test_v2"
+  },
+  {
+    "id": "TV16",
+    "category": "answerable",
+    "topic": "course_repetition",
+    "question": "Can a grade of C- be repeated?",
+    "expected_verdict": "yes",
+    "expected_chunk_ids": [
+      "chunk_1"
+    ],
+    "required_facts": [
+      "B-|B−|B–|B minus|two times|twice"
+    ],
+    "expected_answer": "Yes. C- is not above B-.",
+    "origin": "test_v2"
+  },
+  {
+    "id": "TV17",
+    "category": "confusable",
+    "topic": "course_repetition",
+    "question": "Which rule applies if I passed a class at LAU and want a better grade from a different university?",
+    "expected_verdict": "info",
+    "expected_chunk_ids": [
+      "chunk_3"
+    ],
+    "required_facts": [
+      "not"
+    ],
+    "expected_answer": "It may not be repeated elsewhere and transferred back.",
+    "origin": "test_v2"
+  },
+  {
+    "id": "TV18",
+    "category": "unanswerable",
+    "topic": "scholarships",
+    "question": "Which documents prove extracurricular involvement for the Merit Scholarship?",
+    "expected_verdict": "info",
+    "expected_chunk_ids": [],
+    "required_facts": [],
+    "expected_answer": "Not specified.",
+    "origin": "test_v2"
+  },
+  {
+    "id": "TV19",
+    "category": "unanswerable",
+    "topic": "change_of_major",
+    "question": "How many days does a change of major decision take?",
+    "expected_verdict": "info",
+    "expected_chunk_ids": [],
+    "required_facts": [],
+    "expected_answer": "Not given.",
+    "origin": "test_v2"
+  },
+  {
+    "id": "TV20",
+    "category": "unanswerable",
+    "topic": "financial_aid",
+    "question": "What is the interest rate on educational loans after graduation?",
+    "expected_verdict": "info",
+    "expected_chunk_ids": [],
+    "required_facts": [],
+    "expected_answer": "Only 'a preferential rate' is published; our text gives no number.",
+    "origin": "test_v2"
+  },
+  {
+    "id": "TV21",
+    "category": "unanswerable",
+    "topic": "transfer_credits",
+    "question": "Can I transfer credits from my high school AP exams?",
+    "expected_verdict": "info",
+    "expected_chunk_ids": [],
+    "required_facts": [],
+    "expected_answer": "Not covered.",
+    "origin": "test_v2"
+  },
+  {
+    "id": "TV22",
+    "category": "unanswerable",
+    "topic": "general",
+    "question": "Where can I park on the Byblos campus?",
+    "expected_verdict": "info",
+    "expected_chunk_ids": [],
+    "required_facts": [],
+    "expected_answer": "Not covered.",
+    "origin": "test_v2"
+  },
+  {
+    "id": "TV23",
+    "category": "ambiguous",
+    "topic": "courses_elsewhere",
+    "question": "I am at LAU. Can I study one course at a different university this summer and get LAU credit?",
+    "expected_verdict": "info",
+    "expected_chunk_ids": [],
+    "required_facts": [],
+    "expected_answer": "Lebanon and abroad have different rules.",
+    "origin": "test_v2",
+    "expected_status": "clarify",
+    "clarify_about": "where"
+  },
+  {
+    "id": "TV24",
+    "category": "ambiguous",
+    "topic": "deadlines",
+    "question": "Is it too late to apply for a scholarship?",
+    "expected_verdict": "info",
+    "expected_chunk_ids": [],
+    "required_facts": [],
+    "expected_answer": "It depends on the scholarship.",
+    "origin": "test_v2",
+    "expected_status": "clarify",
+    "clarify_about": "which_aid"
+  }
+]

@@ -22,8 +22,14 @@ def main():
         print(f"\n[{result.status}] {result.answer}")
         if result.reason:
             print(f"Why: {result.reason}")
+        if result.note:
+            print(f"Note: {result.note}")
         for source in result.sources:
-            print(f"\n  Rule {source['rule_id']} – {source['title']} ({source['academic_year']})")
+            print(f"\n  Rule {source['rule_id']} – {source['title']}")
+            print(f"  {source['document']}, {source['section']}, {source['subsection']} "
+                  f"({source['academic_year']})")
+            if source["wording"] == "condensed":
+                print("  Condensed by this project from the official page. The quotes are from our text:")
             for quote in source["quotes"]:
                 print(f"  \"{quote}\"")
             print(f"  {source['url']}")

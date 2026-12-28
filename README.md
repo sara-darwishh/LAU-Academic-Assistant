@@ -2,20 +2,35 @@
 
 [![tests](https://github.com/sara-darwishh/LAU-Academic-Assistant/actions/workflows/tests.yml/badge.svg)](https://github.com/sara-darwishh/LAU-Academic-Assistant/actions/workflows/tests.yml)
 
-**Can I repeat this course, and what would it do to my GPA?** An AI assistant that answers from the official rules, highlights the exact words that support the answer, and is designed to refuse when it cannot support one.
+**Can I repeat this course? Can I change my major? Which scholarship can I get?** An AI assistant that answers from official LAU sources, highlights the words that support the answer, and is designed to refuse when it cannot support one.
 
-![The planner answers a question, marks the proof in the official rule, and shows the GPA for every possible grade](docs/screenshot.png)
+![A question about scholarships, the answer, and the source text with the proof marked](docs/screenshot.png)
 
 *The interface is real. The model's reply in this picture was scripted for the screenshot.*
 
-> **Unofficial student project.** Not run or approved by LAU. It covers five undergraduate rules (I.1 to I.5, catalog 2026–2027). Check important decisions with your advisor.
+**The page.** An invented campus with one building per topic. Pick a building and finish a sentence such as "I got *a B* in an LAU course. *Can I repeat it?*", or write your own question. Point at a statement in the answer, and a line leads to the words that prove it. If a detail is missing, one click adds it. Every building also shows its rules, which needs no API key. The GPA simulator shows the result of every possible grade.
+
+> **Unofficial student project.** Not run or approved by LAU. It covers 47 short rules from 9 LAU pages, last compared with the website on 28 December 2026. Check important decisions with your advisor or the LAU office.
+
+| Topic | Covered |
+|---|---|
+| Repeating courses | Catalog rules I.1 to I.5, in the catalog's own wording |
+| Changing major | Asking, acceptance, the form, excluding old grades, requirements for engineering |
+| Transferring credits to LAU | Minimum grade, credits to complete at LAU, GPA, transcript, documents, evaluation |
+| LAU students taking courses elsewhere | In Lebanon and outside Lebanon, which have different conditions |
+| Scholarships | Merit, Athletic, SAT, Entrance, Honor, Competition-Based Awards |
+| Need-based aid and outside donors | Grants, loans, applying, documents, conditions, LIFE, Tomooh/PepsiCo, Habib |
+| Deadlines | Scholarship and financial aid applications for spring and fall 2027 |
+
+**Not covered:** graduate students, medicine, tuition fees, US and Canadian aid, change-of-major requirements outside engineering, withdrawal, probation, and everything else. Pages, dates and gaps: [docs/SOURCES.md](docs/SOURCES.md).
 
 ## What is interesting here
 
 - **Answers have to prove themselves.** Every statement carries a quote. Code checks the quote and the numbers, then a second model call checks meaning *and* relevance. One failure blocks the answer.
+- **It asks instead of guessing.** If a rule depends on something the student did not say, such as "in Lebanon or abroad?", it asks. The model only chooses which question. The words are ours.
 - **An agent that does not do its own arithmetic.** The model chooses the tools. Plain Python calculates the GPA, and only accepts values that appear in the student's message.
 - **The checker is tested too,** with labelled bad answers, because an unchecked checker is only a feeling of safety.
-- **An agent built two ways:** plain Python and LangChain, with the same tools and the same test messages. The comparison experiment is ready to run, but the agent evaluation is still pending, so there are no comparative results yet.
+- **An agent built two ways:** plain Python and LangChain, with the same tools and the same test messages. The plain version was measured. The LangChain version was not run yet, so there are no comparative results.
 - **Honest numbers.** [Section 14](#14-results-measured-and-pending) separates what was measured from what is still pending.
 
 **Stack:** Python, FastAPI, Sentence Transformers, NumPy, Gemini, LangChain (comparison), React, TypeScript, pytest, Vitest, Docker, GitHub Actions
@@ -29,18 +44,21 @@ A wrong answer about academic rules can cost a student a semester. "I don't know
 ```text
 question
   → hide emails, long numbers, keys       privacy.py
-  → find the 2 closest rules              retrieval.py
+  → find the 5 closest rules              retrieval.py
   → write separate claims, each with      generation.py   LLM call 1
     one rule ID and one exact quote
   → check every claim with code           grounding.py
   → check support AND relevance           grounding.py    LLM call 2
-  → answered | refused | blocked | error  pipeline.py     + one log line
+  → failed? correct it once, check all    pipeline.py     one attempt, no loop
+    again
+  → answered | refused | clarify |        pipeline.py     + one log line
+    blocked | error
 ```
 
 **What uses this pipeline, and what tests it**
 
-- **Terminal and web page:** rule questions go through `Assistant.answer()`. The planner agent calls the same method when it needs a rule. The GPA simulator is plain arithmetic and does not use it.
-- **Whole-assistant evaluation** (`evals.run_rag`): is built to test the complete pipeline by calling `Assistant.answer()`. **Its results are still pending.**
+- **Terminal and web page:** rule questions go through `Assistant.answer()`. The planner agent calls the same method when it needs a rule, limited to the repetition rules. The GPA simulator is plain arithmetic and does not use it.
+- **Whole-assistant evaluation** (`evals.run_rag`): is built to test the complete pipeline by calling `Assistant.answer()`. The five-rule version was measured on `dev.json`. The wider version was measured on `dev_v2.json`. The results are in Section 14.
 - **Grounding evaluation** (`evals.run_grounding`): tests the checker in `grounding.py` on its own, with prepared answers. It does not run retrieval or answer writing, so its scores say nothing about those steps.
 - **Retrieval evaluation** (`evals.run_retrieval`): tests search on its own.
 
@@ -56,13 +74,19 @@ message → model chooses tools → look_up_rules      Assistant.answer(), with 
 | Result | Meaning |
 |---|---|
 | `answered` | Every claim, and the answer as a whole, passed all checks |
-| `refused` | The model found that the rules do not cover the question |
+| `refused` | The documents do not cover the question. The student is told that this does not mean "not allowed" |
+| `clarify` | The right answer depends on a detail the student did not give |
 | `blocked` | An answer was written but a check failed. The student sees why, not the answer |
 | `error` | Something broke: `api`, `retrieval` or `invalid_model_response`. Never counted as a refusal |
 
 ## 3. Data preparation
 
-`data/sources/01_repeating_courses.txt` holds the official text. `build_index.py` makes one chunk per numbered rule, so no rule is cut in half, and stores the rule number, title, catalog year and link with it.
+Each file in `data/sources/` holds the rules from one section of one LAU page. `build_index.py` makes one chunk per rule, so no rule is cut in half, and stores with it: document, section, topic, academic year, link, the day it was last compared with the website, and whose wording it is.
+
+- **`official`:** file 01, the five repetition rules, in the catalog's wording apart from small edits for layout.
+- **`condensed`:** all other files. The project shortened the page in its own words. The web page and the terminal say so next to the quote. A condensed rule can contain a mistake that the grounding checks cannot see, because they compare answers with our text, not with the website.
+
+Before saving, `build_index` stops if a link is not on `lau.edu.lb`, if a rule ID is used twice, or if a topic or date is wrong. It also reminds you about pages nobody compared for 180 days.
 
 ## 4. Embeddings
 
@@ -70,11 +94,17 @@ message → model chooses tools → look_up_rules      Assistant.answer(), with 
 
 ## 5. Retrieval
 
-The question becomes a vector too, and the two rules with the highest cosine similarity are used. With five rules, NumPy is enough and a vector database would add nothing. There is no similarity cutoff, because scores of answerable and unanswerable questions overlapped.
+The question becomes a vector too, and the five rules with the highest cosine similarity are used. With 47 rules, NumPy is enough and a vector database would add nothing. There is no similarity cutoff, because scores of answerable and unanswerable questions overlapped.
+
+**Why five?** With five rules in total, two were enough. Among 47, two find 94.3% of what the old questions need, and five find 100%. This was chosen on the development sets, never on a sealed one. Keyword, hybrid and rank-fusion search were compared again and did not beat plain semantic search at five rules.
+
+**Keeping policies apart.** Every rule carries its topic, and the model sees it. A search can also be limited to one topic: `retriever.only({"course_repetition"})`. The planner and the two original datasets use this, with the original two rules and the original writer prompt.
 
 ## 6. Generation
 
 The model returns JSON: a verdict (`yes`, `no` or `info`) and one to four claims. A badly formed reply gets one second chance, then becomes an error. The final answer is assembled only from checked claims, and links come from our own data.
+
+When the evidence covers several topics, the prompt adds instructions: use only the rule for the student's own situation, do not confuse "may ask" with "will be accepted", never turn a missing rule into a "no", and ask when the question is ambiguous. Answers about scholarships, aid and deadlines also show when our text was last compared with the website. That sentence comes from code, not from the model.
 
 ## 7. Claim-level grounding
 
@@ -89,17 +119,22 @@ The model returns JSON: a verdict (`yes`, `no` or `info`) and one to four claims
 
 The answer as a whole is also checked: does it address the question, and is the yes or no right?
 
+**One second chance.** If an answer fails, the model sees the exact reasons once and may correct it. The corrected answer goes through the same complete check, code first and then the second LLM call. If it fails again, it stays blocked. There is no third attempt, the checker is not told that it is a correction, and the five repetition rules on their own do not use this step. Both answers, the reasons and the extra requests, tokens, time and cost are kept in the evaluation report. The log gets only the numbers. `run_rag --split dev_v2 --no-correction` measures the assistant without it.
+
 **Everything must pass, or the whole answer is blocked.** Deleting only the bad claim could hide a condition that changes the meaning. A missing or malformed check is an error, never a pass.
 
 ## 8. Evaluation
 
 | Command | Measures |
 |---|---|
-| `python -m evals.run_retrieval` | Recall@1, 2, 3 and MRR, compared with ignoring the question |
+| `python -m evals.run_retrieval` | Search, original questions and rules. Add `--dataset dev_v2` for the new topics, or `--all-rules` for the old questions among all rules |
 | `python -m evals.run_grounding` | The grounding checker on its own: code, LLM and combined, with precision, recall and F1 |
-| `python -m evals.run_rag` | The whole assistant: correctness, completeness, refusals, citations, speed, tokens, errors |
+| `python -m evals.run_rag` | The whole assistant: correctness, completeness, refusals, citations, speed, tokens, errors. Add `--split dev_v2` for the new topics |
 | `python -m evals.run_agent` | The agent: right tools and right values. `--agent langchain` runs the same test on the LangChain version |
+| `python -m evals.review FILE.csv` | Shows you every doubtful answer and a random sample of the others, one at a time, for your own judgement |
 | `python -m evals.review_summary FILE.csv` | Your own judgement, and how often the automatic score agrees |
+
+`dev.json` and `test.json` belong to the original five rules and always run against those. `dev_v2.json` and `test_v2.json` run against all rules. Do not compare scores between the two generations.
 
 API errors are counted separately and never as wrong answers. The assistant's own checker is not an independent judge, so correctness, support and relevance also have `HUMAN_` columns in the review sheet. Dataset rules and open label questions: [docs/DATASETS.md](docs/DATASETS.md).
 
@@ -152,10 +187,14 @@ cd web; npm test         # the page
 
 ## 13. Known limitations
 
-- **Five rules is very small.** Good retrieval scores here prove little. The questions also lean towards Rule I.1.
+- **47 rules is still small,** and the questions were written by the same side that wrote the rules. Good retrieval scores here prove little.
+- **42 of the 47 rules are condensed** by this project with an AI coding assistant. Nobody has independently compared them with the LAU pages yet.
+- **The information gets old.** Scholarship amounts and deadlines change every year. The assistant does not visit the website, and does not know today's date.
+- **It answers one question at a time.** After it asks for a detail, the page adds the chosen detail to the question and asks again. It does not remember earlier questions.
+- **LAU pages do not always agree.** The catalog asks for a grade of C to transfer a course. The Registrar's page says 10% above the other university's passing grade. The assistant uses the catalog. See [docs/SOURCES.md](docs/SOURCES.md).
 - By default one model both writes and checks, so it may repeat its own mistakes.
 - The labels were not checked by an independent person.
-- `dev.json` and `test.json` cover the same five rules. They test new wording, not new rules. Even the sealed test will not show how the assistant handles other rules.
+- `dev.json` and `test.json` cover the same five rules. They test new wording, not new rules. `test_v2.json` asks about rules that `dev_v2.json` does not, but the same AI coding assistant drafted both.
 - The key-facts check looks for words. It can miss a correct answer with unusual wording.
 - The privacy filter is a safety net, not anonymity. It does not recognise names, and questions go to an outside AI service.
 - The planner handles one repeated course at a time, and assumes its old grade is counted in the current GPA. It does not accept WF, I or P.
@@ -170,10 +209,30 @@ cd web; npm test         # the page
 | Code layer, 20 real Gemini answers from the first prototype | 0 blocked | Measured on development data |
 | Retrieval, 15 first-prototype questions | Recall@1 80%, Recall@2 100% | Measured, and repeated on GitHub Actions |
 | Retrieval, all 44 answerable development questions | **Recall@1 89.8%, Recall@2 98.9%, MRR 0.966**. Ignoring the question: 63.6%, 70.5%, 0.767 | Measured on GitHub Actions, on development data. One miss: S29 |
+| Retrieval, the same 44 questions among all 47 rules | Recall@1 85.2%, Recall@2 94.3%, **Recall@5 100%**, MRR 0.934 | Measured on development data |
+| Retrieval, 54 answerable questions of `dev_v2.json`, 47 rules | Recall@1 86.1%, **Recall@5 96.3%**, MRR 0.921. Ignoring the question: 5.6%, 11.1%, 0.128 | Measured on development data. Two misses: DR3, DE4 |
 | First holdout, first prototype | 8 of 10 | Old. Says nothing about this version |
-| Whole assistant on `dev.json` | | **Pending** |
-| Agent on 12 messages, plain and LangChain | | **Pending** |
+| Whole assistant on `dev.json`, **five-rule version** | 68 of 69 correct, 0 wrong answers, 1 false refusal (H4) | Measured on 2026-12-28 on development data, scored automatically. Report `rag_dev_20261228-013719` |
+| Human review of 20 of those answers, **five-rule version** | 20 of 20 judged correct. Quotes and relevance: 14 of 14. Agreement with the automatic score: 19 of 20 | Reviewed by the project's author. The 20 were chosen by hand, not at random |
+| Whole assistant on `dev_v2.json`, all topics, first run | 60 of 69 correct, 0 wrong, 3 false refusals. 63 of 69 with the original, easier labels | Measured 2026-12-28, development data, scored automatically. Report `rag_dev_v2_20261228-170412` |
+| The same, after a change to the writer prompt | 59 of 69 correct, 2 wrong, 6 false refusals, of which 4 were blocked by the checker | Measured 2026-12-28. Report `rag_dev_v2_20261228-173540` |
+| The same prompt, with the one second chance and the refusal fix | **65 of 69 correct, 0 wrong**, 2 incomplete, 2 false refusals | Measured 2026-12-28, development data. Report `rag_dev_v2_20261228-175506` |
+| Human review of 28 of those answers, first look | 28 of 28 judged acceptable. Quotes and relevance: 21 of 21. Agreement with the automatic score: 24 of 28 | Reviewed by the project's author, 2026-12-28 |
+| The same 28, after a second look at the 4 disagreements | **24 of 28 correct.** The 4 others are DR3, DE4, DM8 and DS2 | Same reviewer, who had now seen the rules, the expected answers and the automatic scores, so it is not a blind check |
+| Plain Python agent on 12 messages | 12 of 12 with the right tools and values | Measured 2026-12-28, development data. Report `agent_plain_20261228-171826` |
+| LangChain agent on the same messages | | **Pending** |
 | Sealed `test.json`, whole assistant | | **Pending: run once, at the end** |
+| Sealed `test_v2.json`, whole assistant | | **Pending: labels must be reviewed first, then run once** |
+
+**About the first review.** The one disagreement is H4: the automatic score calls the blocked answer a false refusal, and the reviewer judged that not answering was right. Six of the 20 were not answered, H4 among them, so they had no quotes to judge. One person who built the project is not an independent reviewer, so this is a check, not a proof of accuracy.
+
+**About the second review.** The 28 are not a random sample: they are the 4 answers scored as not correct, the 4 that used the second chance, and 20 drawn at random from the other 61. So 24 of 28 is not an accuracy for the whole set. At first the reviewer accepted all 28. For DR3 and DE4 the review tool was at fault: it showed only the rules that search had found, not the one it had missed. The reviewer then judged those two refusals wrong, because the rule exists, and DM8 and DS2 incomplete, because a missing condition could mislead a student. Both judgements are kept in the review sheet, and the tool now also shows missed rules.
+
+**The prompt change did not raise the score.** It fixed five answers and broke six. Four of those six left out a condition, and the checker blocked them. The two "wrong" answers only said that the rules do not mention something, instead of refusing. One question of difference on 69 is too small to call one version better.
+
+**What the second chance added.** The last two runs share the same cached first drafts, so 63 answers are identical and only the changed code makes a difference. All four blocked answers were corrected, passed every check again, and were scored correct. That cost 11 extra requests, 3 of them retries. The refusal fix changed the other two. No answer got worse. But both changes were made after seeing these failures, so the result shows that they do their job, not that they will help equally on new questions. The four that still fail are DR3 and DE4, where search does not find the rule, and DM8 and DS2, where a condition is missing and the checker let it through.
+
+**The 68 of 69 does not describe the current version.** It was measured before the new topics, on questions that were available during development. The search now returns five rules among 47, and the prompt has more instructions. The runs on `dev_v2.json` describe the wider assistant.
 
 ### Grounding checks
 
@@ -210,15 +269,19 @@ These numbers test the **checker**, not the whole assistant: given an answer tha
 
 ## Adding more rules
 
-Best next sections, from the same [official catalog page](https://catalog.lau.edu.lb/2026-2027/undergraduate/academic-rules-procedures.php), because they are closely connected to repeating courses: the grading scale and withdrawal types, academic probation, dismissal, change of major, and course load.
+Good next sections, from the [official catalog page](https://catalog.lau.edu.lb/2026-2027/undergraduate/academic-rules-procedures.php): the grading scale and withdrawal types, academic probation, dismissal, and course load.
 
-1. Copy one section into `data/sources/02_name.txt`, with the same layout as file `01`. Copy the text exactly.
-2. Always use a higher file number, so existing chunk IDs do not change.
-3. Run `python -m lau_assistant.build_index`, and compare the chunks with the website.
-4. Write new questions in new dataset files. See `docs/DATASETS.md`.
-5. Then compare semantic, keyword and hybrid search again, and test the number of retrieved rules.
+**A new page or section**
+
+1. Create `data/sources/15_name.txt` with the same layout as the other files. Write the topic, the link, today's date as `Last verified`, and whether the wording is `official` or `condensed`. A new topic must also be added to `TOPICS` in `config.py`.
+2. Always use a higher file number, and never insert a rule into an older file. Chunk IDs follow the order, and the datasets use them.
+3. Run `python -m lau_assistant.build_index --check`, then `python -m lau_assistant.build_index`.
+4. Add the page to `docs/SOURCES.md`. A test fails if a rule or link is missing there.
+5. Write new questions in a new dataset file, and measure search again. See `docs/DATASETS.md`.
+
+**Updating a page,** for example new deadlines: compare the file with the website, change the text and the `Last verified` date, and run the same two commands.
 
 ## Folders
 
-`lau_assistant/` the assistant · `evals/` evaluation · `tests/` tests · `web/` React page · `experiments/` LangChain comparison · `data/` rules and vectors · `docs/` dataset notes · `archive/` the first prototype and its results
+`lau_assistant/` the assistant · `evals/` evaluation · `tests/` tests · `web/` React page · `experiments/` LangChain comparison · `data/` rules and vectors · `docs/` sources and dataset notes · `archive/` the first prototype and its results
 

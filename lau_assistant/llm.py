@@ -98,6 +98,10 @@ class Usage:
     output_tokens: int = 0
     waited_s: float = 0.0    # time spent pausing, not working
 
+    def minus(self, earlier):
+        """What was used since an earlier copy of this object."""
+        return Usage(**{name: value - getattr(earlier, name) for name, value in vars(self).items()})
+
     def cost(self):
         if config.PRICE_INPUT_PER_M is None or config.PRICE_OUTPUT_PER_M is None:
             return None

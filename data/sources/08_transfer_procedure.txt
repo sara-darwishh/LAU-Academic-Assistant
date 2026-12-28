@@ -1,0 +1,33 @@
+Document: LAU Registrar's Office website
+Section: Services and Procedures
+Subsection: Transfer of Credits
+Topic: transfer_credits
+Wording: condensed
+Last verified: 2026-12-28
+
+Rule T.1 – Transferring to LAU: Process and Required Documents
+
+When a student from another university applies to LAU, the Admissions Office starts a Transfer of Credits form for them.
+
+The student must provide an official transcript from the other university and a detailed description of each course to be transferred. Some courses also need more information, such as a syllabus.
+
+The student gets an email when the form is complete and can then see the transferred credits on the LAU portal.
+
+Rule T.2 – Who Evaluates Transferred Courses
+
+The chairperson of the relevant LAU department evaluates each course and decides the equivalent LAU course and number of credits.
+
+A course may have no LAU equivalent. The student must then take the required course at LAU, and the other course may count as a free elective if that applies.
+
+Rules can differ by program. Engineering, medical and business programs may be stricter, especially for core courses.
+
+Rule T.3 – Converting ECTS Credits
+
+Transferred courses follow the LAU credit system.
+
+ECTS credits are converted by multiplying them by 0.6 to get LAU credits.
+
+Academic Year: Not stated on the page
+
+Official source:
+https://registrar.lau.edu.lb/services-procedures/transfer-credits/

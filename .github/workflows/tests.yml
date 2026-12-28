@@ -19,6 +19,7 @@ jobs:
         run: pip install "langchain>=1.0" "langchain-openai>=1.0" "langchain-google-genai>=4.0"
       - run: pytest
       - run: python -m evals.run_grounding --code-only
+      - run: python -m lau_assistant.build_index --check
 
   web:
     runs-on: ubuntu-latest
@@ -42,6 +43,8 @@ jobs:
       - run: docker build -t lau-assistant .
       - run: docker run --rm lau-assistant python -m evals.run_retrieval --origin retrieval_evaluation.json
       - run: docker run --rm lau-assistant python -m evals.run_retrieval
+      - run: docker run --rm lau-assistant python -m evals.run_retrieval --all-rules
+      - run: docker run --rm lau-assistant python -m evals.run_retrieval --dataset dev_v2
       - name: The server starts and the simulator answers
         run: |
           docker run -d --name app -p 8000:8000 lau-assistant

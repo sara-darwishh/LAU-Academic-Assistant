@@ -20,7 +20,8 @@ REFUSAL = {"status": "insufficient", "verdict": "info", "claims": []}
 
 def assistant(retriever, writer=(), verifier=(), log_path=None):
     return Assistant(retriever, fake_llm(*writer, max_attempts=2),
-                     fake_llm(*verifier, max_attempts=2), log_path=log_path)
+                     fake_llm(*verifier, max_attempts=2), log_path=log_path,
+                     second_chance=False)  # tested separately in test_correction.py
 
 
 # ------------------------------------------------------------------ normal results

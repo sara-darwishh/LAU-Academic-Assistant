@@ -3,6 +3,8 @@ LAU Academic Catalog 2026–2027
 
 Section: General Academic Rules
 Subsection: I. Repeating Courses
+Topic: course_repetition
+Last verified: 2026-12-28
 
 Rule I.1 – Course Repetition and Grades
 

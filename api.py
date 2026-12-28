@@ -3,6 +3,7 @@
 /ask       a question about the rules          uses the LLM
 /plan      the repeat planner agent            uses the LLM
 /simulate  GPA after a repeat, for each grade  plain arithmetic, needs no API key
+/rules     every rule with its source          reads our own data, needs no API key
 """
 from functools import lru_cache
 from threading import Lock
@@ -14,7 +15,8 @@ from pydantic import BaseModel
 
 from lau_assistant import config
 from lau_assistant.agent import Planner, calculate
-from lau_assistant.pipeline import Assistant
+from lau_assistant.pipeline import Assistant, make_source
+from lau_assistant.retrieval import RetrievalError, load_index
 
 app = FastAPI(title="LAU Academic Assistant (unofficial)")
 one_at_a_time = Lock()  # the assistant counts tokens per question, so take turns
@@ -45,6 +47,11 @@ def get_assistant():
                                                     "simulator below still works.")
 
 
+@lru_cache(maxsize=1)
+def all_rules():
+    return [{**make_source(c), "text": c["text"]} for c in load_index()]
+
+
 def get_planner(assistant=Depends(get_assistant)):
     return Planner(assistant)
 
@@ -53,6 +60,9 @@ def public_answer(result, chunks):
     """Only what a student may see. A rejected draft and technical errors stay out."""
     rules = {c["chunk_id"]: c["text"] for c in chunks}
     return {"status": result.status, "answer": result.answer, "reason": result.reason,
+            "corrected": result.status == "answered" and bool(result.correction),
+            "note": result.note, "about": result.about,
+            "verdict": result.verdict if result.status == "answered" else "",
             "failed_checks": sorted({p["check"] for p in result.problems}),
             "claims": result.claims if result.status == "answered" else [],
             "sources": [{**s, "text": rules[s["chunk_id"]]} for s in result.sources]}
@@ -69,6 +79,15 @@ def run(action, text):
 @app.get("/health")
 def health():
     return {"status": "ok"}
+
+
+@app.get("/rules")
+def rules():
+    try:
+        return all_rules()
+    except RetrievalError as error:
+        print(f"Setup problem: {error}")
+        raise HTTPException(status_code=503, detail="The rules could not be loaded.")
 
 
 @app.post("/ask")

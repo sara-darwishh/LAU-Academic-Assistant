@@ -23,7 +23,7 @@ def test_a_second_source_file_does_not_change_existing_ids(tmp_path, chunks):
         "Section: S\nSubsection: C\nRule C.1 – Load\n\nSome rule.\n\n"
         "Academic Year: 2025–2026\nOfficial source:\nhttps://example.org/x\n", encoding="utf-8")
     result = build_chunks(tmp_path)
-    assert result[:5] == chunks
+    assert result[:5] == chunks[:5]
     assert result[5]["metadata"]["academic_year"] == "2025-2026"
     assert result[5]["metadata"]["source_url"] == "https://example.org/x"
 

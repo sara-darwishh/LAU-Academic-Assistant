@@ -29,15 +29,23 @@ def score(item, result):
     wrong_answer   wrong verdict, or an answer the rules do not contain: the expensive mistake
     false_refusal  no answer although the rules contain it: the cheaper mistake
     not_evaluated  the API failed, so we learned nothing
+    missed_question  the question was ambiguous, but the assistant answered without asking
+
+    An item with expected_status "clarify" is ambiguous on purpose. also_accept lists other
+    verdicts that are fair, for example "info" for a yes that depends on conditions.
     """
     if result["status"] == "error":
         return "not_evaluated"
     answered = result["status"] == "answered"
+    if item.get("expected_status") == "clarify":
+        if result["status"] == "clarify":
+            return "correct" if result.get("about") == item["clarify_about"] else "incomplete"
+        return "missed_question" if answered else "false_refusal"
     if not is_answerable(item):
         return "wrong_answer" if answered else "correct"
     if not answered:
         return "false_refusal"
-    if result["verdict"] != item["expected_verdict"]:
+    if result["verdict"] not in {item["expected_verdict"], *item.get("also_accept", [])}:
         return "wrong_answer"
     found, needed = completeness(item, result["answer"])
     return "correct" if found == needed else "incomplete"

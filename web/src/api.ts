@@ -1,4 +1,4 @@
-import type { Answer, Calculation, Plan, Record } from "./types";
+import type { Answer, Calculation, Plan, Record, Source } from "./types";
 
 async function post<T>(path: string, body: unknown): Promise<T> {
   let reply: Response;
@@ -17,6 +17,11 @@ async function post<T>(path: string, body: unknown): Promise<T> {
   throw new Error(typeof data?.detail === "string" ? data.detail : "Check the values and try again.");
 }
 
+export async function rules(): Promise<Source[]> {
+  const reply = await fetch("/rules");
+  if (!reply.ok) throw new Error("The rules could not be loaded.");
+  return reply.json();
+}
 export const ask = (question: string) => post<Answer>("/ask", { question });
 export const plan = (question: string) => post<Plan>("/plan", { question });
 export const simulate = (record: Record) => post<Calculation>("/simulate", record);
