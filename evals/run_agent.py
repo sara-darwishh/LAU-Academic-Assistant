@@ -3,6 +3,9 @@
 Run:  python -m evals.run_agent                      needs an API key
       python -m evals.run_agent --agent langchain    the same test for the LangChain version
 
+It stops after --max-requests real requests (60 unless you change it), retries included, and
+still saves what it has. It opens agent_cases.json and no other dataset.
+
 A case passes when the set of tools, and every calculator value, match exactly.
 Rule answers are not judged here: evals/run_rag.py does that.
 """
@@ -13,8 +16,10 @@ from pathlib import Path
 
 from evals import datasets_info
 from evals.metrics import show
+from evals.request_meter import RequestMeter, RunStopped
 
 RESULTS = Path(__file__).parent / "results"
+MAX_REQUESTS = 60  # the plain agent needed 33 for the 12 messages
 
 
 def check(case, steps):
@@ -28,16 +33,33 @@ def check(case, steps):
             "asked": asked == set(case["expected_missing"])}
 
 
-def evaluate(planner, cases):
+def not_run(case, why):
+    print(f"error  {case['id']:<4} not finished: {why}")
+    return {"case": case, "status": "error", "error": f"not finished: {why}", "checks": None,
+            "steps": [], "latency_s": 0.0, "calls": 0, "tokens": 0}
+
+
+def evaluate(planner, cases, meter=None):
     rows = []
-    for case in cases:
-        plan = planner.plan(case["message"])
+    for number, case in enumerate(cases):
+        before = len(meter.log) if meter else 0
+        try:
+            plan = planner.plan(case["message"])
+            if meter and plan.calls > len(meter.log) - before:
+                raise RunStopped("some requests were sent without being counted")
+        except (RunStopped, KeyboardInterrupt) as stop:
+            return rows + [not_run(c, str(stop) or "stopped by hand") for c in cases[number:]]
         checks = None if plan.status == "error" else check(case, plan.steps)
         rows.append({"case": case, "status": plan.status, "error": plan.error, "checks": checks,
                      "steps": plan.steps, "latency_s": plan.latency_s, "calls": plan.calls,
                      "tokens": plan.input_tokens + plan.output_tokens})
         verdict = "error " if checks is None else "passed" if all(checks.values()) else "FAILED"
         print(f"{verdict} {case['id']:<4} {[s['tool'] for s in plan.steps]}  {case['message'][:60]}")
+        if plan.error:
+            print(f"            {plan.error}")
+        elif not all(checks.values()):
+            print(f"            wrong: {', '.join(k for k, ok in checks.items() if not ok)}. "
+                  f"Values used: {[s['arguments'] for s in plan.steps if s['ok']]}")
     return rows
 
 
@@ -55,10 +77,12 @@ def summarize(rows):
     return "\n".join(lines)
 
 
-def main():
+def main(argv=None):
     parser = argparse.ArgumentParser()
     parser.add_argument("--agent", choices=["plain", "langchain"], default="plain")
-    args = parser.parse_args()
+    parser.add_argument("--max-requests", type=int, default=MAX_REQUESTS)
+    args = parser.parse_args(argv)
+    from lau_assistant import config
     from lau_assistant.agent import Planner
     from lau_assistant.pipeline import Assistant
     try:
@@ -72,14 +96,20 @@ def main():
         planner = Planner(assistant)
 
     cases, mark = datasets_info.load("agent_cases.json")
-    rows = evaluate(planner, cases)
-    summary = summarize(rows)
+    with RequestMeter(config.LLM_BASE_URL, args.max_requests) as meter:
+        rows = evaluate(planner, cases, meter)
+    used = meter.report()
+    summary = summarize(rows) + (
+        f"\nReally sent: {used['requests']} requests (limit {used['limit']}), {used['failed_requests']} failed"
+        f"\nTokens reported by the provider: {used['input_tokens']} in, {used['output_tokens']} out, "
+        f"{used['total_tokens']} in total")
     print(f"\n===== {args.agent.upper()} AGENT =====\n{summary}")
     RESULTS.mkdir(exist_ok=True)
     path = RESULTS / f"agent_{args.agent}_{datetime.now():%Y%m%d-%H%M%S}.json"
-    path.write_text(json.dumps({"agent": args.agent, "model": planner.model_name, "dataset_fingerprint": mark,
-                                "summary": summary.splitlines(), "rows": rows},
-                               indent=2, ensure_ascii=False), encoding="utf-8")
+    with path.open("x", encoding="utf-8") as file:  # x: stop instead of replacing a file
+        json.dump({"agent": args.agent, "model": planner.model_name, "dataset_fingerprint": mark,
+                   "summary": summary.splitlines(), "usage": used, "rows": rows},
+                  file, indent=2, ensure_ascii=False)
     print(f"\nSaved {path.name}")
 
 

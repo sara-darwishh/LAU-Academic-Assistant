@@ -30,7 +30,7 @@
 - **It asks instead of guessing.** If a rule depends on something the student did not say, such as "in Lebanon or abroad?", it asks. The model only chooses which question. The words are ours.
 - **An agent that does not do its own arithmetic.** The model chooses the tools. Plain Python calculates the GPA, and only accepts values that appear in the student's message.
 - **The checker is tested too,** with labelled bad answers, because an unchecked checker is only a feeling of safety.
-- **An agent built two ways:** plain Python and LangChain, with the same tools and the same test messages. The plain version was measured. The LangChain version was not run yet, so there are no comparative results.
+- **An agent built two ways:** plain Python and LangChain, with the same tools and the same test messages. In one run each on 12 development messages, the plain version was fully correct on 12 and the LangChain version on 11. That is too small a test to call one better. [What happened](#plain-python-and-langchain).
 - **Honest numbers.** [Section 14](#14-results-measured-and-pending) separates what was measured from what is still pending.
 
 **Stack:** Python, FastAPI, Sentence Transformers, NumPy, Gemini, LangChain (comparison), React, TypeScript, pytest, Vitest, Docker, GitHub Actions
@@ -130,7 +130,8 @@ The answer as a whole is also checked: does it address the question, and is the 
 | `python -m evals.run_retrieval` | Search, original questions and rules. Add `--dataset dev_v2` for the new topics, or `--all-rules` for the old questions among all rules |
 | `python -m evals.run_grounding` | The grounding checker on its own: code, LLM and combined, with precision, recall and F1 |
 | `python -m evals.run_rag` | The whole assistant: correctness, completeness, refusals, citations, speed, tokens, errors. Add `--split dev_v2` for the new topics |
-| `python -m evals.run_agent` | The agent: right tools and right values. `--agent langchain` runs the same test on the LangChain version |
+| `python -m evals.compare OLD.json NEW.json` | Two saved runs, question by question: what got worse, better or stayed the same, and why. Free. It never opens the sealed tests |
+| `python -m evals.run_agent` | The agent: right tools and right values. `--agent langchain` runs the same test on the LangChain version. It stops after 60 real requests, retries included (`--max-requests`), and saves the real request and token numbers |
 | `python -m evals.review FILE.csv` | Shows you every doubtful answer and a random sample of the others, one at a time, for your own judgement |
 | `python -m evals.review_summary FILE.csv` | Your own judgement, and how often the automatic score agrees |
 
@@ -175,7 +176,7 @@ With Docker: `docker build -t lau-assistant .`, then `docker run --env-file .env
 
 **Changing the page** needs Node.js 22. In `web/`: `npm install`, then `npm run dev` while the Python server runs. `npm run build` updates `web/dist`, which is what the server shows.
 
-**LangChain comparison** needs Python 3.10 or newer: `pip install -r requirements-langchain.txt`, then open `experiments/plain_vs_langchain.ipynb`. The notebook has no saved results yet.
+**LangChain comparison** needs Python 3.10 or newer: `pip install -r requirements-langchain.txt`, then open `experiments/plain_vs_langchain.ipynb`. The notebook is free and never calls a model: it reads saved reports and runs both agents with scripted replies. Every experiment is marked as measured or as an offline test.
 
 ## 12. Run the tests
 
@@ -220,7 +221,8 @@ cd web; npm test         # the page
 | Human review of 28 of those answers, first look | 28 of 28 judged acceptable. Quotes and relevance: 21 of 21. Agreement with the automatic score: 24 of 28 | Reviewed by the project's author, 2026-12-28 |
 | The same 28, after a second look at the 4 disagreements | **24 of 28 correct.** The 4 others are DR3, DE4, DM8 and DS2 | Same reviewer, who had now seen the rules, the expected answers and the automatic scores, so it is not a blind check |
 | Plain Python agent on 12 messages | 12 of 12 with the right tools and values | Measured 2026-12-28, development data. Report `agent_plain_20261228-171826` |
-| LangChain agent on the same messages | | **Pending** |
+| Plain and LangChain loops with the same scripted tool choices | Same plan for 12 of 12 messages | Offline test without a model. Not a score for LangChain |
+| LangChain agent on the same 12 messages | **11 of 12** with the right tools, 12 of 12 with the right calculator values | Measured 2026-12-28, one run, development data. Report `agent_langchain_20261228-202303` |
 | Sealed `test.json`, whole assistant | | **Pending: run once, at the end** |
 | Sealed `test_v2.json`, whole assistant | | **Pending: labels must be reviewed first, then run once** |
 
@@ -233,6 +235,27 @@ cd web; npm test         # the page
 **What the second chance added.** The last two runs share the same cached first drafts, so 63 answers are identical and only the changed code makes a difference. All four blocked answers were corrected, passed every check again, and were scored correct. That cost 11 extra requests, 3 of them retries. The refusal fix changed the other two. No answer got worse. But both changes were made after seeing these failures, so the result shows that they do their job, not that they will help equally on new questions. The four that still fail are DR3 and DE4, where search does not find the rule, and DM8 and DS2, where a condition is missing and the checker let it through.
 
 **The 68 of 69 does not describe the current version.** It was measured before the new topics, on questions that were available during development. The search now returns five rules among 47, and the prompt has more instructions. The runs on `dev_v2.json` describe the wider assistant.
+
+### Plain Python and LangChain
+
+The same 12 development messages, tools, safety checks and model name. One run each on 2026-12-28.
+
+| | Plain Python | LangChain |
+|---|---:|---:|
+| Fully correct | 12 of 12 (95% range 76–100%) | 11 of 12 (65–99%) |
+| Right tools | 12 of 12 | 11 of 12 |
+| Right calculator values | 12 of 12 | 12 of 12 |
+| Requests | 33, by the agent's own count | 36 really sent, 35 by the agent's own count |
+| Tokens | 22,080 | 22,834 (20,911 in, 1,923 out) |
+| Failed requests that were sent again | Not recorded | 2 (temporary 503 errors) |
+
+**The one failure, P10, was not a wrong calculation.** The student asked for all possible GPAs after repeating a course with a D+. LangChain gave the calculator the right numbers, and then also searched the rules, which was not needed. A message passes only with exactly the expected tools, so it counts as a failure. The search cost two more requests. The label was not changed.
+
+**A retry that the agent did not see.** LangChain's Google connector repeated one failed request by itself, so LangChain's own count was one too low. `evals/request_meter.py` counts where requests leave the program, and stops a run at a fixed limit.
+
+**Limits of this experiment.** This is one evaluation of 12 development messages, not a statistically conclusive benchmark: one message of difference can be chance. The messages were written for this project and used while building it. Only the choice of tools and their values is scored, not the rule answers. The runs were about three hours apart, and the RAG pipeline behind the rule tool had changed in between, which can affect requests and tokens. Speed is not compared, because the times include waiting.
+
+**Decision:** this project keeps the plain Python agent. LangChain did not improve the result here, and it needed extra settings to follow the same limits. All details are in `experiments/plain_vs_langchain.ipynb`.
 
 ### Grounding checks
 

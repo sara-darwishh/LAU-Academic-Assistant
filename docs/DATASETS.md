@@ -17,7 +17,7 @@
 | `test_v2.json` | 24 questions | **Sealed.** Never run, not even for search. Drafted by the same AI coding assistant that wrote the rules, prompt and code, so it is **not independent**. **Its labels have not been reviewed** |
 | `grounding_cases.json` | 28 claims | Drafted with an AI coding assistant. Labels unchanged since they were written. The code checks were improved while looking at these cases, so the code-layer score on them is a development score. The verifier prompt was later revised during development, so the LLM and combined scores are development scores too. One example in that prompt closely matches case G21 |
 | `answer_cases.json` | 18 answers | Drafted with an AI coding assistant to test relevance, completeness and yes/no verdicts, which the 28 cases do not contain. Used during development, so its scores are development scores. One example in the verifier prompt closely matches case V12, whose label is still an open question below |
-| `agent_cases.json` | 12 messages | Drafted with an AI coding assistant to test tool choice and values |
+| `agent_cases.json` | 12 messages | Drafted with an AI coding assistant to test tool choice and values. Used during development, so its scores are development scores. Run once with the plain agent and once with the LangChain agent, 2026-12-28. Labels unchanged |
 
 **Scope.** `dev.json` and `test.json` always run against the five repetition rules they were written for. `dev_v2.json` and `test_v2.json` run against all rules. `evals/datasets_info.py` sets this, so an old score is never mixed with a new one.
 
@@ -50,6 +50,7 @@ If a reviewer changes a T label, do it **before** the final run and record it he
 | DT5 | The question asks for credits. Must the answer also mention the two semesters of residency? |
 | DS1 | Must a complete list also name the Competition-Based Awards? |
 | DR3, DE4, DM8, DS2 | Decided by the author on 2026-12-28: the labels are right and the assistant's answers were not good enough. The first look had accepted them. Nothing was changed in the dataset |
+| P10 (`agent_cases.json`) | The label allows only the calculator. The LangChain agent used it with the right numbers, and also searched the rules. The extra search is counted as a failure. Is it a mistake, or only unnecessary? |
 | DA1 to DA5 | Is asking back the only good answer, or is a full answer for every case also fair? It is scored as `missed_question`, not as wrong |
 
 ## The second generation (`_v2`)
