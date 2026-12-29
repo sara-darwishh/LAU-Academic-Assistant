@@ -124,11 +124,12 @@ class Assistant:
 
     def answer(self, question, topics=None):
         topics = topics or self.topics
-        question = redact((question or "").strip())
+        question = (question or "").strip()
         if not question:
             raise ValueError("Please enter a question.")
         if len(question) > config.MAX_QUESTION_CHARS:
             raise ValueError(f"Please keep it under {config.MAX_QUESTION_CHARS} characters.")
+        question = redact(question)  # after the length check: on a very long text this is slow
 
         start = time.perf_counter()
         self.writer.usage, self.verifier.usage = Usage(), Usage()

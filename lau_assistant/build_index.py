@@ -12,7 +12,7 @@ Each source file needs these header lines, then "Rule I.1 – Title" headings:
 and can have these:
     Document: LAU Registrar's Office website     (default: LAU Academic Catalog)
     Topic: scholarships                          (one of config.TOPICS)
-    Last verified: 2026-12-28                    (the day a person compared it with the page)
+    Last verified: 2026-12-28                    (the day the text was last read against the page)
     Wording: condensed                           (default: official)
 """
 import argparse

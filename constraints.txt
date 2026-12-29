@@ -1,0 +1,16 @@
+# The full test suite last passed with these versions on Windows 11, Python 3.14 (2026-12-29).
+# Optional. Use them when a newer version of a package causes a problem:
+#   pip install -r requirements.txt -r requirements-dev.txt -c constraints.txt
+# They need Python 3.12 or newer. Without this file, pip takes the newest version that fits.
+numpy==2.5.5
+openai==3.76.1
+sentence-transformers==6.3.0
+python-dotenv==1.2.5
+fastapi==0.170.0
+uvicorn==0.58.0
+torch==2.16.0
+pytest==9.2.0
+httpx==0.29.0
+langchain==1.7.1
+langchain-openai==1.8.11
+langchain-google-genai==4.6.1

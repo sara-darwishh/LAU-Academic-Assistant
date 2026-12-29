@@ -25,4 +25,5 @@ def hide_secrets(text, *known_secrets):
 
 
 def redact(text):
+    """Check the length of the text first: the time grows with its square."""
     return LONG_NUMBER.sub(hide_number, EMAIL.sub("[email removed]", hide_secrets(text)))

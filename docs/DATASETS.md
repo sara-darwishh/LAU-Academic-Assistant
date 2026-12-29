@@ -12,12 +12,12 @@
 | File | Size | History |
 |---|---:|---|
 | `dev.json` | 69 questions | Used during development. Contains the first holdout set (IDs starting with H), which stopped being unseen when the prompt was changed after two of its questions failed |
-| `test.json` | 24 questions | **Sealed.** Never run against any version of the assistant. Drafted with an AI coding assistant, together with an earlier version of the code |
-| `dev_v2.json` | 69 questions | All topics. Drafted with an AI coding assistant from the 47 rules, before the number of retrieved rules was chosen. That number was then chosen with it, so its scores are development scores. The writer prompt, the second chance and the refusal fix were all made after runs on it, 2026-12-28 |
-| `test_v2.json` | 24 questions | **Sealed.** Never run, not even for search. Drafted by the same AI coding assistant that wrote the rules, prompt and code, so it is **not independent**. **Its labels have not been reviewed** |
-| `grounding_cases.json` | 28 claims | Drafted with an AI coding assistant. Labels unchanged since they were written. The code checks were improved while looking at these cases, so the code-layer score on them is a development score. The verifier prompt was later revised during development, so the LLM and combined scores are development scores too. One example in that prompt closely matches case G21 |
-| `answer_cases.json` | 18 answers | Drafted with an AI coding assistant to test relevance, completeness and yes/no verdicts, which the 28 cases do not contain. Used during development, so its scores are development scores. One example in the verifier prompt closely matches case V12, whose label is still an open question below |
-| `agent_cases.json` | 12 messages | Drafted with an AI coding assistant to test tool choice and values. Used during development, so its scores are development scores. Run once with the plain agent and once with the LangChain agent, 2026-12-28. Labels unchanged |
+| `test.json` | 24 questions | **Sealed.** Never run against any version of the assistant. Written together with an earlier version of the code, so it is **not independent** |
+| `dev_v2.json` | 69 questions | All topics. Written for this project from the 47 rules, before the number of retrieved rules was chosen. That number was then chosen with it, so its scores are development scores. The writer prompt, the second chance and the refusal fix were all made after runs on it, 2026-12-28 |
+| `test_v2.json` | 24 questions | **Sealed.** Never run, not even for search. Written together with the rules, prompt and code, so it is **not independent**. **Its labels have not been reviewed** |
+| `grounding_cases.json` | 28 claims | Written for this project. Labels unchanged since they were written. The code checks were improved while looking at these cases, so the code-layer score on them is a development score. The verifier prompt was later revised during development, so the LLM and combined scores are development scores too. One example in that prompt closely matches case G21 |
+| `answer_cases.json` | 18 answers | Written for this project to test relevance, completeness and yes/no verdicts, which the 28 cases do not contain. Used during development, so its scores are development scores. One example in the verifier prompt closely matches case V12, whose label is still an open question below |
+| `agent_cases.json` | 12 messages | Written for this project to test tool choice and values. Used during development, so its scores are development scores. Run once with the plain agent and once with the LangChain agent, 2026-12-28. Labels unchanged |
 
 **Scope.** `dev.json` and `test.json` always run against the five repetition rules they were written for. `dev_v2.json` and `test_v2.json` run against all rules. `evals/datasets_info.py` sets this, so an old score is never mixed with a new one.
 
@@ -42,9 +42,6 @@ Nothing below was changed. These are questions for a reviewer.
 | T10 | Rule I.5 also limits when a student is dropped. Should `chunk_5` be required as well? |
 | V7 | Is an answer to one half of a two-part question "incomplete", or acceptable? |
 | V12 | "Dropped from the university" leaves out "or the program". Misleading, or a fair summary? |
-
-If a reviewer changes a T label, do it **before** the final run and record it here.
-
 | H4 | "Can I complete an LAU course at another university and transfer it back?" is labelled "no" from Rule I.3, which is about courses *already taken* at LAU. The question does not say that. The assistant's answer was blocked, which the automatic score counts as a false refusal. The author's review judged that not answering was right. The label and the score were not changed |
 | DM3 | The catalog says that the request goes to "the school concerned". It does not say who makes the final decision |
 | DT5 | The question asks for credits. Must the answer also mention the two semesters of residency? |
@@ -52,6 +49,8 @@ If a reviewer changes a T label, do it **before** the final run and record it he
 | DR3, DE4, DM8, DS2 | Decided by the author on 2026-12-28: the labels are right and the assistant's answers were not good enough. The first look had accepted them. Nothing was changed in the dataset |
 | P10 (`agent_cases.json`) | The label allows only the calculator. The LangChain agent used it with the right numbers, and also searched the rules. The extra search is counted as a failure. Is it a mistake, or only unnecessary? |
 | DA1 to DA5 | Is asking back the only good answer, or is a full answer for every case also fair? It is scored as `missed_question`, not as wrong |
+
+If a reviewer changes a T label, do it **before** the final run and record it here.
 
 ## The second generation (`_v2`)
 

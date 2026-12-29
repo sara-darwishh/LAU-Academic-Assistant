@@ -1,3 +1,4 @@
+import importlib
 import json
 
 import pytest
@@ -69,3 +70,49 @@ def test_ordinary_text_is_kept(text):
 def test_names_are_not_detected():
     """A known limit, written down as a test so nobody believes otherwise."""
     assert redact("I am Sara Darwish") == "I am Sara Darwish"
+
+
+class FilterReached(Exception):
+    """The message passed the length check and got to the privacy filter."""
+
+
+@pytest.fixture(params=["lau_assistant.pipeline", "lau_assistant.agent", "experiments.langchain_agent"])
+def ask_with_a_trap(request, retriever, monkeypatch):
+    """Assistant, plain agent or LangChain agent, with a filter that only reports what it was given."""
+    if request.param.startswith("experiments"):
+        pytest.importorskip("langchain")
+    module = importlib.import_module(request.param)
+    app = Assistant(retriever, fake_llm(), fake_llm(), log_path=None)
+
+    def trap(text):
+        raise FilterReached(len(text))
+    monkeypatch.setattr(module, "redact", trap)
+    if request.param.endswith("pipeline"):
+        return app.answer
+    return (module.LangChainPlanner(app, model=object()) if "langchain" in request.param
+            else module.Planner(app, fake_llm())).plan
+
+
+@pytest.mark.parametrize("message,length", [
+    ("a", 1), ("a" * 499, 499), ("a" * 500, 500), ("  " + "a" * 500 + "\n", 500), (" " * 100_000 + "a" * 500, 500)])
+def test_a_message_up_to_the_limit_reaches_the_privacy_filter(ask_with_a_trap, message, length):
+    with pytest.raises(FilterReached) as reached:
+        ask_with_a_trap(message)
+    assert reached.value.args == (length,)
+
+
+@pytest.mark.parametrize("message,reason", [
+    ("a" * 501, "under 500"), ("a " * 251, "under 500"), ("a" * 200_000, "under 500"), ("a." * 100_000, "under 500"),
+    ("1" * 200_000, "under 500"), ("", "Please"), (" " * 200_000, "Please"), (None, "Please")])
+def test_a_message_over_the_limit_never_reaches_the_slow_filter(ask_with_a_trap, message, reason):
+    with pytest.raises(ValueError, match=reason):
+        ask_with_a_trap(message)
+
+
+def test_a_message_at_the_limit_is_still_cleaned_before_the_model_sees_it(retriever):
+    question = "I am sara@example.com, 202401234. ".ljust(499, "a") + "?"
+    app = Assistant(retriever, fake_llm(REFUSAL), fake_llm(), log_path=None)
+    app.answer(question)
+    sent = app.writer.client.requests[0]["messages"][1]["content"]
+    assert len(question) == 500 and "[email removed]" in sent and "[number removed]" in sent
+    assert "example.com" not in sent and "202401234" not in sent

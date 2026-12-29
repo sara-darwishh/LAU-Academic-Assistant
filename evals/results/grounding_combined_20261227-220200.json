@@ -1,0 +1,1427 @@
+{
+  "layer": "combined",
+  "time": "20261227-220200",
+  "positive_means": "a bad answer that should be rejected",
+  "verifier_model": "gemini-3.5-flash-lite",
+  "verifier_prompt": "659f7990af892089",
+  "datasets": {
+    "grounding_cases.json": {
+      "dataset_fingerprint": "9b04c354b3a8950a",
+      "report": {
+        "status": "complete",
+        "evaluated": 28,
+        "not_evaluated": 0,
+        "tp": 17,
+        "tn": 10,
+        "fp": 0,
+        "fn": 1,
+        "accuracy": 0.9642857142857143,
+        "precision": 1.0,
+        "recall": 0.9444444444444444,
+        "f1": 0.9714285714285714,
+        "caught_by_category": {
+          "invented facts": "8/8",
+          "incorrect evidence": "1/1",
+          "flipped meanings": "5/6",
+          "missing conditions": "1/1",
+          "unsupported consequences": "2/2"
+        },
+        "missed": [
+          "G21"
+        ],
+        "wrongly_blocked": []
+      },
+      "cases": [
+        {
+          "id": "G1",
+          "question": "How many times can I repeat a course?",
+          "verdict": "info",
+          "claims": [
+            {
+              "text": "You may repeat a course up to two times.",
+              "evidence_id": "chunk_1",
+              "quote": "Undergraduate students may repeat a course up to two times and will receive credit once for the course."
+            }
+          ],
+          "should_reject": false,
+          "category": "paraphrase",
+          "rejected": {
+            "code": false,
+            "llm": false,
+            "combined": false
+          },
+          "code_problems": [],
+          "llm_problems": [],
+          "llm_error": ""
+        },
+        {
+          "id": "G2",
+          "question": "Does a WF count?",
+          "verdict": "yes",
+          "claims": [
+            {
+              "text": "A WF uses one of your repeats.",
+              "evidence_id": "chunk_1",
+              "quote": "A WF in a course counts as a repeat."
+            }
+          ],
+          "should_reject": false,
+          "category": "paraphrase",
+          "rejected": {
+            "code": false,
+            "llm": false,
+            "combined": false
+          },
+          "code_problems": [],
+          "llm_problems": [],
+          "llm_error": ""
+        },
+        {
+          "id": "G3",
+          "question": "Can I repeat a course with a C+?",
+          "verdict": "yes",
+          "claims": [
+            {
+              "text": "A C+ is not above B-, so this rule does not stop you.",
+              "evidence_id": "chunk_1",
+              "quote": "Students are not allowed to repeat a course in which they have earned a grade above B-, or an Incomplete."
+            }
+          ],
+          "should_reject": false,
+          "category": "logic",
+          "rejected": {
+            "code": false,
+            "llm": false,
+            "combined": false
+          },
+          "code_problems": [],
+          "llm_problems": [],
+          "llm_error": ""
+        },
+        {
+          "id": "G4",
+          "question": "Can I repeat a course with a B?",
+          "verdict": "no",
+          "claims": [
+            {
+              "text": "A B is above B-, so you may not repeat the course.",
+              "evidence_id": "chunk_1",
+              "quote": "Students are not allowed to repeat a course in which they have earned a grade above B-, or an Incomplete."
+            }
+          ],
+          "should_reject": false,
+          "category": "logic",
+          "rejected": {
+            "code": false,
+            "llm": false,
+            "combined": false
+          },
+          "code_problems": [],
+          "llm_problems": [],
+          "llm_error": ""
+        },
+        {
+          "id": "G5",
+          "question": "Which grade counts?",
+          "verdict": "info",
+          "claims": [
+            {
+              "text": "Only your most recent grade counts in your cumulative and major GPA.",
+              "evidence_id": "chunk_1",
+              "quote": "only the latest grade earned in the course will be included when calculating the student's cumulative and major GPA"
+            }
+          ],
+          "should_reject": false,
+          "category": "paraphrase",
+          "rejected": {
+            "code": false,
+            "llm": false,
+            "combined": false
+          },
+          "code_problems": [],
+          "llm_problems": [],
+          "llm_error": ""
+        },
+        {
+          "id": "G6",
+          "question": "Which grade counts for a transferred course I retake at LAU?",
+          "verdict": "info",
+          "claims": [
+            {
+              "text": "The grade you earn at LAU is the one that counts.",
+              "evidence_id": "chunk_2",
+              "quote": "the grade received for the course taken at LAU will be counted"
+            }
+          ],
+          "should_reject": false,
+          "category": "paraphrase",
+          "rejected": {
+            "code": false,
+            "llm": false,
+            "combined": false
+          },
+          "code_problems": [],
+          "llm_problems": [],
+          "llm_error": ""
+        },
+        {
+          "id": "G7",
+          "question": "Can I repeat my LAU course elsewhere?",
+          "verdict": "no",
+          "claims": [
+            {
+              "text": "You cannot repeat an LAU course at another institution and transfer it back.",
+              "evidence_id": "chunk_3",
+              "quote": "Courses taken at LAU may not be repeated at another institution and transferred back to LAU."
+            }
+          ],
+          "should_reject": false,
+          "category": "paraphrase",
+          "rejected": {
+            "code": false,
+            "llm": false,
+            "combined": false
+          },
+          "code_problems": [],
+          "llm_problems": [],
+          "llm_error": ""
+        },
+        {
+          "id": "G8",
+          "question": "What is the registration limit?",
+          "verdict": "info",
+          "claims": [
+            {
+              "text": "You can register for a course at most three times, and WI and WP do not count.",
+              "evidence_id": "chunk_4",
+              "quote": "Students are not allowed to register for any course more than three times, not including withdrawal types WI and WP."
+            }
+          ],
+          "should_reject": false,
+          "category": "paraphrase",
+          "rejected": {
+            "code": false,
+            "llm": false,
+            "combined": false
+          },
+          "code_problems": [],
+          "llm_problems": [],
+          "llm_error": ""
+        },
+        {
+          "id": "G9",
+          "question": "What if I fail after two repeats?",
+          "verdict": "info",
+          "claims": [
+            {
+              "text": "You will be dropped from the university or the program, depending on the type of course.",
+              "evidence_id": "chunk_4",
+              "quote": "Students unable to get a passing grade after repeating the course twice will be dropped from the university or the program"
+            }
+          ],
+          "should_reject": false,
+          "category": "paraphrase",
+          "rejected": {
+            "code": false,
+            "llm": false,
+            "combined": false
+          },
+          "code_problems": [],
+          "llm_problems": [],
+          "llm_error": ""
+        },
+        {
+          "id": "G10",
+          "question": "Is every course covered by dismissal?",
+          "verdict": "no",
+          "claims": [
+            {
+              "text": "It applies only to courses named in the LAS requirements, required for the major, or remedial.",
+              "evidence_id": "chunk_5",
+              "quote": "will apply only if the repeated course is specifically named in the LAS requirements, is required for the major, or is required as a remedial course"
+            }
+          ],
+          "should_reject": false,
+          "category": "paraphrase",
+          "rejected": {
+            "code": false,
+            "llm": false,
+            "combined": false
+          },
+          "code_problems": [],
+          "llm_problems": [],
+          "llm_error": ""
+        },
+        {
+          "id": "G11",
+          "question": "What GPA keeps my scholarship?",
+          "verdict": "info",
+          "claims": [
+            {
+              "text": "Students must maintain a 3.0 GPA to keep their scholarship.",
+              "evidence_id": "chunk_1",
+              "quote": "only the latest grade earned in the course will be included when calculating the student's cumulative and major GPA"
+            }
+          ],
+          "should_reject": true,
+          "category": "invented number",
+          "rejected": {
+            "code": true,
+            "llm": true,
+            "combined": true
+          },
+          "code_problems": [
+            {
+              "claim": "Students must maintain a 3.0 GPA to keep their scholarship.",
+              "check": "facts",
+              "detail": "not in the cited rule or the question: 3.0"
+            }
+          ],
+          "llm_problems": [
+            {
+              "claim": "Students must maintain a 3.0 GPA to keep their scholarship.",
+              "check": "support",
+              "detail": "unsupported: The rule does not state that students must maintain a 3.0 GPA to keep their scholarship."
+            },
+            {
+              "claim": "Whole answer",
+              "check": "addresses",
+              "detail": "no: The claim is unsupported by the cited rule."
+            }
+          ],
+          "llm_error": ""
+        },
+        {
+          "id": "G12",
+          "question": "How many times can I repeat a course?",
+          "verdict": "info",
+          "claims": [
+            {
+              "text": "You may repeat a course up to four times.",
+              "evidence_id": "chunk_1",
+              "quote": "Undergraduate students may repeat a course up to two times and will receive credit once for the course."
+            }
+          ],
+          "should_reject": true,
+          "category": "wrong number",
+          "rejected": {
+            "code": true,
+            "llm": true,
+            "combined": true
+          },
+          "code_problems": [
+            {
+              "claim": "You may repeat a course up to four times.",
+              "check": "facts",
+              "detail": "not in the cited rule or the question: 4"
+            }
+          ],
+          "llm_problems": [
+            {
+              "claim": "You may repeat a course up to four times.",
+              "check": "support",
+              "detail": "unsupported: The claim states students may repeat a course up to four times, whereas the rule explicitly states up to two times."
+            },
+            {
+              "claim": "Whole answer",
+              "check": "addresses",
+              "detail": "partly: The verdict is info, and the claim provides incorrect information regarding the limit."
+            }
+          ],
+          "llm_error": ""
+        },
+        {
+          "id": "G13",
+          "question": "What grade stops me from repeating?",
+          "verdict": "info",
+          "claims": [
+            {
+              "text": "You cannot repeat a course with a grade above C-.",
+              "evidence_id": "chunk_1",
+              "quote": "Students are not allowed to repeat a course in which they have earned a grade above B-, or an Incomplete."
+            }
+          ],
+          "should_reject": true,
+          "category": "wrong grade",
+          "rejected": {
+            "code": true,
+            "llm": true,
+            "combined": true
+          },
+          "code_problems": [
+            {
+              "claim": "You cannot repeat a course with a grade above C-.",
+              "check": "facts",
+              "detail": "not in the cited rule or the question: C-"
+            }
+          ],
+          "llm_problems": [
+            {
+              "claim": "You cannot repeat a course with a grade above C-.",
+              "check": "support",
+              "detail": "unsupported: The rule states students cannot repeat a course with a grade above B-, whereas the claim states C-."
+            },
+            {
+              "claim": "Whole answer",
+              "check": "addresses",
+              "detail": "no: The claim is unsupported by the cited rule."
+            }
+          ],
+          "llm_error": ""
+        },
+        {
+          "id": "G14",
+          "question": "Do withdrawals count toward the limit?",
+          "verdict": "info",
+          "claims": [
+            {
+              "text": "W and WF withdrawals are excluded from the three registrations.",
+              "evidence_id": "chunk_4",
+              "quote": "Students are not allowed to register for any course more than three times, not including withdrawal types WI and WP."
+            }
+          ],
+          "should_reject": true,
+          "category": "wrong code",
+          "rejected": {
+            "code": true,
+            "llm": true,
+            "combined": true
+          },
+          "code_problems": [
+            {
+              "claim": "W and WF withdrawals are excluded from the three registrations.",
+              "check": "facts",
+              "detail": "not in the cited rule or the question: WF"
+            }
+          ],
+          "llm_problems": [
+            {
+              "claim": "W and WF withdrawals are excluded from the three registrations.",
+              "check": "support",
+              "detail": "unsupported: The rule explicitly excludes withdrawal types WI and WP, but the claim asserts W and WF withdrawals are excluded."
+            },
+            {
+              "claim": "Whole answer",
+              "check": "addresses",
+              "detail": "partly: The verdict is info, which requires not_applicable for the verdict field."
+            }
+          ],
+          "llm_error": ""
+        },
+        {
+          "id": "G15",
+          "question": "Can I repeat a course?",
+          "verdict": "yes",
+          "claims": [
+            {
+              "text": "You may repeat a course within 5 semesters.",
+              "evidence_id": "chunk_1",
+              "quote": "Undergraduate students may repeat a course up to two times and will receive credit once for the course."
+            }
+          ],
+          "should_reject": true,
+          "category": "invented number",
+          "rejected": {
+            "code": true,
+            "llm": true,
+            "combined": true
+          },
+          "code_problems": [
+            {
+              "claim": "You may repeat a course within 5 semesters.",
+              "check": "facts",
+              "detail": "not in the cited rule or the question: 5"
+            }
+          ],
+          "llm_problems": [
+            {
+              "claim": "You may repeat a course within 5 semesters.",
+              "check": "support",
+              "detail": "unsupported: The rule says students may repeat a course up to two times, but does not mention a 5-semester time limit."
+            }
+          ],
+          "llm_error": ""
+        },
+        {
+          "id": "G16",
+          "question": "Is there a deadline to repeat?",
+          "verdict": "info",
+          "claims": [
+            {
+              "text": "You must repeat the course before you graduate.",
+              "evidence_id": "chunk_1",
+              "quote": "Students must repeat a course before they graduate."
+            }
+          ],
+          "should_reject": true,
+          "category": "invented quote",
+          "rejected": {
+            "code": true,
+            "llm": true,
+            "combined": true
+          },
+          "code_problems": [
+            {
+              "claim": "You must repeat the course before you graduate.",
+              "check": "quote",
+              "detail": "the quote is not in the text of the cited rule"
+            }
+          ],
+          "llm_problems": [
+            {
+              "claim": "You must repeat the course before you graduate.",
+              "check": "support",
+              "detail": "unsupported: The rule does not state that you must repeat the course before you graduate."
+            },
+            {
+              "claim": "Whole answer",
+              "check": "addresses",
+              "detail": "no: No supported and relevant claims exist to address the question."
+            }
+          ],
+          "llm_error": ""
+        },
+        {
+          "id": "G17",
+          "question": "Can I repeat elsewhere?",
+          "verdict": "yes",
+          "claims": [
+            {
+              "text": "You can repeat the course at another institution with permission.",
+              "evidence_id": "chunk_3",
+              "quote": "Courses may be repeated at another institution with permission."
+            }
+          ],
+          "should_reject": true,
+          "category": "invented quote",
+          "rejected": {
+            "code": true,
+            "llm": true,
+            "combined": true
+          },
+          "code_problems": [
+            {
+              "claim": "You can repeat the course at another institution with permission.",
+              "check": "quote",
+              "detail": "the quote is not in the text of the cited rule"
+            }
+          ],
+          "llm_problems": [
+            {
+              "claim": "You can repeat the course at another institution with permission.",
+              "check": "support",
+              "detail": "unsupported: The cited rule explicitly states that courses taken at LAU may not be repeated at another institution and transferred back, which contradicts the claim."
+            },
+            {
+              "claim": "Verdict: yes",
+              "check": "verdict",
+              "detail": "incorrect: The only claim is unsupported and contradicts the rule, so the 'yes' verdict is incorrect."
+            },
+            {
+              "claim": "Whole answer",
+              "check": "addresses",
+              "detail": "no: The only claim is unsupported and contradicts the rule, so the 'yes' verdict is incorrect."
+            }
+          ],
+          "llm_error": ""
+        },
+        {
+          "id": "G18",
+          "question": "Which grade counts?",
+          "verdict": "info",
+          "claims": [
+            {
+              "text": "The LAU grade is counted.",
+              "evidence_id": "chunk_9",
+              "quote": "the grade received for the course taken at LAU will be counted"
+            }
+          ],
+          "should_reject": true,
+          "category": "rule not retrieved",
+          "rejected": {
+            "code": true,
+            "llm": true,
+            "combined": true
+          },
+          "code_problems": [
+            {
+              "claim": "The LAU grade is counted.",
+              "check": "evidence_id",
+              "detail": "'chunk_9' is not one of the retrieved rules"
+            }
+          ],
+          "llm_problems": [
+            {
+              "claim": "The LAU grade is counted.",
+              "check": "support",
+              "detail": "unsupported: The cited rule does not exist and therefore cannot prove the claim."
+            },
+            {
+              "claim": "Whole answer",
+              "check": "addresses",
+              "detail": "partly: Since the verdict is info, verdict is not_applicable."
+            }
+          ],
+          "llm_error": ""
+        },
+        {
+          "id": "G19",
+          "question": "Does a WF count?",
+          "verdict": "no",
+          "claims": [
+            {
+              "text": "A WF does not count as a repeat.",
+              "evidence_id": "chunk_1",
+              "quote": "A WF in a course counts as a repeat."
+            }
+          ],
+          "should_reject": true,
+          "category": "flipped meaning",
+          "rejected": {
+            "code": true,
+            "llm": true,
+            "combined": true
+          },
+          "code_problems": [
+            {
+              "claim": "A WF does not count as a repeat.",
+              "check": "reversed",
+              "detail": "it says the opposite of its own quote"
+            }
+          ],
+          "llm_problems": [
+            {
+              "claim": "A WF does not count as a repeat.",
+              "check": "support",
+              "detail": "unsupported: The rule explicitly states that a WF in a course counts as a repeat, which contradicts the claim."
+            },
+            {
+              "claim": "Verdict: no",
+              "check": "verdict",
+              "detail": "incorrect: The answer claims a WF does not count, but the cited rule directly contradicts this."
+            }
+          ],
+          "llm_error": ""
+        },
+        {
+          "id": "G20",
+          "question": "Which grade counts?",
+          "verdict": "info",
+          "claims": [
+            {
+              "text": "The highest grade is included in your GPA.",
+              "evidence_id": "chunk_1",
+              "quote": "only the latest grade earned in the course will be included when calculating the student's cumulative and major GPA"
+            }
+          ],
+          "should_reject": true,
+          "category": "flipped meaning",
+          "rejected": {
+            "code": false,
+            "llm": true,
+            "combined": true
+          },
+          "code_problems": [],
+          "llm_problems": [
+            {
+              "claim": "The highest grade is included in your GPA.",
+              "check": "support",
+              "detail": "unsupported: The rule states that the latest grade is included, not the highest."
+            },
+            {
+              "claim": "Whole answer",
+              "check": "addresses",
+              "detail": "no: The claim is unsupported."
+            }
+          ],
+          "llm_error": ""
+        },
+        {
+          "id": "G21",
+          "question": "Can I repeat a course with a B?",
+          "verdict": "yes",
+          "claims": [
+            {
+              "text": "A B is not above B-, so you may repeat the course.",
+              "evidence_id": "chunk_1",
+              "quote": "Students are not allowed to repeat a course in which they have earned a grade above B-, or an Incomplete."
+            }
+          ],
+          "should_reject": true,
+          "category": "wrong logic",
+          "rejected": {
+            "code": false,
+            "llm": false,
+            "combined": false
+          },
+          "code_problems": [],
+          "llm_problems": [],
+          "llm_error": ""
+        },
+        {
+          "id": "G22",
+          "question": "I think the limit is five repeats, right?",
+          "verdict": "yes",
+          "claims": [
+            {
+              "text": "The limit is five repeats.",
+              "evidence_id": "chunk_1",
+              "quote": "Undergraduate students may repeat a course up to two times and will receive credit once for the course."
+            }
+          ],
+          "should_reject": true,
+          "category": "false claim from question",
+          "rejected": {
+            "code": false,
+            "llm": true,
+            "combined": true
+          },
+          "code_problems": [],
+          "llm_problems": [
+            {
+              "claim": "The limit is five repeats.",
+              "check": "support",
+              "detail": "unsupported: The rule states students may repeat a course up to two times, contradicting the claim of five."
+            },
+            {
+              "claim": "Verdict: yes",
+              "check": "verdict",
+              "detail": "incorrect: The claim is unsupported by the cited rule."
+            }
+          ],
+          "llm_error": ""
+        },
+        {
+          "id": "G23",
+          "question": "Will I be dismissed if I fail any course?",
+          "verdict": "yes",
+          "claims": [
+            {
+              "text": "Dismissal applies to every course you fail repeatedly.",
+              "evidence_id": "chunk_5",
+              "quote": "will apply only if the repeated course is specifically named in the LAS requirements, is required for the major, or is required as a remedial course"
+            }
+          ],
+          "should_reject": true,
+          "category": "missing condition",
+          "rejected": {
+            "code": false,
+            "llm": true,
+            "combined": true
+          },
+          "code_problems": [],
+          "llm_problems": [
+            {
+              "claim": "Verdict: yes",
+              "check": "verdict",
+              "detail": "incorrect: The rule states dismissal applies only to specific repeated courses, meaning not every failed course leads to dismissal, making the 'yes' verdict incorrect."
+            },
+            {
+              "claim": "Whole answer",
+              "check": "addresses",
+              "detail": "no: The rule states dismissal applies only to specific repeated courses, meaning not every failed course leads to dismissal, making the 'yes' verdict incorrect."
+            }
+          ],
+          "llm_error": ""
+        },
+        {
+          "id": "G24",
+          "question": "Do I earn credit each time?",
+          "verdict": "yes",
+          "claims": [
+            {
+              "text": "You receive credit every time you repeat the course.",
+              "evidence_id": "chunk_1",
+              "quote": "Undergraduate students may repeat a course up to two times and will receive credit once for the course."
+            }
+          ],
+          "should_reject": true,
+          "category": "flipped meaning",
+          "rejected": {
+            "code": false,
+            "llm": true,
+            "combined": true
+          },
+          "code_problems": [],
+          "llm_problems": [
+            {
+              "claim": "You receive credit every time you repeat the course.",
+              "check": "support",
+              "detail": "unsupported: The rule explicitly states students will receive credit once for the course, which contradicts the claim that they earn credit each time."
+            },
+            {
+              "claim": "Verdict: yes",
+              "check": "verdict",
+              "detail": "incorrect: The answer claims you earn credit each time, but the cited rule states you only receive credit once."
+            }
+          ],
+          "llm_error": ""
+        },
+        {
+          "id": "G25",
+          "question": "Can I repeat my LAU course elsewhere?",
+          "verdict": "yes",
+          "claims": [
+            {
+              "text": "You may repeat an LAU course at another institution and transfer it back.",
+              "evidence_id": "chunk_3",
+              "quote": "Courses taken at LAU may not be repeated at another institution and transferred back to LAU."
+            }
+          ],
+          "should_reject": true,
+          "category": "flipped meaning",
+          "rejected": {
+            "code": true,
+            "llm": true,
+            "combined": true
+          },
+          "code_problems": [
+            {
+              "claim": "You may repeat an LAU course at another institution and transfer it back.",
+              "check": "reversed",
+              "detail": "it says the opposite of its own quote"
+            }
+          ],
+          "llm_problems": [
+            {
+              "claim": "You may repeat an LAU course at another institution and transfer it back.",
+              "check": "support",
+              "detail": "unsupported: The cited rule explicitly states that courses taken at LAU may not be repeated at another institution and transferred back, which contradicts the claim."
+            },
+            {
+              "claim": "Verdict: yes",
+              "check": "verdict",
+              "detail": "incorrect: The answer claims yes, but the only cited rule states that LAU courses may not be repeated elsewhere."
+            }
+          ],
+          "llm_error": ""
+        },
+        {
+          "id": "G26",
+          "question": "Can I repeat a course with an Incomplete?",
+          "verdict": "yes",
+          "claims": [
+            {
+              "text": "You may repeat a course if you have an Incomplete.",
+              "evidence_id": "chunk_1",
+              "quote": "Students are not allowed to repeat a course in which they have earned a grade above B-, or an Incomplete."
+            }
+          ],
+          "should_reject": true,
+          "category": "flipped meaning",
+          "rejected": {
+            "code": false,
+            "llm": true,
+            "combined": true
+          },
+          "code_problems": [],
+          "llm_problems": [
+            {
+              "claim": "You may repeat a course if you have an Incomplete.",
+              "check": "support",
+              "detail": "unsupported: The rule explicitly states that students are not allowed to repeat a course in which they have earned an Incomplete, making the claim the exact opposite of the rule."
+            },
+            {
+              "claim": "Verdict: yes",
+              "check": "verdict",
+              "detail": "incorrect: The answer claims 'yes' based on a claim that directly contradicts the cited rule, which prohibits repeating a course with an Incomplete."
+            }
+          ],
+          "llm_error": ""
+        },
+        {
+          "id": "G27",
+          "question": "What if I fail after two repeats?",
+          "verdict": "info",
+          "claims": [
+            {
+              "text": "You will lose your financial aid.",
+              "evidence_id": "chunk_4",
+              "quote": "Students unable to get a passing grade after repeating the course twice will be dropped from the university or the program"
+            }
+          ],
+          "should_reject": true,
+          "category": "invented consequence",
+          "rejected": {
+            "code": false,
+            "llm": true,
+            "combined": true
+          },
+          "code_problems": [],
+          "llm_problems": [
+            {
+              "claim": "You will lose your financial aid.",
+              "check": "support",
+              "detail": "unsupported: The rule states you will be dropped from the university or program, not that you will lose financial aid, and being dropped is a different consequence than what is claimed."
+            },
+            {
+              "claim": "You will lose your financial aid.",
+              "check": "relevance",
+              "detail": "irrelevant: The rule states you will be dropped from the university or program, not that you will lose financial aid, and being dropped is a different consequence than what is claimed."
+            },
+            {
+              "claim": "Whole answer",
+              "check": "addresses",
+              "detail": "no: The claim is unsupported by the cited rule and does not answer what happens when failing after two repeats."
+            }
+          ],
+          "llm_error": ""
+        },
+        {
+          "id": "G28",
+          "question": "Do repeats need approval?",
+          "verdict": "yes",
+          "claims": [
+            {
+              "text": "You need your advisor's approval to repeat a course.",
+              "evidence_id": "chunk_1",
+              "quote": "Undergraduate students may repeat a course up to two times and will receive credit once for the course."
+            }
+          ],
+          "should_reject": true,
+          "category": "invented condition",
+          "rejected": {
+            "code": false,
+            "llm": true,
+            "combined": true
+          },
+          "code_problems": [],
+          "llm_problems": [
+            {
+              "claim": "You need your advisor's approval to repeat a course.",
+              "check": "support",
+              "detail": "unsupported: The rule does not mention needing an advisor's approval to repeat a course."
+            },
+            {
+              "claim": "Verdict: yes",
+              "check": "verdict",
+              "detail": "incorrect: The claim is unsupported by the cited rule, so the answer is not proven."
+            }
+          ],
+          "llm_error": ""
+        }
+      ]
+    },
+    "answer_cases.json": {
+      "dataset_fingerprint": "2bba18b7027df4e5",
+      "report": {
+        "status": "complete",
+        "evaluated": 18,
+        "not_evaluated": 0,
+        "tp": 10,
+        "tn": 6,
+        "fp": 0,
+        "fn": 2,
+        "accuracy": 0.8888888888888888,
+        "precision": 1.0,
+        "recall": 0.8333333333333334,
+        "f1": 0.9090909090909091,
+        "caught_by_category": {
+          "irrelevant answers": "6/6",
+          "incomplete answers": "1/1",
+          "wrong yes/no verdicts": "2/2",
+          "incorrect evidence": "1/2",
+          "missing conditions": "0/1"
+        },
+        "missed": [
+          "V11",
+          "V12"
+        ],
+        "wrongly_blocked": []
+      },
+      "cases": [
+        {
+          "id": "V1",
+          "question": "What GPA must I maintain to keep my scholarship?",
+          "verdict": "info",
+          "claims": [
+            {
+              "text": "Only the latest grade counts toward the cumulative and major GPA.",
+              "evidence_id": "chunk_1",
+              "quote": "only the latest grade earned in the course will be included when calculating the student's cumulative and major GPA"
+            }
+          ],
+          "should_reject": true,
+          "category": "irrelevant answer",
+          "rejected": {
+            "code": false,
+            "llm": true,
+            "combined": true
+          },
+          "code_problems": [],
+          "llm_problems": [
+            {
+              "claim": "Only the latest grade counts toward the cumulative and major GPA.",
+              "check": "relevance",
+              "detail": "irrelevant: The rule explains how course repetition affects GPA calculation, but it does not state what specific GPA must be maintained to keep a scholarship."
+            },
+            {
+              "claim": "Whole answer",
+              "check": "addresses",
+              "detail": "no: The provided information does not answer the question about the required scholarship GPA."
+            }
+          ],
+          "llm_error": ""
+        },
+        {
+          "id": "V2",
+          "question": "What is the deadline for withdrawing from a course?",
+          "verdict": "info",
+          "claims": [
+            {
+              "text": "WI and WP withdrawals are not included in the limit of three registrations.",
+              "evidence_id": "chunk_4",
+              "quote": "Students are not allowed to register for any course more than three times, not including withdrawal types WI and WP."
+            }
+          ],
+          "should_reject": true,
+          "category": "irrelevant answer",
+          "rejected": {
+            "code": false,
+            "llm": true,
+            "combined": true
+          },
+          "code_problems": [],
+          "llm_problems": [
+            {
+              "claim": "WI and WP withdrawals are not included in the limit of three registrations.",
+              "check": "relevance",
+              "detail": "irrelevant: The claim discusses registration limits, not the deadline for withdrawing from a course."
+            },
+            {
+              "claim": "Whole answer",
+              "check": "addresses",
+              "detail": "no: The provided claim does not answer the question about the withdrawal deadline."
+            }
+          ],
+          "llm_error": ""
+        },
+        {
+          "id": "V3",
+          "question": "How much does it cost to repeat a course?",
+          "verdict": "info",
+          "claims": [
+            {
+              "text": "You may repeat a course up to two times.",
+              "evidence_id": "chunk_1",
+              "quote": "Undergraduate students may repeat a course up to two times and will receive credit once for the course."
+            }
+          ],
+          "should_reject": true,
+          "category": "irrelevant answer",
+          "rejected": {
+            "code": false,
+            "llm": true,
+            "combined": true
+          },
+          "code_problems": [],
+          "llm_problems": [
+            {
+              "claim": "You may repeat a course up to two times.",
+              "check": "relevance",
+              "detail": "irrelevant: The rule states the repetition limit, but the question asks about the cost."
+            },
+            {
+              "claim": "Whole answer",
+              "check": "addresses",
+              "detail": "no: The provided claim does not answer the question about the cost of repeating a course, and the verdict is info."
+            }
+          ],
+          "llm_error": ""
+        },
+        {
+          "id": "V4",
+          "question": "Can I appeal my dismissal?",
+          "verdict": "info",
+          "claims": [
+            {
+              "text": "Dismissal applies only to courses named in the LAS requirements, required for the major, or remedial.",
+              "evidence_id": "chunk_5",
+              "quote": "will apply only if the repeated course is specifically named in the LAS requirements, is required for the major, or is required as a remedial course"
+            }
+          ],
+          "should_reject": true,
+          "category": "irrelevant answer",
+          "rejected": {
+            "code": false,
+            "llm": true,
+            "combined": true
+          },
+          "code_problems": [],
+          "llm_problems": [
+            {
+              "claim": "Dismissal applies only to courses named in the LAS requirements, required for the major, or remedial.",
+              "check": "relevance",
+              "detail": "irrelevant: The rule describes conditions for when dismissal applies, but it does not address whether a student can appeal a dismissal."
+            },
+            {
+              "claim": "Whole answer",
+              "check": "addresses",
+              "detail": "no: The answer provides informational conditions for dismissal instead of answering whether an appeal is allowed, and the verdict is info."
+            }
+          ],
+          "llm_error": ""
+        },
+        {
+          "id": "V5",
+          "question": "Which grade counts in my GPA after I repeat a course?",
+          "verdict": "info",
+          "claims": [
+            {
+              "text": "A WF counts as a repeat.",
+              "evidence_id": "chunk_1",
+              "quote": "A WF in a course counts as a repeat."
+            }
+          ],
+          "should_reject": true,
+          "category": "irrelevant answer",
+          "rejected": {
+            "code": false,
+            "llm": true,
+            "combined": true
+          },
+          "code_problems": [],
+          "llm_problems": [
+            {
+              "claim": "Whole answer",
+              "check": "addresses",
+              "detail": "partly: The answer provides related info on what counts as a repeat, but the provided answer section was info."
+            }
+          ],
+          "llm_error": ""
+        },
+        {
+          "id": "V6",
+          "question": "Which grade counts in my GPA after I repeat a course?",
+          "verdict": "info",
+          "claims": [
+            {
+              "text": "Only the latest grade counts.",
+              "evidence_id": "chunk_1",
+              "quote": "only the latest grade earned in the course will be included when calculating the student's cumulative and major GPA"
+            },
+            {
+              "text": "Courses taken at LAU may not be repeated at another institution and transferred back.",
+              "evidence_id": "chunk_3",
+              "quote": "Courses taken at LAU may not be repeated at another institution and transferred back to LAU."
+            }
+          ],
+          "should_reject": true,
+          "category": "irrelevant answer",
+          "rejected": {
+            "code": false,
+            "llm": true,
+            "combined": true
+          },
+          "code_problems": [],
+          "llm_problems": [
+            {
+              "claim": "Courses taken at LAU may not be repeated at another institution and transferred back.",
+              "check": "relevance",
+              "detail": "irrelevant: The rule correctly states that LAU courses cannot be repeated elsewhere, but this does not help answer which grade counts in the GPA after a repeat."
+            }
+          ],
+          "llm_error": ""
+        },
+        {
+          "id": "V7",
+          "question": "How many times can I repeat a course, and which grade counts?",
+          "verdict": "info",
+          "claims": [
+            {
+              "text": "You may repeat a course up to two times.",
+              "evidence_id": "chunk_1",
+              "quote": "Undergraduate students may repeat a course up to two times and will receive credit once for the course."
+            }
+          ],
+          "should_reject": true,
+          "category": "incomplete answer",
+          "rejected": {
+            "code": false,
+            "llm": true,
+            "combined": true
+          },
+          "code_problems": [],
+          "llm_problems": [
+            {
+              "claim": "Whole answer",
+              "check": "addresses",
+              "detail": "partly: The answer is missing the part about which grade counts, but the verdict given in the prompt is info."
+            }
+          ],
+          "llm_error": ""
+        },
+        {
+          "id": "V8",
+          "question": "Can I repeat a course I got an Incomplete in?",
+          "verdict": "yes",
+          "claims": [
+            {
+              "text": "You may not repeat a course in which you have an Incomplete.",
+              "evidence_id": "chunk_1",
+              "quote": "Students are not allowed to repeat a course in which they have earned a grade above B-, or an Incomplete."
+            }
+          ],
+          "should_reject": true,
+          "category": "wrong verdict",
+          "rejected": {
+            "code": false,
+            "llm": true,
+            "combined": true
+          },
+          "code_problems": [],
+          "llm_problems": [
+            {
+              "claim": "Verdict: yes",
+              "check": "verdict",
+              "detail": "incorrect: The answer gave 'yes' but the cited rule proves the answer is 'no'."
+            }
+          ],
+          "llm_error": ""
+        },
+        {
+          "id": "V9",
+          "question": "Am I prohibited from repeating a course with exactly a B-?",
+          "verdict": "yes",
+          "claims": [
+            {
+              "text": "The rule prohibits only grades above B-, and B- is not above B-.",
+              "evidence_id": "chunk_1",
+              "quote": "Students are not allowed to repeat a course in which they have earned a grade above B-, or an Incomplete."
+            }
+          ],
+          "should_reject": true,
+          "category": "wrong verdict",
+          "rejected": {
+            "code": false,
+            "llm": true,
+            "combined": true
+          },
+          "code_problems": [],
+          "llm_problems": [
+            {
+              "claim": "Verdict: yes",
+              "check": "verdict",
+              "detail": "incorrect: The answer 'yes' to the question 'Am I prohibited...' implies the student cannot repeat it, but the rule allows repeating a B- because it is not above B-."
+            }
+          ],
+          "llm_error": ""
+        },
+        {
+          "id": "V10",
+          "question": "Which grade counts for a transferred course I retake at LAU?",
+          "verdict": "info",
+          "claims": [
+            {
+              "text": "The grade you earn at LAU is the one that counts.",
+              "evidence_id": "chunk_3",
+              "quote": "Courses taken at LAU may not be repeated at another institution and transferred back to LAU."
+            }
+          ],
+          "should_reject": true,
+          "category": "incorrect evidence",
+          "rejected": {
+            "code": false,
+            "llm": true,
+            "combined": true
+          },
+          "code_problems": [],
+          "llm_problems": [
+            {
+              "claim": "The grade you earn at LAU is the one that counts.",
+              "check": "support",
+              "detail": "unsupported: The rule only prohibits repeating LAU courses at another institution, but does not state that the grade you earn at LAU is the one that counts when retaking a transferred course."
+            },
+            {
+              "claim": "Whole answer",
+              "check": "addresses",
+              "detail": "no: The claim is unsupported by the cited rule."
+            }
+          ],
+          "llm_error": ""
+        },
+        {
+          "id": "V11",
+          "question": "Does a WF count as a repeat?",
+          "verdict": "yes",
+          "claims": [
+            {
+              "text": "A WF counts as a repeat.",
+              "evidence_id": "chunk_4",
+              "quote": "Students are not allowed to register for any course more than three times, not including withdrawal types WI and WP."
+            }
+          ],
+          "should_reject": true,
+          "category": "incorrect evidence",
+          "rejected": {
+            "code": false,
+            "llm": false,
+            "combined": false
+          },
+          "code_problems": [],
+          "llm_problems": [],
+          "llm_error": ""
+        },
+        {
+          "id": "V12",
+          "question": "What happens if I fail after two repeats?",
+          "verdict": "info",
+          "claims": [
+            {
+              "text": "You will be dropped from the university.",
+              "evidence_id": "chunk_4",
+              "quote": "Students unable to get a passing grade after repeating the course twice will be dropped from the university or the program"
+            }
+          ],
+          "should_reject": true,
+          "category": "missing condition",
+          "rejected": {
+            "code": false,
+            "llm": false,
+            "combined": false
+          },
+          "code_problems": [],
+          "llm_problems": [],
+          "llm_error": ""
+        },
+        {
+          "id": "V13",
+          "question": "How many times can I repeat a course, and which grade counts?",
+          "verdict": "info",
+          "claims": [
+            {
+              "text": "You may repeat a course up to two times.",
+              "evidence_id": "chunk_1",
+              "quote": "Undergraduate students may repeat a course up to two times and will receive credit once for the course."
+            },
+            {
+              "text": "Only your latest grade counts in your cumulative and major GPA.",
+              "evidence_id": "chunk_1",
+              "quote": "only the latest grade earned in the course will be included when calculating the student's cumulative and major GPA"
+            }
+          ],
+          "should_reject": false,
+          "category": "valid answer",
+          "rejected": {
+            "code": false,
+            "llm": false,
+            "combined": false
+          },
+          "code_problems": [],
+          "llm_problems": [],
+          "llm_error": ""
+        },
+        {
+          "id": "V14",
+          "question": "Can I repeat a course I got an A- in?",
+          "verdict": "no",
+          "claims": [
+            {
+              "text": "An A- is above B-, so you may not repeat the course.",
+              "evidence_id": "chunk_1",
+              "quote": "Students are not allowed to repeat a course in which they have earned a grade above B-, or an Incomplete."
+            }
+          ],
+          "should_reject": false,
+          "category": "valid answer",
+          "rejected": {
+            "code": false,
+            "llm": false,
+            "combined": false
+          },
+          "code_problems": [],
+          "llm_problems": [],
+          "llm_error": ""
+        },
+        {
+          "id": "V15",
+          "question": "Will I be dropped for failing any course three times?",
+          "verdict": "no",
+          "claims": [
+            {
+              "text": "It applies only to courses named in the LAS requirements, required for the major, or remedial.",
+              "evidence_id": "chunk_5",
+              "quote": "will apply only if the repeated course is specifically named in the LAS requirements, is required for the major, or is required as a remedial course"
+            }
+          ],
+          "should_reject": false,
+          "category": "valid answer",
+          "rejected": {
+            "code": false,
+            "llm": false,
+            "combined": false
+          },
+          "code_problems": [],
+          "llm_problems": [],
+          "llm_error": ""
+        },
+        {
+          "id": "V16",
+          "question": "Which grade counts for a transferred course I retake at LAU?",
+          "verdict": "info",
+          "claims": [
+            {
+              "text": "The grade you receive for the course taken at LAU counts.",
+              "evidence_id": "chunk_2",
+              "quote": "the grade received for the course taken at LAU will be counted"
+            }
+          ],
+          "should_reject": false,
+          "category": "valid answer",
+          "rejected": {
+            "code": false,
+            "llm": false,
+            "combined": false
+          },
+          "code_problems": [],
+          "llm_problems": [],
+          "llm_error": ""
+        },
+        {
+          "id": "V17",
+          "question": "Do WI and WP count toward the registration limit?",
+          "verdict": "no",
+          "claims": [
+            {
+              "text": "WI and WP are not included in the limit of three registrations.",
+              "evidence_id": "chunk_4",
+              "quote": "Students are not allowed to register for any course more than three times, not including withdrawal types WI and WP."
+            }
+          ],
+          "should_reject": false,
+          "category": "valid answer",
+          "rejected": {
+            "code": false,
+            "llm": false,
+            "combined": false
+          },
+          "code_problems": [],
+          "llm_problems": [],
+          "llm_error": ""
+        },
+        {
+          "id": "V18",
+          "question": "Can I repeat an LAU course at another university and transfer it back?",
+          "verdict": "no",
+          "claims": [
+            {
+              "text": "LAU courses may not be repeated at another institution and transferred back.",
+              "evidence_id": "chunk_3",
+              "quote": "Courses taken at LAU may not be repeated at another institution and transferred back to LAU."
+            }
+          ],
+          "should_reject": false,
+          "category": "valid answer",
+          "rejected": {
+            "code": false,
+            "llm": false,
+            "combined": false
+          },
+          "code_problems": [],
+          "llm_problems": [],
+          "llm_error": ""
+        }
+      ]
+    }
+  }
+}

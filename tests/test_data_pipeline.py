@@ -1,5 +1,6 @@
 import json
 import random
+import time
 
 import pytest
 
@@ -42,6 +43,13 @@ def counts(report):
 ])
 def test_cleaning_keeps_the_words_and_drops_the_rest(raw, expected):
     assert clean(raw) == expected and clean(clean(raw)) == clean(raw)
+
+
+def test_a_broken_page_with_many_open_tags_is_read_in_a_reasonable_time():
+    """The time once grew with the square of the length. Now this takes well under a second."""
+    start = time.perf_counter()
+    assert clean("<p " * 200_000).startswith("<p <p")  # no tag is closed, so nothing is HTML
+    assert time.perf_counter() - start < 20
 
 
 @pytest.mark.parametrize("text,problem", [

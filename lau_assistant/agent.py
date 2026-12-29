@@ -229,11 +229,12 @@ class Planner:
         self.model_name = self.llm.model
 
     def plan(self, message):
-        message = redact((message or "").strip())
+        message = (message or "").strip()
         if not message:
             raise ValueError("Please describe your situation.")
         if len(message) > config.MAX_QUESTION_CHARS:
             raise ValueError(f"Please keep it under {config.MAX_QUESTION_CHARS} characters.")
+        message = redact(message)  # after the length check: on a very long text this is slow
         started = time.perf_counter()
         self.llm.usage = Usage()
         box = ToolBox(self.assistant, message)

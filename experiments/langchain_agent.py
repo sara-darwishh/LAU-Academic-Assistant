@@ -123,11 +123,12 @@ class LangChainPlanner:
         self.model = model or make_model(assistant.writer.limiter)
 
     def plan(self, message):
-        message, started = redact((message or "").strip()), time.perf_counter()
+        message, started = (message or "").strip(), time.perf_counter()
         if not message:
             raise ValueError("Please describe your situation.")
         if len(message) > config.MAX_QUESTION_CHARS:
             raise ValueError(f"Please keep it under {config.MAX_QUESTION_CHARS} characters.")
+        message = redact(message)  # after the length check: on a very long text this is slow
         box, used = ToolBox(self.assistant, message), Counter()
         agent = create_agent(self.model, make_tools(box), system_prompt=SYSTEM_PROMPT, middleware=[
             ModelCallLimitMiddleware(run_limit=MAX_STEPS, exit_behavior="end"), same_limits(box)])

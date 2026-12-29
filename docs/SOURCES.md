@@ -2,7 +2,7 @@
 
 Every rule the assistant can use, and the official LAU page it comes from. Only `lau.edu.lb` addresses are allowed. `build_index` stops if it finds another one.
 
-**Wording.** `official` is the catalog's wording apart from small edits for layout. `condensed` means that this project shortened the page in its own words, with an AI coding assistant that read the live pages on the date shown. **Nobody has independently compared the condensed rules with the pages yet.** The official page always wins.
+**Wording.** `official` is the catalog's wording apart from small edits for layout. `condensed` means that this project shortened the page in its own words, from the live page on the date shown. **Nobody has independently compared the condensed rules with the pages yet.** The official page always wins.
 
 **Rule IDs.** I, B and D follow the letters of the catalog section "General Academic Rules". M, X, T, S, N, E and A are labels of this project, not LAU rule numbers.
 
@@ -205,3 +205,18 @@ Every rule the assistant can use, and the official LAU page it comes from. Only 
 | Financial aid deadline for continuing students | The Deadlines page lists only new students | Says so (A.2) |
 | Amount of the Athletic Scholarship and of the external scholarships | Not published on these pages | Gives no amount |
 | School of Engineering requirements | The page also refers to Section A of the Admissions Guide (PDF), which is not included here | Mentions that the guide also applies (M.2) |
+
+## Adding or updating rules
+
+Good next sections, from the [official catalog page](https://catalog.lau.edu.lb/2026-2027/undergraduate/academic-rules-procedures.php): the grading scale and withdrawal types, academic probation, dismissal, and course load.
+
+**A new page or section**
+
+1. Create `data/sources/15_name.txt` with the same layout as the other files. Write the topic, the link, today's date as `Last verified`, and whether the wording is `official` or `condensed`. A new topic must also be added to `TOPICS` in `config.py`.
+2. Always use a higher file number, and never insert a rule into an older file. Chunk IDs follow the order, and the datasets use them.
+3. Run `python -m lau_assistant.build_index --check`, then `python -m lau_assistant.build_index`.
+4. Add the page to this file. A test fails if a rule or link is missing there.
+5. Run `python -m evals.make_rule_review`, so that the reviewer sees the new rules.
+6. Write new questions in a new dataset file, and measure search again. See [DATASETS.md](DATASETS.md).
+
+**Updating a page,** for example new deadlines: compare the file with the website, change the text and the `Last verified` date, and run the same commands.

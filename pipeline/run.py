@@ -23,7 +23,7 @@ from pathlib import Path
 
 from .store import Store
 
-VERSION = 1          # change this when cleaning or splitting changes: everything is processed again
+VERSION = 2          # change this when cleaning or splitting changes: everything is processed again
 BATCH = 500          # documents in memory at the same time
 CHUNK_CHARS = 1000
 MIN_CHARS, MAX_CHARS = 50, 2_000_000
@@ -97,7 +97,8 @@ class Text(HTMLParser):
 
 
 def clean(raw):
-    if re.search(r"<(?:html|body|p|div|h[1-6]|br|li|table)\b[^>]*>", raw, re.IGNORECASE):
+    # [^<>]: stop at the next "<". Otherwise a broken page with many open tags takes very long.
+    if re.search(r"<(?:html|body|p|div|h[1-6]|br|li|table)\b[^<>]*>", raw, re.IGNORECASE):
         parser = Text()
         parser.feed(raw)
         parser.close()

@@ -48,6 +48,17 @@ def test_empty_question(retriever):
     assert client(retriever).post("/ask", json={"question": " "}).status_code == 422
 
 
+@pytest.mark.parametrize("route", ["/ask", "/plan"])
+@pytest.mark.parametrize("length", [501, 200_000])
+def test_a_long_message_is_refused_with_a_clear_reason(retriever, route, length):
+    from api import get_planner
+    from lau_assistant.agent import Planner
+    web = client(retriever)
+    app.dependency_overrides[get_planner] = lambda: Planner(Assistant(retriever, fake_llm(), fake_llm(), log_path=None), fake_llm())
+    reply = web.post(route, json={"question": "a" * length})
+    assert reply.status_code == 422 and "500 characters" in reply.json()["detail"]
+
+
 def test_failure_hides_technical_details(retriever):
     reply = client(retriever, "bad", "bad").post("/ask", json={"question": "Hello?"})
     assert reply.status_code == 503 and "ModelOutputError" not in reply.text
