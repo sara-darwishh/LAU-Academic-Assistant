@@ -19,11 +19,12 @@ def failing(*errors):
     return request, sent
 
 
-def test_temporary_errors_are_retried_with_longer_waits():
-    request, _ = failing(api_error(503), api_error(429))
+@pytest.mark.parametrize("first,shortest", [
+    (api_error(503), 1), (api_error(500), 1), (APIConnectionError(request=REQUEST), 1), (api_error(429), 5)])
+def test_only_a_busy_server_or_lost_connection_gets_a_quick_first_retry(first, shortest):
     waits = []
-    assert call_with_retry(request, sleep=waits.append) == "ok"
-    assert 5 <= waits[0] <= 6 and 10 <= waits[1] <= 11
+    assert call_with_retry(failing(first, api_error(503))[0], sleep=waits.append) == "ok"
+    assert shortest <= waits[0] <= shortest + 1 and 10 <= waits[1] <= 11
 
 
 @pytest.mark.parametrize("code", [400, 401, 403, 404])
@@ -46,9 +47,10 @@ def test_gives_up_after_the_last_attempt():
     assert len(sent) == 3
 
 
-def test_server_can_ask_for_a_longer_wait():
+@pytest.mark.parametrize("code", [429, 503])
+def test_server_can_ask_for_a_longer_wait(code):
     waits = []
-    call_with_retry(failing(api_error(429, headers={"retry-after": "30"}))[0], sleep=waits.append)
+    call_with_retry(failing(api_error(code, headers={"retry-after": "30"}))[0], sleep=waits.append)
     assert waits == [30]
 
 
@@ -105,7 +107,7 @@ def test_failed_requests_are_counted_too():
     llm = fake_llm(api_error(503), {"a": 1})
     llm.ask_json("s", "u")
     assert (llm.usage.calls, llm.usage.retries, llm.usage.input_tokens) == (2, 1, 100)
-    assert llm.usage.waited_s >= 5
+    assert 1 <= llm.usage.waited_s <= 2
 
 
 def test_cached_reply_is_not_a_request(tmp_path):

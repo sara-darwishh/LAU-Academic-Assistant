@@ -106,7 +106,7 @@ def test_search_failure_is_reported_and_uses_no_api_calls():
 def test_retries_are_counted(retriever):
     result = assistant(retriever, [api_error(503), REFUSAL]).answer("Tuition?")
     assert (result.status, result.calls, result.retries) == ("refused", 2, 1)
-    assert result.waited_s >= 5
+    assert result.waited_s >= 1
 
 
 @pytest.mark.parametrize("question", ["", "  ", None, "x" * 501])

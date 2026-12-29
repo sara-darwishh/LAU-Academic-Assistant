@@ -35,6 +35,14 @@ def wait_seconds(attempt, base=5, cap=60):
     return min(cap, base * 2 ** (attempt - 1)) + random.uniform(0, 1)
 
 
+def pause_before_retry(attempt, error):
+    """A busy server or a lost connection is often fine again at once, so the first retry is quick
+    and a student waits less. Too many requests (429) needs real time. The server may ask for more."""
+    too_many = getattr(error, "status_code", None) == 429
+    ours = 1 + random.uniform(0, 1) if attempt == 1 and not too_many else wait_seconds(attempt)
+    return max(ours, server_wait(error))
+
+
 def server_wait(error):
     """Seconds the server asked us to wait (Retry-After header), or 0."""
     response = getattr(error, "response", None)
@@ -49,7 +57,7 @@ def call_with_retry(make_request, max_attempts=5, sleep=time.sleep, on_retry=Non
         try:
             return make_request()
         except (APIConnectionError, APIStatusError) as error:
-            delay = max(wait_seconds(attempt), server_wait(error))
+            delay = pause_before_retry(attempt, error)
             if not is_retryable(error) or attempt == max_attempts or delay > LONGEST_WAIT:
                 raise
             code = getattr(error, "status_code", "connection")
