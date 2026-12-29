@@ -22,6 +22,12 @@ export interface Source {
   text: string;
 }
 
+export interface Help {
+  message: string;
+  rules: Source[];
+  links: { title: string; url: string; about: string }[];
+}
+
 export interface Answer {
   status: Status;
   answer: string;
@@ -30,6 +36,7 @@ export interface Answer {
   verdict: "yes" | "no" | "info" | "";
   about: string;
   corrected?: boolean;
+  help?: Help | null;
   failed_checks: string[];
   claims: Claim[];
   sources: Source[];

@@ -17,6 +17,7 @@ from pydantic import BaseModel
 
 from lau_assistant import config
 from lau_assistant.agent import Planner, calculate
+from lau_assistant.official_links import help_for
 from lau_assistant.pipeline import Assistant, make_source
 from lau_assistant.retrieval import RetrievalError, load_index
 
@@ -78,10 +79,20 @@ def get_planner(assistant=Depends(get_assistant)):
     return Planner(assistant)
 
 
-def public_answer(result, chunks):
+def where_to_look(result, question, chunks):
+    """No answer? Then give the official page, and the general rules that we do have."""
+    if result.status not in {"refused", "blocked"}:
+        return None
+    found = help_for(question)
+    by_rule = {c["metadata"]["rule_id"]: c for c in chunks}
+    found["rules"] = [{**make_source(by_rule[r]), "text": by_rule[r]["text"]} for r in found["rules"] if r in by_rule]
+    return found
+
+
+def public_answer(result, chunks, question=""):
     """Only what a student may see. A rejected draft and technical errors stay out."""
     rules = {c["chunk_id"]: c["text"] for c in chunks}
-    return {"status": result.status, "answer": result.answer, "reason": result.reason,
+    return {"help": where_to_look(result, question, chunks), "status": result.status, "answer": result.answer, "reason": result.reason,
             "corrected": result.status == "answered" and bool(result.correction),
             "note": result.note, "about": result.about,
             "verdict": result.verdict if result.status == "answered" else "",
@@ -115,7 +126,7 @@ def rules():
 @app.post("/ask")
 def ask(body: Question, assistant=Depends(get_assistant)):
     result = run(assistant.answer, body.question)
-    return JSONResponse(public_answer(result, assistant.retriever.chunks),
+    return JSONResponse(public_answer(result, assistant.retriever.chunks, body.question),
                         status_code=503 if result.status == "error" else 200)
 
 
@@ -125,7 +136,7 @@ def plan(body: Question, planner=Depends(get_planner)):
     chunks = planner.assistant.retriever.chunks
     return JSONResponse({
         "status": result.status, "message": result.message, "calculations": result.calculations,
-        "rules": [{"question": r["question"], **public_answer(r["result"], chunks)} for r in result.rules],
+        "rules": [{"question": r["question"], **public_answer(r["result"], chunks, r["question"])} for r in result.rules],
         "steps": [{"tool": s["tool"], "ok": s["ok"], "seconds": s["seconds"]} for s in result.steps],
     }, status_code=503 if result.status == "error" else 200)
 

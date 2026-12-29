@@ -4,11 +4,9 @@
 
 **Can I repeat this course? Can I change my major? Which scholarship can I get?** An AI assistant that answers from official LAU sources, highlights the words that support the answer, and is designed to refuse when it cannot support one.
 
-![A question about scholarships, the answer, and the source text with the proof marked](docs/screenshot.png)
+![The home page: a question box, and six sections that each say what they are for](docs/screenshot.png)
 
-*The interface is real. The model's reply in this picture was scripted for the screenshot.*
-
-**The page.** An invented campus with one building per topic. Pick a building and finish a sentence such as "I got *a B* in an LAU course. *Can I repeat it?*", or write your own question. Point at a statement in the answer, and a line leads to the words that prove it. If a detail is missing, one click adds it. Every building also shows its rules, which needs no API key. The GPA simulator shows the result of every possible grade.
+**The page.** Ask in your own words on the home page, or open one of five subjects for its common questions and its rules. Point at a statement in the answer, and a line leads to the words that prove it. If a detail is missing, one click adds it. If the rules do not cover the question, such as tuition, you get the link to LAU's official page, chosen by plain code and not by the model. Only the current answer is on the page. Earlier ones are in the history, which is forgotten when the page closes. Reading the rules needs no API key. A small tool shows what every possible grade would do to your GPA after a repeat.
 
 > **Unofficial student project.** Not run or approved by LAU. It covers 47 short rules from 9 LAU pages, last compared with the website on 28 December 2026. Check important decisions with your advisor or the LAU office.
 
@@ -76,7 +74,7 @@ message → model chooses tools → look_up_rules      Assistant.answer(), with 
 | Result | Meaning |
 |---|---|
 | `answered` | Every claim, and the answer as a whole, passed all checks |
-| `refused` | The documents do not cover the question. The student is told that this does not mean "not allowed" |
+| `refused` | The documents do not cover the question. The student is told what is missing, and gets links to official LAU pages. For a change of major, the general rules are shown too |
 | `clarify` | The right answer depends on a detail the student did not give |
 | `blocked` | An answer was written but a check failed. The student sees why, not the answer |
 | `error` | Something broke: `api`, `retrieval` or `invalid_model_response`. Never counted as a refusal |

@@ -43,7 +43,8 @@ export function Simulator({ onAsk }: { onAsk: (message: string) => void }) {
   return (
     <section className="simulator" aria-labelledby="simulator-title">
       <div>
-        <h2 id="simulator-title">What would it do to my GPA?</h2>
+        <h1 id="simulator-title">GPA after a repeat</h1>
+        <p className="lead">Before you repeat a course, see what each new grade would do to your GPA.</p>
         <p className="sentence">
           My GPA is{" "}
           <input aria-label="Current GPA" type="number" min="0" max="4" step="0.01" value={form.gpa} onChange={set("gpa")} />{" "}
@@ -71,7 +72,7 @@ export function Simulator({ onAsk }: { onAsk: (message: string) => void }) {
           Only the latest grade counts, so a lower grade brings your GPA down. This part is plain arithmetic, with no AI.
         </p>
         <button type="button" className="quiet" onClick={() => onAsk(sentence)}>
-          Ask the planner about this
+          Check the repeat rule for me too
         </button>
       </div>
       <div aria-live="polite">

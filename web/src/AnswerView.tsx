@@ -1,25 +1,15 @@
 import { useLayoutEffect, useRef, useState } from "react";
-import { CHOICES } from "./folders";
+import { HelpView } from "./HelpView";
 import { RulePage } from "./RulePage";
+import { CHOICES } from "./topics";
 import type { Answer } from "./types";
 
 const TITLES: { [status in Answer["status"]]: string } = {
   answered: "Found in the rules",
-  refused: "Not found in the documents I have",
+  refused: "This is not in the rules I have",
   clarify: "I need one more detail",
   blocked: "Could not be confirmed",
   error: "Not available right now",
-};
-
-const CHECKS: { [check: string]: string } = {
-  evidence_id: "it cited a rule that was not found",
-  quote: "its quote is not in the rule",
-  facts: "it used a number or grade that is not in the rule",
-  reversed: "it said the opposite of the rule",
-  support: "the rule does not fully support it",
-  relevance: "it did not answer the question",
-  addresses: "it left part of the question open",
-  verdict: "the yes or no could not be confirmed",
 };
 
 /** "Yes, you can." -> "You can.", because the page already shows a big Yes. */
@@ -28,16 +18,16 @@ function withoutVerdict(text: string) {
   return rest ? rest[0].toUpperCase() + rest.slice(1) : text;
 }
 
-export function AnswerView({ answer, question, onClarify }: {
+export function AnswerView({ answer, question, onClarify, onEdit }: {
   answer: Answer;
   question?: string;
   onClarify?: (sentence: string) => void;
+  onEdit?: () => void;
 }) {
   const [active, setActive] = useState(0);
   const [line, setLine] = useState("");
   const sheet = useRef<HTMLElement>(null);
   const claim = answer.claims[active];
-  const failed = answer.failed_checks.map((c) => CHECKS[c] ?? c);
   const choices = onClarify ? (CHOICES[answer.about] ?? []) : [];
 
   // Draw a line from the chosen statement to the words that prove it.
@@ -70,7 +60,7 @@ export function AnswerView({ answer, question, onClarify }: {
       <div className="answer">
         {question && <p className="asked">{question}</p>}
         <h2>{TITLES[answer.status]}</h2>
-        {answer.status !== "answered" && <p className="answer-text">
+        {answer.status !== "answered" && !(answer.status === "refused" && answer.help) && <p className="answer-text">
           {choices.length > 0 ? answer.answer.replace(" Please ask again with this detail.", "") : answer.answer}
         </p>}
         {(answer.verdict === "yes" || answer.verdict === "no") && (
@@ -94,23 +84,12 @@ export function AnswerView({ answer, question, onClarify }: {
                 {c.label}
               </button>
             ))}
+            {onEdit && <button type="button" className="other" onClick={onEdit}>Something else, let me write it</button>}
           </div>
         )}
         {answer.reason && <p>{answer.reason}</p>}
-        {failed.length > 0 && <p className="small">A draft answer was rejected because {failed.join(", and ")}.</p>}
+        {answer.help && <HelpView help={answer.help} />}
         {answer.note && <p className="small">{answer.note}</p>}
-        {answer.status === "answered" && (
-          <details className="small">
-            <summary>How was this checked?</summary>
-            <ul>
-              <li>Code checked that every quote is really in the rule it cites.</li>
-              <li>Code checked that the numbers and grades come from that rule or your question.</li>
-              <li>A second AI call checked that the rule supports each statement and that they answer you.</li>
-              {answer.corrected && <li>The first draft failed a check. It was corrected once, and passed every check again.</li>}
-            </ul>
-            <p>If one check fails, you don't see the answer. The checks can still miss something.</p>
-          </details>
-        )}
       </div>
       {answer.sources.length > 0 && (
         <div className="rules">

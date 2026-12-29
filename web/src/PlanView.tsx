@@ -2,12 +2,6 @@ import { AnswerView } from "./AnswerView";
 import { Ladder } from "./Ladder";
 import type { Plan } from "./types";
 
-const TOOLS: { [tool: string]: string } = {
-  look_up_rules: "Looked up the rules",
-  calculate_repeat: "Calculated the GPA",
-  ask_student: "Noticed missing numbers",
-};
-
 export function PlanView({ plan }: { plan: Plan }) {
   return (
     <>
@@ -31,19 +25,6 @@ export function PlanView({ plan }: { plan: Plan }) {
           {c.allowed && <Ladder gpa={c.gpa} outcomes={c.outcomes} chosen={c.new_grade} />}
         </section>
       ))}
-      {plan.steps.length > 0 && (
-        <details className="steps">
-          <summary>What the planner did</summary>
-          <ol>
-            {plan.steps.map((s, i) => (
-              <li key={i}>
-                {TOOLS[s.tool] ?? "Tried an unknown tool"}
-                {s.ok ? "" : ", but a safety check stopped it"} ({s.seconds.toFixed(1)}s)
-              </li>
-            ))}
-          </ol>
-        </details>
-      )}
     </>
   );
 }
