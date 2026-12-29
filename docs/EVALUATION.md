@@ -112,6 +112,25 @@ These numbers test the **checker**, not the whole assistant: given an answer tha
 
 API errors are counted separately and never as wrong answers. The assistant's own checker is not an independent judge, so correctness, support and relevance also have `HUMAN_` columns in the review sheet. Dataset rules and open label questions: [DATASETS.md](DATASETS.md).
 
+## Where the time goes
+
+Every rule question adds one line to `logs/requests.jsonl`, which stays on your computer. Then:
+
+```powershell
+python -m evals.trace_report                      # everything
+python -m evals.trace_report --since 2026-12-29   # only from this day on
+```
+
+It shows how often the assistant answered, asked back, refused, blocked or failed, and the usual and slowest time of each step: search, write, check, and both again after a correction. Waiting for the request limit is shown apart. The steps hold names and numbers only, never the words of a question.
+
+This is about time and use, not quality: nobody has checked those answers. The planner's own choice of tools is not traced, only the rule questions it asks.
+
+## Limits of the automatic score
+
+- The key-facts check looks for words. It can miss a correct answer with unusual wording.
+- `dev.json` and `test.json` cover the same five rules. They test new wording, not new rules.
+- By default one model both writes and checks, so it may repeat its own mistakes.
+
 ## Where each number comes from
 
 Every score above can be counted again from a file in `evals/results/`. `tests/test_reported_numbers.py` does this for the main ones and fails if a page and a report disagree.

@@ -151,6 +151,7 @@ The first start downloads the embedding model. Without a key, the rules and the 
 | `cd web`, `npm ci`, `npm test` | No | Tests of the web page. Needs Node.js 22 |
 | `python -m evals.run_grounding --code-only` | No, offline | The code checks on 46 labelled cases |
 | `python -m evals.run_retrieval --dataset dev_v2` | No, but downloads the embedding model | Does search find the right rule? |
+| `python -m evals.trace_report` | No, offline | How long each step of your own questions took. [How to read it](docs/EVALUATION.md#where-the-time-goes) |
 | `python -m pipeline.benchmark` | No, offline | Speed, memory and correctness of the data pipeline |
 | `python -m pytest -m live` | **Yes, sends real requests** | A few tests with the real model |
 | `python -m evals.run_rag --split dev_v2` | **Yes, sends real requests** | The whole assistant on 69 questions |
@@ -162,14 +163,14 @@ The first start downloads the embedding model. Without a key, the rules and the 
 
 ## Known limitations
 
-- **Most rules are summaries.** 42 of the 47 are shortened from LAU's pages, and nobody independent has checked them yet.
+- **Most rules are summaries.** 42 of the 47 are shortened from LAU's pages. **0 of 47 have been independently reviewed so far.** The review checklist for all 47 rules: [docs/RULE_REVIEW.md](docs/RULE_REVIEW.md).
 - **The questions and labels are not independent.** They were written together with the rules, prompts and code.
 - **The information gets old.** Amounts and deadlines change every year. The assistant does not visit the website and does not know today's date.
 - **LAU pages do not always agree.** For the minimum grade to transfer a course, the assistant uses the catalog. See [docs/SOURCES.md](docs/SOURCES.md).
 - **It is slow.** Two model calls take several seconds, and more when the provider is busy. The answer cannot be shown before it is checked.
 - **One question at a time.** It does not remember earlier questions.
 - The privacy filter catches emails and long numbers, not names. Questions go to an outside AI service.
-- The planner handles one course at a time. It cannot tell *which* number is which, so a "3" from "3-credit course" could be used as a target GPA.
+- The planner handles one course at a time, assumes that its old grade is counted in the current GPA, and does not accept WF, I or P. It cannot tell *which* number is which, so a "3" from "3-credit course" could be used as a target GPA.
 - **No login and no limit per visitor,** so do not put it on the public internet.
 
 ## Next
