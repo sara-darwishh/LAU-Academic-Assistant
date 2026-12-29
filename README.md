@@ -31,6 +31,7 @@
 - **An agent that does not do its own arithmetic.** The model chooses the tools. Plain Python calculates the GPA, and only accepts values that appear in the student's message.
 - **The checker is tested too,** with labelled bad answers, because an unchecked checker is only a feeling of safety.
 - **An agent built two ways:** plain Python and LangChain, with the same tools and the same test messages. In one run each on 12 development messages, the plain version was fully correct on 12 and the LangChain version on 11. That is too small a test to call one better. [What happened](#plain-python-and-langchain).
+- **A data pipeline for many documents:** it cleans, finds duplicates, skips what did not change and continues after a crash. Tested with 100,000 invented documents. [How it works](docs/PIPELINE.md).
 - **Honest numbers.** [Section 14](#14-results-measured-and-pending) separates what was measured from what is still pending.
 
 **Stack:** Python, FastAPI, Sentence Transformers, NumPy, Gemini, LangChain (comparison), React, TypeScript, pytest, Vitest, Docker, GitHub Actions
@@ -131,6 +132,7 @@ The answer as a whole is also checked: does it address the question, and is the 
 | `python -m evals.run_grounding` | The grounding checker on its own: code, LLM and combined, with precision, recall and F1 |
 | `python -m evals.run_rag` | The whole assistant: correctness, completeness, refusals, citations, speed, tokens, errors. Add `--split dev_v2` for the new topics |
 | `python -m evals.compare OLD.json NEW.json` | Two saved runs, question by question: what got worse, better or stayed the same, and why. Free. It never opens the sealed tests |
+| `python -m pipeline.benchmark` | The data pipeline: speed, memory, and whether it finds every planted duplicate and broken document. Free |
 | `python -m evals.run_agent` | The agent: right tools and right values. `--agent langchain` runs the same test on the LangChain version. It stops after 60 real requests, retries included (`--max-requests`), and saves the real request and token numbers |
 | `python -m evals.review FILE.csv` | Shows you every doubtful answer and a random sample of the others, one at a time, for your own judgement |
 | `python -m evals.review_summary FILE.csv` | Your own judgement, and how often the automatic score agrees |
@@ -223,6 +225,8 @@ cd web; npm test         # the page
 | Plain Python agent on 12 messages | 12 of 12 with the right tools and values | Measured 2026-12-28, development data. Report `agent_plain_20261228-171826` |
 | Plain and LangChain loops with the same scripted tool choices | Same plan for 12 of 12 messages | Offline test without a model. Not a score for LangChain |
 | LangChain agent on the same 12 messages | **11 of 12** with the right tools, 12 of 12 with the right calculator values | Measured 2026-12-28, one run, development data. Report `agent_langchain_20261228-202303` |
+| Data pipeline, 100,000 **invented** documents (158 MB) | 3,690 documents per second and 27 MB of memory. All 10,079 planted duplicates and 1,940 broken documents found | Measured 2026-12-28 on a Linux machine with 2 processors. [Details and limits](docs/PIPELINE.md) |
+| Data pipeline, 20,000 **invented** documents (32 MB) | 671 documents per second and 31 MB of memory. All 1,971 planted duplicates and 367 broken documents found | Measured 2026-12-29 on a Windows 11 laptop |
 | Sealed `test.json`, whole assistant | | **Pending: run once, at the end** |
 | Sealed `test_v2.json`, whole assistant | | **Pending: labels must be reviewed first, then run once** |
 
@@ -306,5 +310,5 @@ Good next sections, from the [official catalog page](https://catalog.lau.edu.lb/
 
 ## Folders
 
-`lau_assistant/` the assistant · `evals/` evaluation · `tests/` tests · `web/` React page · `experiments/` LangChain comparison · `data/` rules and vectors · `docs/` sources and dataset notes · `archive/` the first prototype and its results
+`lau_assistant/` the assistant · `evals/` evaluation · `tests/` tests · `web/` React page · `experiments/` LangChain comparison · `pipeline/` data pipeline · `data/` rules and vectors · `docs/` sources and dataset notes · `archive/` the first prototype and its results
 

@@ -1,0 +1,151 @@
+{
+  "generated_documents": true,
+  "documents": 100000,
+  "input_mb": 157.6,
+  "planted": {
+    "too short": 987,
+    "duplicates": 10079,
+    "not a valid line": 953
+  },
+  "found": {
+    "duplicates": 10079,
+    "not a valid line": 953,
+    "too short": 987
+  },
+  "changed": 906,
+  "saved_before_stop": 10000,
+  "checks": {
+    "every planted duplicate and problem was found, and no others": true,
+    "nothing was processed again when nothing changed": true,
+    "only the changed documents were processed again": true,
+    "every way of running gives the same database": true,
+    "the stopped run kept its finished work": true
+  },
+  "runs": {
+    "first run": {
+      "read": 100000,
+      "new": 100000,
+      "changed": 0,
+      "unchanged": 0,
+      "removed": 0,
+      "repeated_ids": 0,
+      "seconds": 27.1,
+      "documents_per_second": 3690,
+      "workers": 1,
+      "totals": {
+        "documents": 100000,
+        "good": 98060,
+        "different_texts": 87981,
+        "duplicates": 10079,
+        "chunks": 193073,
+        "problems": {
+          "too short: under 50 characters": 987,
+          "not a valid line: id and text are needed": 953
+        }
+      },
+      "fingerprint": "26b5e2beff20336f",
+      "peak_memory_mb": 27
+    },
+    "again, nothing changed": {
+      "read": 100000,
+      "new": 0,
+      "changed": 0,
+      "unchanged": 100000,
+      "removed": 0,
+      "repeated_ids": 0,
+      "seconds": 1.02,
+      "documents_per_second": 98342,
+      "workers": 1,
+      "totals": {
+        "documents": 100000,
+        "good": 98060,
+        "different_texts": 87981,
+        "duplicates": 10079,
+        "chunks": 193073,
+        "problems": {
+          "too short: under 50 characters": 987,
+          "not a valid line: id and text are needed": 953
+        }
+      },
+      "fingerprint": "26b5e2beff20336f",
+      "peak_memory_mb": 27
+    },
+    "first run, 2 processes": {
+      "read": 100000,
+      "new": 100000,
+      "changed": 0,
+      "unchanged": 0,
+      "removed": 0,
+      "repeated_ids": 0,
+      "seconds": 24.8,
+      "documents_per_second": 4032,
+      "workers": 2,
+      "totals": {
+        "documents": 100000,
+        "good": 98060,
+        "different_texts": 87981,
+        "duplicates": 10079,
+        "chunks": 193073,
+        "problems": {
+          "too short: under 50 characters": 987,
+          "not a valid line: id and text are needed": 953
+        }
+      },
+      "fingerprint": "26b5e2beff20336f",
+      "peak_memory_mb": 31
+    },
+    "continued after a forced stop": {
+      "read": 100000,
+      "new": 90000,
+      "changed": 0,
+      "unchanged": 10000,
+      "removed": 0,
+      "repeated_ids": 0,
+      "seconds": 26.24,
+      "documents_per_second": 3810,
+      "workers": 1,
+      "totals": {
+        "documents": 100000,
+        "good": 98060,
+        "different_texts": 87981,
+        "duplicates": 10079,
+        "chunks": 193073,
+        "problems": {
+          "too short: under 50 characters": 987,
+          "not a valid line: id and text are needed": 953
+        }
+      },
+      "fingerprint": "26b5e2beff20336f",
+      "peak_memory_mb": 27
+    },
+    "again, about 1% changed": {
+      "read": 100000,
+      "new": 0,
+      "changed": 906,
+      "unchanged": 99094,
+      "removed": 0,
+      "repeated_ids": 0,
+      "seconds": 3.28,
+      "documents_per_second": 30463,
+      "workers": 1,
+      "totals": {
+        "documents": 100000,
+        "good": 98060,
+        "different_texts": 87981,
+        "duplicates": 10079,
+        "chunks": 193138,
+        "problems": {
+          "too short: under 50 characters": 987,
+          "not a valid line: id and text are needed": 953
+        }
+      },
+      "fingerprint": "69a4fad093fd48d3",
+      "peak_memory_mb": 27
+    }
+  },
+  "computer": {
+    "system": "Linux-6.18.44-fc-v5796-x86_64-with-glibc2.39",
+    "processors": 2,
+    "python": "3.12.3"
+  }
+}
