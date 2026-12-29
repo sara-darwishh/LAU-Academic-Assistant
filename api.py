@@ -5,6 +5,8 @@
 /simulate  GPA after a repeat, for each grade  plain arithmetic, needs no API key
 /rules     every rule with its source          reads our own data, needs no API key
 """
+import time
+from contextlib import asynccontextmanager
 from functools import lru_cache
 from threading import Lock
 
@@ -18,7 +20,27 @@ from lau_assistant.agent import Planner, calculate
 from lau_assistant.pipeline import Assistant, make_source
 from lau_assistant.retrieval import RetrievalError, load_index
 
-app = FastAPI(title="LAU Academic Assistant (unofficial)")
+
+def warm_up():
+    """Load the search model now, so that the first student does not wait for it. Nothing is sent to
+    the LLM. If it fails, the page and the GPA simulator still work, and a question tries again."""
+    start = time.perf_counter()
+    print("Loading the search model. This can take a minute...", flush=True)
+    try:
+        load_assistant().retriever.encode("warm up")
+    except Exception as error:  # no API key, no internet for the first download, a missing library...
+        print(f"The assistant is not ready ({type(error).__name__}). The GPA simulator still works.", flush=True)
+    else:
+        print(f"Ready after {time.perf_counter() - start:.0f}s.", flush=True)
+
+
+@asynccontextmanager
+async def lifespan(app):
+    warm_up()
+    yield
+
+
+app = FastAPI(title="LAU Academic Assistant (unofficial)", lifespan=lifespan)
 one_at_a_time = Lock()  # the assistant counts tokens per question, so take turns
 
 

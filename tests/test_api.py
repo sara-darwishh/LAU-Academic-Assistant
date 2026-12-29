@@ -90,3 +90,26 @@ def test_missing_setup_gives_a_clear_message(monkeypatch):
     monkeypatch.setattr("api.load_assistant", broken)
     reply = TestClient(app).post("/ask", json={"question": "Hello?"})
     assert reply.status_code == 503 and "not set up yet" in reply.json()["detail"]
+
+
+def test_the_search_model_is_loaded_before_the_first_question(monkeypatch, capsys):
+    from types import SimpleNamespace
+    loaded = []
+    monkeypatch.setattr("api.load_assistant", lambda: SimpleNamespace(retriever=SimpleNamespace(encode=loaded.append)))
+    with TestClient(app) as web:  # "with" runs the start of the server
+        assert len(loaded) == 1
+        assert web.get("/health").status_code == 200
+    assert "Ready after" in capsys.readouterr().out and len(loaded) == 1
+
+
+@pytest.mark.parametrize("error", [RuntimeError("bad key secret-key-123"), OSError("no internet")])
+def test_the_page_works_when_loading_fails(error, monkeypatch, capsys):
+    def broken():
+        raise error
+
+    monkeypatch.setattr("api.load_assistant", broken)
+    with TestClient(app) as web:
+        assert web.get("/health").status_code == 200
+        assert web.post("/simulate", json=NUMBERS).status_code == 200
+    shown = capsys.readouterr().out
+    assert "not ready" in shown and "secret-key-123" not in shown

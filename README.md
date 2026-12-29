@@ -183,7 +183,7 @@ python -m evals.trace_report                      # everything
 python -m evals.trace_report --since 2027-01-05   # only from this day on
 ```
 
-It shows how often the assistant answered, asked back, refused, blocked or failed, and the usual and slowest time of each step: search, write, check, and both again after a correction. Waiting for the request limit is shown apart. The steps hold names and numbers only. The first question after a start is slower, because the search model has to load. The planner's own choice of tools is not traced, only the rule questions it asks.
+It shows how often the assistant answered, asked back, refused, blocked or failed, and the usual and slowest time of each step: search, write, check, and both again after a correction. Waiting for the request limit is shown apart. The steps hold names and numbers only. The web server loads the search model when it starts, so wait for `Ready` in the terminal. In `ask.py` the first question is slower instead, because the model loads then. The planner's own choice of tools is not traced, only the rule questions it asks.
 
 With Docker: `docker build -t lau-assistant .`, then `docker run --env-file .env -p 127.0.0.1:8000:8000 lau-assistant`
 
