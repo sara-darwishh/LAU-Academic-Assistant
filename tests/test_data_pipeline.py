@@ -196,3 +196,22 @@ def test_the_benchmark_would_notice_a_missed_duplicate(tmp_path, monkeypatch, ca
     with pytest.raises(SystemExit):
         benchmark.main(["--documents", "2000", "--workers", "1"])
     assert "WRONG  every planted duplicate" in capsys.readouterr().out
+
+
+@pytest.mark.parametrize("busy_times,said", [(0, ""), (2, ""), (99, "Could not delete")])
+def test_a_file_that_is_still_open_does_not_stop_the_benchmark(busy_times, said, monkeypatch, capsys):
+    """Seen on Windows: the results were ready, but a temporary file could not be deleted yet."""
+    delete, attempts = benchmark.shutil.rmtree, []
+
+    def busy(folder, ignore_errors):
+        attempts.append(folder)
+        if len(attempts) > busy_times:
+            delete(folder, ignore_errors=ignore_errors)
+    monkeypatch.setattr(benchmark.shutil, "rmtree", busy)
+    with benchmark.temporary_folder(tries=4, wait=0) as folder:
+        (folder / "stopped.db").write_text("x")
+    shown = capsys.readouterr().out
+    assert (said in shown) if said else shown == ""
+    assert folder.exists() == bool(said) and len(attempts) == min(busy_times + 1, 4)
+    if folder.exists():
+        delete(folder)

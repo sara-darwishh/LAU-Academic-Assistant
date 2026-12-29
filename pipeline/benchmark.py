@@ -12,11 +12,13 @@ import json
 import os
 import platform
 import random
+import shutil
 import subprocess
 import sys
 import tempfile
 import time
 from collections import Counter
+from contextlib import closing, contextmanager
 from datetime import datetime
 from pathlib import Path
 
@@ -109,15 +111,31 @@ def stop_in_the_middle(input_path, db, count):
     while process.poll() is None and saved < count * 0.1:
         time.sleep(0.02)
         try:
-            reader = sqlite3.connect(f"file:{Path(db).as_posix()}?mode=ro", uri=True)
-            saved = reader.execute("SELECT COUNT(*) FROM documents").fetchone()[0]
-            reader.close()
+            with closing(sqlite3.connect(f"file:{Path(db).as_posix()}?mode=ro", uri=True)) as reader:
+                saved = reader.execute("SELECT COUNT(*) FROM documents").fetchone()[0]
         except sqlite3.OperationalError:  # the file or the table is not there yet
             pass
     finished = process.poll() is not None
     process.kill()
     process.communicate()
     return None if finished else saved
+
+
+@contextmanager
+def temporary_folder(tries=20, wait=0.5):
+    """Windows cannot delete a file that any program still has open, such as a virus scanner. So try
+    again for a while. A folder that stays must not cost us the results: say where it is."""
+    folder = Path(tempfile.mkdtemp(prefix="pipeline_benchmark_"))
+    try:
+        yield folder
+    finally:
+        for _ in range(tries):
+            shutil.rmtree(folder, ignore_errors=True)
+            if not folder.exists():
+                break
+            time.sleep(wait)
+        else:
+            print(f"Could not delete the temporary folder. You can delete it yourself: {folder}")
 
 
 def benchmark(count, workers, folder):
@@ -168,8 +186,8 @@ def main(argv=None):
     args = parser.parse_args(argv)
     if args.documents < 2000:
         raise SystemExit("Use at least 2000 documents: a smaller run ends before it can be stopped.")
-    with tempfile.TemporaryDirectory() as folder:  # needs about 5 times the input size on disk
-        report = benchmark(args.documents, args.workers, Path(folder))
+    with temporary_folder() as folder:  # needs about 5 times the input size on disk
+        report = benchmark(args.documents, args.workers, folder)
     print(describe(report))
     RESULTS.mkdir(exist_ok=True)
     path = RESULTS / f"pipeline_benchmark_{datetime.now():%Y%m%d-%H%M%S}.json"
