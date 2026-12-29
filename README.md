@@ -4,7 +4,7 @@
 
 **An AI assistant that answers questions about LAU's academic rules, marks the exact words that prove each answer, and refuses when it cannot prove one.**
 
-![The home page: a question box, and sections that each say what they are for](docs/screenshot.png)
+![The home page: a question box and the first sections](docs/screenshot.png)
 
 > **Unofficial student project.** Not run or approved by LAU. It covers 47 short rules from 9 LAU pages, last read on 28 December 2026. Nobody independent has reviewed them yet. Check important decisions with your advisor or the LAU office.
 
@@ -34,7 +34,7 @@ So the goal here is not to answer everything. It is to **avoid confident wrong a
 | Time of every step, from the log (`evals/trace_report.py`) | **In the app.** Tested |
 | The same agent built with LangChain (`experiments/`) | **Experiment.** Compared with the plain one, not used by the app |
 | Data pipeline for many documents (`pipeline/`) | **Separate component.** Tested and benchmarked with generated documents. The assistant does not use its output |
-| Sealed tests, independent review of the rules, testing with students | **Not done yet** |
+| Sealed tests, independent review of the rules | **Not done yet** |
 
 ## How it works
 
@@ -175,9 +175,8 @@ The first start downloads the embedding model. Without a key, the rules and the 
 ## Next
 
 1. An independent person reviews the rules and the labels.
-2. Students try it, and the most common problem gets fixed.
-3. The two sealed tests run once, at the end.
-4. A different model for the second check, measured against the current one.
+2. The two sealed tests run once, at the end.
+3. A different model for the second check, measured against the current one.
 
 ## Folders
 

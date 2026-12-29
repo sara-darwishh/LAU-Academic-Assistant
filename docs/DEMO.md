@@ -43,7 +43,6 @@ Show the part `grounding_cases.json | code`. "PENDING" for the LLM layer only me
 ## Do not say
 
 - That it is accurate for real students, or that LAU uses or approves it.
-- That students have tested it, until they have.
 - That the 47 rules were independently checked, until [the review](RULE_REVIEW.md) is done.
 - That the data pipeline feeds the assistant. It is a separate component.
 - That LangChain runs the app. It is a comparison.
