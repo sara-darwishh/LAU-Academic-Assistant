@@ -162,7 +162,7 @@ The first start downloads the embedding model. Without a key, the rules and the 
 
 ## Known limitations
 
-- **Nobody independent has compared the rules with LAU's pages.** 42 of the 47 are shortened in this project's own words. Only the five repetition rules keep the catalog's wording, apart from small edits. A checklist for a reviewer is ready: [docs/RULE_REVIEW.md](docs/RULE_REVIEW.md).
+- **Most rules are summaries.** 42 of the 47 are shortened from LAU's pages, and nobody independent has checked them yet.
 - **The questions and labels are not independent.** They were written together with the rules, prompts and code.
 - **The information gets old.** Amounts and deadlines change every year. The assistant does not visit the website and does not know today's date.
 - **LAU pages do not always agree.** For the minimum grade to transfer a course, the assistant uses the catalog. See [docs/SOURCES.md](docs/SOURCES.md).
