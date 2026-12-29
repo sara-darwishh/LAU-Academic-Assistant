@@ -32,6 +32,7 @@
 - **The checker is tested too,** with labelled bad answers, because an unchecked checker is only a feeling of safety.
 - **An agent built two ways:** plain Python and LangChain, with the same tools and the same test messages. In one run each on 12 development messages, the plain version was fully correct on 12 and the LangChain version on 11. That is too small a test to call one better. [What happened](#plain-python-and-langchain).
 - **A data pipeline for many documents:** it cleans, finds duplicates, skips what did not change and continues after a crash. Tested with 100,000 invented documents. [How it works](docs/PIPELINE.md).
+- **You can see inside every answer.** Each question leaves a trace: how long search, writing and checking took, and what was refused, blocked or corrected. It keeps numbers, not words. [How to read it](#11-run-the-assistant).
 - **Honest numbers.** [Section 14](#14-results-measured-and-pending) separates what was measured from what is still pending.
 
 **Stack:** Python, FastAPI, Sentence Transformers, NumPy, Gemini, LangChain (comparison), React, TypeScript, pytest, Vitest, Docker, GitHub Actions
@@ -134,6 +135,7 @@ The answer as a whole is also checked: does it address the question, and is the 
 | `python -m evals.compare OLD.json NEW.json` | Two saved runs, question by question: what got worse, better or stayed the same, and why. Free. It never opens the sealed tests |
 | `python -m pipeline.benchmark` | The data pipeline: speed, memory, and whether it finds every planted duplicate and broken document. Free |
 | `python -m evals.run_agent` | The agent: right tools and right values. `--agent langchain` runs the same test on the LangChain version. It stops after 60 real requests, retries included (`--max-requests`), and saves the real request and token numbers |
+| `python -m evals.trace_report` | Real use, from the log: time for each step, refusals, blocked answers, corrections and errors. Not quality: nobody has checked those answers. Free |
 | `python -m evals.review FILE.csv` | Shows you every doubtful answer and a random sample of the others, one at a time, for your own judgement |
 | `python -m evals.review_summary FILE.csv` | Your own judgement, and how often the automatic score agrees |
 
@@ -173,6 +175,15 @@ uvicorn api:app          # web page: http://127.0.0.1:8000
 ```
 
 The GPA simulator on the page works even without an API key.
+
+**See where the time goes.** Every rule question adds one line to `logs/requests.jsonl`, which stays on your computer. Then:
+
+```powershell
+python -m evals.trace_report                      # everything
+python -m evals.trace_report --since 2027-01-05   # only from this day on
+```
+
+It shows how often the assistant answered, asked back, refused, blocked or failed, and the usual and slowest time of each step: search, write, check, and both again after a correction. Waiting for the request limit is shown apart. The steps hold names and numbers only. The first question after a start is slower, because the search model has to load. The planner's own choice of tools is not traced, only the rule questions it asks.
 
 With Docker: `docker build -t lau-assistant .`, then `docker run --env-file .env -p 127.0.0.1:8000:8000 lau-assistant`
 

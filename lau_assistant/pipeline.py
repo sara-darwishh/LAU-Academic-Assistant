@@ -18,6 +18,7 @@ from .grounding import explain, find_problems
 from .llm import LLM, ModelOutputError, RateLimiter, Usage
 from .privacy import hide_secrets, redact
 from .retrieval import RetrievalError, Retriever
+from .trace import Trace
 
 MESSAGES = {
     "refused": "I couldn't find sufficient information about this in the official LAU documents "
@@ -131,12 +132,13 @@ class Assistant:
 
         start = time.perf_counter()
         self.writer.usage, self.verifier.usage = Usage(), Usage()
-        retrieved = []
+        retrieved, trace = [], Trace()
         # A failure is never a refusal: it tells us nothing about the rules.
         try:
             search = self.retriever.only(topics) if topics else self.retriever
-            retrieved = search.retrieve(question, self.rules_shown(topics))
-            result = self._decide(question, [chunk for _, chunk in retrieved])
+            with trace.step("search"):
+                retrieved = search.retrieve(question, self.rules_shown(topics))
+            result = self._decide(question, [chunk for _, chunk in retrieved], trace)
         except RetrievalError as error:
             result = self._failed("retrieval", error)
         except APIError as error:
@@ -147,11 +149,12 @@ class Assistant:
         result.retrieved = [{"chunk_id": c["chunk_id"], "score": round(s, 4)}
                             for s, c in retrieved]
         self._add_usage(result, time.perf_counter() - start)
-        self._log(question, result)
+        self._log(question, result, trace)
         return result
 
-    def _decide(self, question, chunks):
-        draft = generate(self.writer, question, chunks)
+    def _decide(self, question, chunks, trace):
+        with trace.step("write", self.writer):
+            draft = generate(self.writer, question, chunks)
         if draft.status == "insufficient":
             return Result("refused", MESSAGES["refused"])
         if draft.status == "unclear":
@@ -161,10 +164,12 @@ class Assistant:
             return Result("refused", MESSAGES["refused"])
         claims = [asdict(c) for c in draft.claims]
 
-        problems, correction = find_problems(self.verifier, question, draft, chunks), None
+        correction = None
+        with trace.step("check", self.verifier):
+            problems = find_problems(self.verifier, question, draft, chunks)
         # The five repetition rules on their own keep their original, measured behaviour.
         if problems and self.second_chance and has_several_topics(chunks):
-            corrected, remaining, correction = self._correct_once(question, chunks, draft, problems)
+            corrected, remaining, correction = self._correct_once(question, chunks, draft, problems, trace)
             if correction["outcome"] == "api_error":
                 failed = self._failed("api", correction.pop("exception"))
                 failed.correction = correction
@@ -188,7 +193,7 @@ class Assistant:
         return Result("answered", compose(draft), draft.verdict, note=freshness_note(sources),
                       claims=claims, sources=sources, correction=correction)
 
-    def _correct_once(self, question, chunks, draft, problems):
+    def _correct_once(self, question, chunks, draft, problems, trace):
         """One attempt, then the same complete check as for any other answer.
 
         Returns (corrected draft or None, its problems, a record of what happened). There is
@@ -199,13 +204,15 @@ class Assistant:
 
         before, start = [replace(u) for u in (self.writer.usage, self.verifier.usage)], time.perf_counter()
         record = {"outcome": "", "original": answer(draft, problems), "corrected": None}
-        corrected, remaining = None, problems
+        corrected, remaining, trace.attempt = None, problems, 2
         try:
-            second = correct(self.writer, question, chunks, draft, problems)
+            with trace.step("write", self.writer):
+                second = correct(self.writer, question, chunks, draft, problems)
             if second.status != "answered" or says_nothing(second):
                 record["outcome"] = "gave_up"     # it stays blocked
             else:
-                remaining = find_problems(self.verifier, question, second, chunks)
+                with trace.step("check", self.verifier):
+                    remaining = find_problems(self.verifier, question, second, chunks)
                 corrected = second
                 record["corrected"] = answer(second, remaining)
                 record["outcome"] = "still_blocked" if remaining else "passed"
@@ -239,7 +246,7 @@ class Assistant:
         same_price = self.writer.model == self.verifier.model
         return sum(costs) if same_price and None not in costs else None
 
-    def _log(self, question, result):
+    def _log(self, question, result, trace):
         """One JSON line per request. This is our monitoring. Words that a student or
         the model wrote are left out unless LOG_QUESTIONS is turned on."""
         if not self.log_path:
@@ -257,6 +264,7 @@ class Assistant:
                 "outcome", "calls", "retries", "input_tokens", "output_tokens", "latency_s", "waited_s", "cost_usd")}
             row["correction"]["reasons"] = sorted(
                 {p["check"] for p in result.correction["original"]["problems"]})
+        row["steps"] = trace.steps  # step names and numbers only, see trace.py
         if config.LOG_QUESTIONS:
             row.update(question=question, answer=result.answer, claims=result.claims,
                        problems=result.problems, correction_texts=result.correction)
